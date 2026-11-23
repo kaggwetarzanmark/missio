@@ -177,6 +177,7 @@ p {
   min-height: 3rem;
   align-items: center;
   justify-content: center;
+  gap: 0.625rem;
   padding: 0 1.75rem;
   border: 2px solid transparent;
   border-radius: var(--radius-button);

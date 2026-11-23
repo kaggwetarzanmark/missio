@@ -1,6 +1,7 @@
 ---
 import Button from "./Button.astro";
 import Container from "./Container.astro";
+import { mdiPhone } from "@mdi/js";
 ---
 
 <section class="admissions-cta section" aria-labelledby="admissions-cta-title">
@@ -11,7 +12,7 @@ import Container from "./Container.astro";
         <h2 id="admissions-cta-title">Interested in joining Missio Dei?</h2>
         <p>Contact the school directly for current admission dates and requirements.</p>
       </div>
-      <Button href="tel:+256776885657">Call the school</Button>
+      <Button href="tel:+256776885657" icon={mdiPhone}>Call the school</Button>
     </div>
   </Container>
 </section>

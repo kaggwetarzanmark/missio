@@ -1,10 +1,16 @@
 ---
+import SolidIcon from "./SolidIcon.astro";
+
 interface Props {
   href: string;
   variant?: "primary" | "outline";
+  icon?: string;
 }
 
-const { href, variant = "primary" } = Astro.props;
+const { href, variant = "primary", icon } = Astro.props;
 ---
 
-<a class:list={["button", `button--${variant}`]} href={href}><slot /></a>
+<a class:list={["button", `button--${variant}`]} href={href}>
+  {icon && <SolidIcon path={icon} size={18} />}
+  <slot />
+</a>
