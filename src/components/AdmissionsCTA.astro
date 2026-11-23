@@ -1,0 +1,78 @@
+---
+import Button from "./Button.astro";
+import Container from "./Container.astro";
+---
+
+<section class="admissions-cta section" aria-labelledby="admissions-cta-title">
+  <Container>
+    <div class="admissions-card">
+      <div class="admissions-copy">
+        <span class="eyebrow">Admissions</span>
+        <h2 id="admissions-cta-title">Interested in joining Missio Dei?</h2>
+        <p>Contact the school directly for current admission dates and requirements.</p>
+      </div>
+      <Button href="tel:+256776885657">Call the school</Button>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .admissions-cta {
+    padding-block: 4rem;
+    border-top: 1px solid rgba(251, 243, 230, 0.2);
+    background: var(--color-brown-deep);
+  }
+
+  .admissions-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem;
+    border-left: 0.375rem solid var(--color-gold);
+  }
+
+  .admissions-copy {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .eyebrow {
+    color: #b8d7b8;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .admissions-copy h2 {
+    color: var(--color-white);
+    font-size: var(--text-3xl);
+  }
+
+  .admissions-copy p {
+    max-width: 38rem;
+    color: var(--color-cream);
+  }
+
+  .admissions-card :global(.button--primary) {
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    .admissions-cta {
+      padding-block: 2.5rem;
+    }
+
+    .admissions-card {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 1.25rem 1rem;
+    }
+
+    .admissions-copy h2 {
+      font-size: clamp(1.75rem, 7vw, var(--text-3xl));
+    }
+  }
+</style>

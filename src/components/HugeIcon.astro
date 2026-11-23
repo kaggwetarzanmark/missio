@@ -1,0 +1,46 @@
+---
+type IconElement = readonly [
+  string,
+  Readonly<Record<string, string | number>>
+];
+
+interface Props {
+  icon: readonly IconElement[];
+  size?: number | string;
+}
+
+const { icon, size = 24 } = Astro.props;
+const allowedTags = new Set(["circle", "ellipse", "line", "path", "polygon", "polyline", "rect"]);
+const escapeAttribute = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const markup = icon.map(([tag, attributes]) => {
+  if (!allowedTags.has(tag)) {
+    throw new Error(`Unsupported Hugeicons SVG element: ${tag}`);
+  }
+
+  const serializedAttributes = Object.entries(attributes)
+    .filter(([name]) => name !== "key")
+    .map(([name, value]) => {
+      const attributeName = name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+      return `${attributeName}="${escapeAttribute(String(value))}"`;
+    })
+    .join(" ");
+
+  return `<${tag} ${serializedAttributes}></${tag}>`;
+}).join("");
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={markup}
+></svg>

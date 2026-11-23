@@ -1,0 +1,212 @@
+---
+import crest from "../../design1/assets/12aebff4b8ca2729fb9b83f37dcc40c3.png";
+import Container from "./Container.astro";
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/about", label: "About" },
+  { href: "/academics", label: "Academics" },
+  { href: "/admissions", label: "Admissions" },
+  { href: "/news", label: "News" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/contact", label: "Contact" },
+];
+const isCurrent = (href: string) => currentPath === href;
+---
+
+<header class="site-header">
+  <Container wide>
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Missio Dei Secondary School home">
+        <img src={crest.src} width="64" height="64" alt="" />
+        <span>Missio Dei<br />Secondary School</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {links.map((link) => <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.label}</a>)}
+      </nav>
+
+      <details class="mobile-nav">
+        <summary aria-label="Open site navigation">
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sr-only">Menu</span>
+        </summary>
+        <nav aria-label="Mobile navigation">
+          {links.map((link) => <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.label}</a>)}
+        </nav>
+      </details>
+    </div>
+  </Container>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-brown-deep);
+    box-shadow: 0 0.25rem 1rem rgba(59, 36, 16, 0.18);
+  }
+
+  .header-inner {
+    display: grid;
+    min-height: 5rem;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  }
+
+  .desktop-nav a {
+    color: var(--color-cream);
+    font-size: clamp(0.8125rem, 0.95vw, var(--text-sm));
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .desktop-nav a:hover,
+  .desktop-nav a[aria-current="page"] {
+    color: #b8d7b8;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--color-cream);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand img {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .header-inner {
+      min-height: 4.5rem;
+      grid-template-columns: 1fr auto;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+
+    .mobile-nav {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .brand {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+    }
+
+    .mobile-nav {
+      display: block;
+    }
+
+    .mobile-nav summary {
+      display: grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid rgba(251, 243, 230, 0.35);
+      border-radius: var(--radius-button);
+      cursor: pointer;
+      list-style: none;
+      place-items: center;
+    }
+
+    .mobile-nav summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .menu-icon {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .menu-icon i {
+      display: block;
+      width: 1.4rem;
+      height: 2px;
+      background: var(--color-cream);
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    .mobile-nav[open] .menu-icon i:first-child {
+      transform: translateY(0.4rem) rotate(45deg);
+    }
+
+    .mobile-nav[open] .menu-icon i:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-nav[open] .menu-icon i:last-child {
+      transform: translateY(-0.4rem) rotate(-45deg);
+    }
+
+    .mobile-nav nav {
+      position: absolute;
+      top: 100%;
+      right: var(--page-gutter);
+      z-index: 10;
+      display: grid;
+      width: min(22rem, calc(100vw - var(--page-gutter) * 2));
+      padding: 0.5rem var(--page-gutter) 1rem;
+      border-top: 1px solid rgba(251, 243, 230, 0.2);
+      background: var(--color-brown-deep);
+      box-shadow: 0 0.75rem 1rem rgba(59, 36, 16, 0.28);
+    }
+
+    .mobile-nav nav a {
+      padding: 0.7rem 0;
+      color: var(--color-cream);
+      font-weight: 500;
+      text-align: right;
+      text-decoration: none;
+    }
+
+    .mobile-nav nav a:hover {
+      color: #b8d7b8;
+    }
+
+    .mobile-nav nav a[aria-current="page"] {
+      color: #b8d7b8;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .brand {
+      gap: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .brand img {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+</style>

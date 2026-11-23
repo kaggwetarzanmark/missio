@@ -1,0 +1,831 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import Button from "../components/Button.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import AdmissionsCTA from "../components/AdmissionsCTA.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import SolidIcon from "../components/SolidIcon.astro";
+import ComputerIcon from "@hugeicons/core-free-icons/ComputerIcon";
+import HeartCheckIcon from "@hugeicons/core-free-icons/HeartCheckIcon";
+import LibraryIcon from "@hugeicons/core-free-icons/LibraryIcon";
+import Scissor01Icon from "@hugeicons/core-free-icons/Scissor01Icon";
+import { mdiBookOpen, mdiHammerWrench, mdiHeart, mdiMapMarker, mdiPhone, mdiSchool } from "@mdi/js";
+import building from "../../design1/assets/188cea72d7b9937a50dd5f4a9aa727b9.jpg";
+import greenUniform from "../../design1/assets/61ace46afcd5fdb1018b30909de2ba9e.jpg";
+import brownUniform from "../../design1/assets/4a41bf7eacc119e2124cababaff6e852.jpg";
+import schoolVisit from "../../design1/assets/03910ac3bf240cc6721f7f2f49be5e1e.jpg";
+---
+
+<SiteLayout
+  title="Missio Dei Secondary School | Rukungiri, Uganda"
+  description="Learn about Missio Dei Secondary School in Rukungiri, its Christian values, academic excellence, practical skills and current resource needs."
+>
+  <section class="home-hero">
+    <LearningPattern variant="hero" />
+    <Container wide>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow">Rukungiri, Western Uganda</span>
+          <h1>Where every learner is prepared to lead</h1>
+          <p>Welcome to Missio Dei Secondary School. Get in touch to learn more about the school and its community.</p>
+          <div class="hero-actions">
+            <Button href="tel:+256776885657">Admissions enquiries</Button>
+            <Button href="#visit-us" variant="outline">Find the school</Button>
+          </div>
+        </div>
+
+        <div class="hero-photos" aria-label="Scenes from Missio Dei Secondary School">
+          <img
+            class="hero-photo hero-photo--main"
+            src={greenUniform.src}
+            alt="Students in green uniforms gathered at school"
+            fetchpriority="high"
+          />
+          <img
+            class="hero-photo"
+            src={brownUniform.src}
+            alt="Students in brown uniforms"
+          />
+          <img
+            class="hero-photo"
+            src={schoolVisit.src}
+            alt="School staff and students on an educational visit"
+          />
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <div class="home-content">
+    <div class="school-motto" aria-label="School motto">Educating Excellent Leaders</div>
+
+    <section class="school-overview-section" aria-label="School information and mission">
+      <Container>
+        <div class="facts-block">
+          <div class="facts-intro">
+            <span class="eyebrow">At a glance</span>
+            <h2>School details</h2>
+          </div>
+          <div class="facts-grid">
+            <article class="fact">
+              <span class="fact-icon" aria-hidden="true">
+                <SolidIcon path={mdiSchool} size={30} />
+              </span>
+              <div class="fact-content">
+                <span class="fact-label">School</span>
+                <strong>Secondary School</strong>
+              </div>
+            </article>
+            <article class="fact">
+              <span class="fact-icon" aria-hidden="true">
+                <SolidIcon path={mdiMapMarker} size={30} />
+              </span>
+              <div class="fact-content">
+                <span class="fact-label">Location</span>
+                <strong>Rukungiri District</strong>
+              </div>
+            </article>
+            <article class="fact">
+              <span class="fact-icon" aria-hidden="true">
+                <SolidIcon path={mdiPhone} size={30} />
+              </span>
+              <div class="fact-content">
+                <span class="fact-label">Contact</span>
+                <a href="tel:+256776885657">+256 776 885 657</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="mission-layout">
+          <div class="mission-copy">
+            <span class="eyebrow">Our purpose</span>
+            <h2>A mission in action</h2>
+            <p>Missio Dei is more than a school. It is God’s mission in action, nurturing young people in Christian values, academic excellence and practical life skills.</p>
+          </div>
+          <aside class="gratitude-card">
+            <div class="gratitude-card-heading">
+              <span class="gratitude-icon" aria-hidden="true">
+                <HugeIcon icon={HeartCheckIcon} size={24} />
+              </span>
+              <span class="fact-label">With gratitude</span>
+            </div>
+            <p>Thank you to our administration, staff, parents, friends and supporters. Your prayers, encouragement and contributions continue to make a lasting difference in our students’ lives.</p>
+          </aside>
+        </div>
+      </Container>
+    </section>
+
+    <section class="uniform-section patterned-section section">
+      <LearningPattern />
+      <Container>
+        <SectionHeading title="A look at school life" eyebrow="Our school community">
+          <p>Explore a few moments from the Missio Dei school community.</p>
+        </SectionHeading>
+        <div class="uniform-grid">
+          <figure class="uniform-card">
+            <img src={greenUniform.src} alt="Students wearing green school uniforms" loading="lazy" />
+            <figcaption>Our students</figcaption>
+          </figure>
+          <figure class="uniform-card">
+            <img src={schoolVisit.src} alt="School staff and students on an educational visit" loading="lazy" />
+            <figcaption>Learning beyond the school grounds</figcaption>
+          </figure>
+        </div>
+      </Container>
+    </section>
+
+    <section class="values-section section">
+      <Container>
+        <div class="values-layout">
+          <div class="values-intro">
+            <span class="eyebrow">What we build together</span>
+            <h2>Educating for life and leadership</h2>
+            <p>Faith, academic growth and practical preparation help students learn, lead and serve.</p>
+          </div>
+          <div class="values-list">
+          <article class="value">
+            <span class="value-icon" aria-hidden="true"><SolidIcon path={mdiHeart} size={30} /></span>
+            <div class="value-copy">
+              <div class="value-title">
+                <h3>Christian values</h3>
+                <span class="value-number">01</span>
+              </div>
+              <p>Grounding young people in faith and character.</p>
+            </div>
+          </article>
+          <article class="value">
+            <span class="value-icon" aria-hidden="true"><SolidIcon path={mdiBookOpen} size={30} /></span>
+            <div class="value-copy">
+              <div class="value-title">
+                <h3>Academic excellence</h3>
+                <span class="value-number">02</span>
+              </div>
+              <p>Encouraging students to grow through learning.</p>
+            </div>
+          </article>
+          <article class="value">
+            <span class="value-icon" aria-hidden="true"><SolidIcon path={mdiHammerWrench} size={30} /></span>
+            <div class="value-copy">
+              <div class="value-title">
+                <h3>Practical life skills</h3>
+                <span class="value-number">03</span>
+              </div>
+              <p>Preparing students with useful skills for life and service.</p>
+            </div>
+          </article>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="support-section patterned-section section">
+      <LearningPattern />
+      <Container>
+        <SectionHeading title="Help strengthen our learning environment" eyebrow="Partner with us">
+          <p>We are seeking partners to help provide resources that support learning, research and practical skills.</p>
+        </SectionHeading>
+        <div class="support-grid">
+          <article class="support-card">
+            <div class="support-card-heading">
+              <span class="support-icon" aria-hidden="true"><HugeIcon icon={ComputerIcon} size={28} /></span>
+              <span class="support-number">01</span>
+            </div>
+            <h3>More than 20 computers</h3>
+            <p>To enhance digital and technology education.</p>
+          </article>
+          <article class="support-card">
+            <div class="support-card-heading">
+              <span class="support-icon" aria-hidden="true"><HugeIcon icon={LibraryIcon} size={28} /></span>
+              <span class="support-number">02</span>
+            </div>
+            <h3>Library materials</h3>
+            <p>Additional books and learning resources for study and research.</p>
+          </article>
+          <article class="support-card">
+            <div class="support-card-heading">
+              <span class="support-icon" aria-hidden="true"><HugeIcon icon={Scissor01Icon} size={28} /></span>
+              <span class="support-number">03</span>
+            </div>
+            <h3>Tailoring machines</h3>
+            <p>Equipment to help students develop practical vocational skills.</p>
+          </article>
+        </div>
+      </Container>
+    </section>
+
+    <AdmissionsCTA />
+
+    <section class="visit-section patterned-section section" id="visit-us">
+      <LearningPattern />
+      <Container>
+        <div class="visit-layout">
+          <img
+            class="visit-photo"
+            src={building.src}
+            alt="School buildings and students assembled outside"
+            loading="lazy"
+          />
+          <div class="visit-copy">
+            <span class="eyebrow">Find us</span>
+            <h2>Come and see our school</h2>
+            <address>Kitimba Ward, Western Division, Rukungiri District</address>
+            <a class="visit-phone" href="tel:+256776885657">+256 776 885 657</a>
+            <p>Visits are welcome on school days.</p>
+            <Button href="tel:+256776885657">Call to arrange a visit</Button>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: 2.5rem 5.5rem;
+    background-color: var(--color-sand);
+  }
+
+  .hero-layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.375rem;
+  }
+
+  .eyebrow {
+    color: var(--color-green);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-copy h1 {
+    font-size: var(--text-hero);
+  }
+
+  .hero-copy > p {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+  }
+
+  .hero-photos {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 13.25rem;
+    border: 5px solid var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.16);
+    object-fit: cover;
+  }
+
+  .hero-photo--main {
+    height: 100%;
+    min-height: 27.5rem;
+    grid-row: span 2;
+    border-radius: 12.5rem 12.5rem var(--radius-md) var(--radius-md);
+  }
+
+  .home-content {
+    display: flow-root;
+    background: var(--color-white);
+  }
+
+  .school-motto {
+    margin-top: 0;
+    padding: 1.375rem 1rem;
+    background: var(--color-brown-deep);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .school-overview-section {
+    padding-block: 3.25rem 3.75rem;
+    background: var(--color-white);
+  }
+
+  .home-content > .school-overview-section,
+  .home-content > .uniform-section,
+  .home-content > .values-section,
+  .home-content > .support-section,
+  .home-content > .visit-section {
+    border-top: 1px solid rgba(167, 124, 63, 0.28);
+  }
+
+  .facts-intro {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .facts-intro .eyebrow {
+    font-size: var(--text-xs);
+  }
+
+  .facts-intro h2 {
+    color: var(--color-brown);
+    font-size: var(--text-xl);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1px solid rgba(74, 46, 20, 0.12);
+  }
+
+  .fact {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 4.75rem;
+    padding: 0.875rem 1.125rem;
+    border-right: 1px solid rgba(74, 46, 20, 0.12);
+  }
+
+  .fact:last-child {
+    border-right: 0;
+  }
+
+  .fact-icon,
+  .gratitude-icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+  }
+
+  .fact-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-green);
+  }
+
+  .gratitude-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    color: var(--color-green);
+    background: var(--color-sand);
+  }
+
+  .fact-content {
+    display: grid;
+    min-width: 0;
+    gap: 0.2rem;
+  }
+
+  .fact-label {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .fact strong,
+  .fact a {
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .fact a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .uniform-section {
+    padding-top: 6rem;
+    background: var(--color-sand);
+  }
+
+  .patterned-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .patterned-section > :global(.container) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mission-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: stretch;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(74, 46, 20, 0.12);
+  }
+
+  .mission-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-block: 0.25rem;
+  }
+
+  .mission-copy h2 {
+    max-width: 36rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .mission-copy p {
+    max-width: 42rem;
+    font-size: var(--text-lg);
+    line-height: 1.7;
+  }
+
+  .gratitude-card {
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid rgba(167, 124, 63, 0.28);
+    border-left: 4px solid var(--color-gold);
+    border-radius: 1.125rem;
+    background: var(--color-sand);
+    box-shadow: 0 0.75rem 2rem rgba(59, 36, 16, 0.07);
+  }
+
+  .gratitude-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .gratitude-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-white);
+  }
+
+  .gratitude-card .fact-label {
+    color: var(--color-muted);
+  }
+
+  .gratitude-card p {
+    color: var(--color-brown);
+    font-size: var(--text-base);
+    line-height: 1.8;
+  }
+
+  .uniform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .uniform-card {
+    margin: 0;
+  }
+
+  .uniform-card img {
+    width: 100%;
+    height: 20rem;
+    border: 5px solid var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.14);
+    object-fit: cover;
+  }
+
+  .uniform-card figcaption {
+    margin-top: 0.875rem;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+
+  .values-section {
+    margin-top: 0;
+    padding-block: 5rem;
+    background: var(--color-white);
+  }
+
+  .values-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .values-intro {
+    display: grid;
+    justify-items: start;
+    gap: 1.125rem;
+  }
+
+  .values-intro h2 {
+    color: var(--color-brown);
+    font-size: clamp(2.25rem, 4vw, 3.125rem);
+    line-height: 1.12;
+  }
+
+  .values-intro p {
+    max-width: 29rem;
+    color: var(--color-muted);
+    font-size: var(--text-lg);
+    line-height: 1.75;
+  }
+
+  .values-list {
+    border-top: 1px solid rgba(74, 46, 20, 0.14);
+  }
+
+  .value {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.14);
+  }
+
+  .value-icon {
+    display: grid;
+    color: var(--color-green);
+    place-items: center;
+  }
+
+  .value-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .value-title h3 {
+    color: var(--color-brown);
+    font-size: var(--text-xl);
+  }
+
+  .value-number {
+    flex: 0 0 auto;
+    color: var(--color-gold);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .value p {
+    margin-top: 0.5rem;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+
+  .support-section {
+    background: var(--color-sand);
+  }
+
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .support-card {
+    padding: 1.75rem;
+    border-top: 4px solid var(--color-gold);
+    background: transparent;
+  }
+
+  .support-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .support-icon {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.875rem;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--color-green);
+    place-items: center;
+  }
+
+  .support-number {
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .support-card h3 {
+    margin-top: 1rem;
+    color: var(--color-brown);
+  }
+
+  .support-card p {
+    margin-top: 0.5rem;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+
+  .visit-section {
+    background: var(--color-sand);
+  }
+
+  .visit-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  .visit-photo {
+    width: 100%;
+    height: 22.5rem;
+    border: 5px solid var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.14);
+    object-fit: cover;
+  }
+
+  .visit-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .visit-copy h2 {
+    font-size: var(--text-3xl);
+  }
+
+  .visit-copy address,
+  .visit-phone {
+    color: var(--color-brown);
+    font-size: var(--text-lg);
+    font-style: normal;
+  }
+
+  .visit-phone {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .visit-copy .button {
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .hero-layout,
+    .mission-layout,
+    .visit-layout,
+    .values-layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .hero-photos {
+      grid-template-rows: 20rem 12rem;
+    }
+
+    .hero-photo--main {
+      height: 100%;
+      min-height: 0;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      border-radius: 10rem 10rem var(--radius-md) var(--radius-md);
+    }
+
+    .hero-photo:not(.hero-photo--main) {
+      height: 100%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .home-hero {
+      padding-top: 1rem;
+    }
+
+    .hero-photos {
+      grid-template-rows: min(62vw, 15rem) 8rem;
+      gap: 0.625rem;
+    }
+
+    .hero-photo {
+      border-radius: 0.625rem;
+    }
+
+    .hero-photo--main {
+      border-radius: 7rem 7rem 0.625rem 0.625rem;
+    }
+
+    .hero-actions {
+      display: grid;
+      width: 100%;
+      grid-template-columns: 1fr;
+      gap: 0.625rem;
+    }
+
+    .hero-actions .button {
+      width: 100%;
+    }
+
+    .school-motto {
+      margin-top: 0;
+      font-size: clamp(1rem, 5vw, 1.25rem);
+    }
+
+    .facts-grid {
+      grid-template-columns: 1fr;
+      border-block: 0;
+    }
+
+    .fact {
+      padding-inline: 0;
+      border-right: 0;
+      border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    }
+
+    .fact:last-child {
+      border-bottom: 0;
+    }
+
+    .school-overview-section {
+      padding-block: 2.25rem 2.75rem;
+    }
+
+    .mission-layout {
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+    }
+
+    .mission-copy {
+      padding-block: 0;
+    }
+
+    .uniform-grid,
+    .support-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .gratitude-card {
+      padding: 1.5rem;
+    }
+
+    .uniform-card img {
+      height: 16rem;
+    }
+
+    .values-section {
+      margin-top: 0;
+      padding-block: 3.5rem;
+    }
+
+    .visit-photo {
+      height: 16rem;
+    }
+  }
+
+</style>

@@ -1,0 +1,166 @@
+---
+import crest from "../../design1/assets/12aebff4b8ca2729fb9b83f37dcc40c3.png";
+import Container from "./Container.astro";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/academics", label: "Academics" },
+  { href: "/admissions", label: "Admissions" },
+  { href: "/news", label: "News" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<footer class="site-footer">
+  <Container wide>
+    <div class="footer-main">
+      <div class="footer-about">
+        <a class="footer-brand" href="/" aria-label="Missio Dei Secondary School home">
+          <img src={crest.src} width="44" height="44" alt="" />
+          <span>Missio Dei<br />Secondary School</span>
+        </a>
+        <p>Educating Excellent Leaders through Christian values, academic excellence and practical life skills.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <h2 class="footer-heading">Quick links</h2>
+        <ul>
+          {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="footer-contact">
+        <h2 class="footer-heading">Contact</h2>
+        <address>Kitimba Ward, Western Division,<br />Rukungiri District, Uganda</address>
+        <a class="footer-phone" href="tel:+256776885657">+256 776 885 657</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {new Date().getFullYear()} Missio Dei Secondary School</span>
+      <span>Rukungiri, Uganda</span>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: 3.25rem 1.25rem;
+    background: var(--color-brown-deep);
+    color: #e8d9c4;
+    font-size: var(--text-sm);
+  }
+
+  .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 3rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .footer-about {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  .footer-about p {
+    max-width: 22rem;
+    color: #e8d9c4;
+    line-height: 1.7;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .footer-brand img {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .footer-heading {
+    margin-bottom: 1rem;
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .footer-links ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-links a,
+  .footer-phone {
+    color: #e8d9c4;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .footer-links a:hover,
+  .footer-phone:hover {
+    color: #b8d7b8;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-contact address {
+    margin-bottom: 0.875rem;
+    font-style: normal;
+    line-height: 1.7;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(251, 243, 230, 0.2);
+    color: #e8d9c4;
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 760px) {
+    .footer-main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-about {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-main {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .footer-about {
+      grid-column: auto;
+    }
+  }
+</style>
