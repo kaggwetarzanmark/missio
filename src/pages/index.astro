@@ -37,22 +37,23 @@ import schoolVisit from "../assets/school-visit.jpg";
         </div>
 
         <div class="hero-photos" aria-label="Scenes from Missio Dei Secondary School">
-          <img
-            class="hero-photo hero-photo--main"
-            src={greenUniform.src}
-            alt="Students in green uniforms gathered at school"
-            fetchpriority="high"
-          />
-          <img
-            class="hero-photo"
-            src={brownUniform.src}
-            alt="Students in brown uniforms"
-          />
-          <img
-            class="hero-photo"
-            src={schoolVisit.src}
-            alt="School staff and students on an educational visit"
-          />
+          <figure class="hero-photo hero-photo--main">
+            <img
+              class="hero-photo-image"
+              src={greenUniform.src}
+              alt="Students in green uniforms gathered at school"
+              fetchpriority="high"
+            />
+            <span class="photo-tape" aria-hidden="true"></span>
+          </figure>
+          <figure class="hero-photo">
+            <img class="hero-photo-image" src={brownUniform.src} alt="Students in brown uniforms" />
+            <span class="photo-tape" aria-hidden="true"></span>
+          </figure>
+          <figure class="hero-photo">
+            <img class="hero-photo-image" src={schoolVisit.src} alt="School staff and students on an educational visit" />
+            <span class="photo-tape" aria-hidden="true"></span>
+          </figure>
         </div>
       </div>
     </Container>
@@ -127,10 +128,12 @@ import schoolVisit from "../assets/school-visit.jpg";
         <div class="uniform-grid">
           <figure class="uniform-card">
             <img src={greenUniform.src} alt="Students wearing green school uniforms" loading="lazy" />
+            <span class="photo-tape" aria-hidden="true"></span>
             <figcaption>Our students</figcaption>
           </figure>
           <figure class="uniform-card">
             <img src={schoolVisit.src} alt="School staff and students on an educational visit" loading="lazy" />
+            <span class="photo-tape" aria-hidden="true"></span>
             <figcaption>Learning beyond the school grounds</figcaption>
           </figure>
         </div>
@@ -222,12 +225,15 @@ import schoolVisit from "../assets/school-visit.jpg";
       <LearningPattern />
       <Container>
         <div class="visit-layout">
-          <img
-            class="visit-photo"
-            src={building.src}
-            alt="School buildings and students assembled outside"
-            loading="lazy"
-          />
+          <figure class="visit-photo-frame">
+            <img
+              class="visit-photo"
+              src={building.src}
+              alt="School buildings and students assembled outside"
+              loading="lazy"
+            />
+            <span class="photo-tape" aria-hidden="true"></span>
+          </figure>
           <div class="visit-copy">
             <span class="eyebrow">Find us</span>
             <h2>Come and see our school</h2>
@@ -299,11 +305,24 @@ import schoolVisit from "../assets/school-visit.jpg";
   }
 
   .hero-photo {
+    position: relative;
     width: 100%;
     height: 13.25rem;
-    border: 5px solid var(--color-white);
-    border-radius: var(--radius-md);
+    min-width: 0;
+    margin: 0;
+    padding: 0.625rem;
+    background: var(--color-white);
     box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.16);
+    transform: rotate(1.25deg);
+  }
+
+  .hero-photo:nth-child(3) {
+    transform: rotate(-1deg);
+  }
+
+  .hero-photo-image {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
   }
 
@@ -311,7 +330,20 @@ import schoolVisit from "../assets/school-visit.jpg";
     height: 100%;
     min-height: 27.5rem;
     grid-row: span 2;
-    border-radius: 12.5rem 12.5rem var(--radius-md) var(--radius-md);
+    transform: rotate(-1.25deg);
+  }
+
+  .photo-tape {
+    position: absolute;
+    z-index: 1;
+    top: -0.5rem;
+    left: 50%;
+    width: 5.25rem;
+    height: 1.35rem;
+    border: 1px solid rgba(151, 123, 80, 0.2);
+    background: rgba(226, 207, 169, 0.88);
+    box-shadow: 0 0.15rem 0.3rem rgba(59, 36, 16, 0.12);
+    transform: translateX(-50%) rotate(-4deg);
   }
 
   .home-content {
@@ -519,15 +551,22 @@ import schoolVisit from "../assets/school-visit.jpg";
   }
 
   .uniform-card {
+    position: relative;
     margin: 0;
+    padding: 0.75rem 0.75rem 1rem;
+    background: var(--color-white);
+    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-0.9deg);
+    transition: transform 220ms ease;
+  }
+
+  .uniform-card:nth-child(2) {
+    transform: rotate(0.9deg);
   }
 
   .uniform-card img {
     width: 100%;
     height: 20rem;
-    border: 5px solid var(--color-white);
-    border-radius: var(--radius-md);
-    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.14);
     object-fit: cover;
     transition: transform 420ms ease;
   }
@@ -544,9 +583,24 @@ import schoolVisit from "../assets/school-visit.jpg";
     transition: transform 420ms ease;
   }
 
+  .visit-photo-frame {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 1rem;
+    background: var(--color-white);
+    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.14);
+    transform: rotate(1deg);
+    transition: transform 220ms ease;
+  }
+
   @media (hover: hover) {
+    .uniform-card:hover,
+    .visit-photo-frame:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+
     .uniform-card:hover img,
-    .visit-photo:hover {
+    .visit-photo-frame:hover .visit-photo {
       transform: scale(1.015);
     }
 
@@ -561,7 +615,8 @@ import schoolVisit from "../assets/school-visit.jpg";
   }
 
   .uniform-card figcaption {
-    margin-top: 0.875rem;
+    margin-top: 0.75rem;
+    padding-inline: 0.25rem;
     color: var(--color-brown);
     font-family: var(--font-heading);
     font-size: var(--text-xl);
@@ -711,9 +766,6 @@ import schoolVisit from "../assets/school-visit.jpg";
   .visit-photo {
     width: 100%;
     height: 22.5rem;
-    border: 5px solid var(--color-white);
-    border-radius: var(--radius-md);
-    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.14);
     object-fit: cover;
   }
 
@@ -762,7 +814,6 @@ import schoolVisit from "../assets/school-visit.jpg";
       min-height: 0;
       grid-column: 1 / -1;
       grid-row: 1;
-      border-radius: 10rem 10rem var(--radius-md) var(--radius-md);
     }
 
     .hero-photo:not(.hero-photo--main) {
@@ -781,11 +832,11 @@ import schoolVisit from "../assets/school-visit.jpg";
     }
 
     .hero-photo {
-      border-radius: 0.625rem;
+      padding: 0.4rem;
     }
 
     .hero-photo--main {
-      border-radius: 7rem 7rem 0.625rem 0.625rem;
+      transform: rotate(-0.75deg);
     }
 
     .hero-actions {
