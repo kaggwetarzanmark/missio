@@ -36,3 +36,34 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
     <SiteFooter />
   </body>
 </html>
+
+<script>
+  const revealTargets = document.querySelectorAll(
+    ".hero-copy, .hero-photos, .school-motto, .facts-block, .mission-layout, .section-heading, .uniform-card, .value, .support-card, .visit-layout, .admissions-card",
+  );
+
+  if (
+    revealTargets.length > 0 &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    "IntersectionObserver" in window
+  ) {
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute("data-visible", "");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
+    );
+
+    revealTargets.forEach((target) => {
+      target.setAttribute("data-reveal", "");
+      observer.observe(target);
+    });
+
+    document.documentElement.classList.add("motion-enabled");
+  }
+</script>

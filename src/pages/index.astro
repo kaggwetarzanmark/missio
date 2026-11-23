@@ -529,6 +529,35 @@ import schoolVisit from "../assets/school-visit.jpg";
     border-radius: var(--radius-md);
     box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.14);
     object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .value {
+    transition: transform 220ms ease;
+  }
+
+  .support-card {
+    transition: transform 220ms ease, background-color 220ms ease;
+  }
+
+  .visit-photo {
+    transition: transform 420ms ease;
+  }
+
+  @media (hover: hover) {
+    .uniform-card:hover img,
+    .visit-photo:hover {
+      transform: scale(1.015);
+    }
+
+    .value:hover {
+      transform: translateX(4px);
+    }
+
+    .support-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.3);
+    }
   }
 
   .uniform-card figcaption {
