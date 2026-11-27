@@ -175,11 +175,11 @@ import studentsActive from "../assets/WhatsApp Image 2026-11-21 at 14.35.00 (2).
           <h2>Building a place where students can thrive</h2>
           <p>Missio Dei is actively developing its facilities to create a learning environment that matches the ambition of its students. The school currently operates with:</p>
           <ul class="facilities-list">
-            <li><span aria-hidden="true">↗</span> Dedicated classrooms for secondary level teaching</li>
-            <li><span aria-hidden="true">↗</span> A growing library with books and reference materials</li>
-            <li><span aria-hidden="true">↗</span> Practical learning spaces for vocational subjects</li>
-            <li><span aria-hidden="true">↗</span> Outdoor areas used for assembly, sports and group learning</li>
-            <li><span aria-hidden="true">↗</span> Computer access to support digital education</li>
+            <li>Dedicated classrooms for secondary level teaching</li>
+            <li>A growing library with books and reference materials</li>
+            <li>Practical learning spaces for vocational subjects</li>
+            <li>Outdoor areas used for assembly, sports and group learning</li>
+            <li>Computer access to support digital education</li>
           </ul>
           <p>The school is seeking partners to help expand these facilities further — particularly in computing, library resources and vocational equipment. If you can help, please get in touch.</p>
           <Button href="/contact" variant="outline">Partner with us</Button>
@@ -440,7 +440,15 @@ import studentsActive from "../assets/WhatsApp Image 2026-11-21 at 14.35.00 (2).
     font-size: var(--text-sm);
   }
 
-  .facilities-list span { color: var(--color-green); }
+  .facilities-list li::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--color-green);
+    border-radius: 1px;
+  }
 
   .facilities-photo {
     position: relative;
