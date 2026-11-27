@@ -150,6 +150,17 @@ p {
   padding-block: 6rem;
 }
 
+.patterned-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.patterned-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
 .section-heading {
   max-width: 42.5rem;
   margin-inline: auto;

@@ -1,0 +1,567 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import AdmissionsCTA from "../components/AdmissionsCTA.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import HeartCheckIcon from "@hugeicons/core-free-icons/HeartCheckIcon";
+import { mdiPhone } from "@mdi/js";
+import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2).jpeg";
+import studentsPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.34.59 (1).jpeg";
+---
+
+<SiteLayout
+  title="Fees and Scholarships | Missio Dei Secondary School, Rukungiri"
+  description="Missio Dei Secondary School in Rukungiri offers accessible school fees and receives students on scholarships. Learn about our fees, welfare contributions and how to enquire."
+>
+  <PageHero
+    eyebrow="Fees and scholarships"
+    title="Education within reach"
+    description="Missio Dei is committed to making quality secondary education accessible. We welcome students on scholarships and keep fees transparent so every family can plan with confidence."
+  >
+    <Button href="tel:+256776885657" icon={mdiPhone}>Speak to the school</Button>
+    <Button href="/admissions" variant="outline">Admissions information</Button>
+  </PageHero>
+
+  <!-- Fee overview -->
+  <section class="fees-overview section">
+    <Container>
+      <header class="fees-overview__intro">
+        <span class="eyebrow">What it costs to study here</span>
+        <h2>Clear and straightforward fees</h2>
+        <p>We believe families deserve clear information about the cost of education. Below are the current fee structures at Missio Dei Secondary School.</p>
+      </header>
+
+      <div class="fee-cards">
+        <article class="fee-card fee-card--term">
+          <div class="fee-card__header">
+            <span class="fee-card__label">Per term</span>
+          </div>
+          <strong class="fee-card__amount">$150</strong>
+          <p>School fees per student for each term. Three terms make up the academic year.</p>
+        </article>
+
+        <article class="fee-card fee-card--year">
+          <div class="fee-card__header">
+            <span class="fee-card__label">Per year</span>
+          </div>
+          <strong class="fee-card__amount">$450</strong>
+          <p>Total annual school fees per student, covering all three terms of the academic year.</p>
+        </article>
+
+        <article class="fee-card fee-card--welfare">
+          <div class="fee-card__header">
+            <span class="fee-card__label">Monthly welfare</span>
+          </div>
+          <strong class="fee-card__amount">$20<span>/month</span></strong>
+          <p>A monthly contribution towards student welfare including books, meals and essential learning materials.</p>
+        </article>
+      </div>
+
+      <p class="fees-note">
+        <strong>Note:</strong> Fees are subject to change. Please contact the school directly to confirm current amounts before making any arrangements.
+      </p>
+    </Container>
+  </section>
+
+  <!-- Welfare section -->
+  <section class="welfare-section patterned-section section">
+    <LearningPattern />
+    <Container>
+      <div class="welfare-layout">
+        <figure class="welfare-photo-frame">
+          <img
+            class="welfare-photo"
+            src={scholarshipPhoto.src}
+            alt="Missio Dei students gathered together on the school grounds"
+            loading="lazy"
+          />
+          <span class="welfare-tape" aria-hidden="true"></span>
+        </figure>
+        <div class="welfare-copy">
+          <span class="eyebrow">Student welfare</span>
+          <h2>Looking after the whole student</h2>
+          <p>The monthly welfare contribution of $20 goes directly towards the resources that keep students learning and thriving day to day. This includes:</p>
+          <ul class="welfare-list">
+            <li>
+              <span class="welfare-list__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={20} /></span>
+              <div>
+                <strong>Books and learning materials</strong>
+                <p>Textbooks, exercise books and stationery for classroom and independent study.</p>
+              </div>
+            </li>
+            <li>
+              <span class="welfare-list__icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={20} /></span>
+              <div>
+                <strong>Meals and nutrition</strong>
+                <p>Supporting students with meals during the school day so they can focus on learning.</p>
+              </div>
+            </li>
+            <li>
+              <span class="welfare-list__icon" aria-hidden="true"><HugeIcon icon={GraduationCapIcon} size={20} /></span>
+              <div>
+                <strong>General student welfare</strong>
+                <p>Additional support covering student needs as they arise throughout the term.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Scholarships section -->
+  <section class="scholarships-section section">
+    <Container>
+      <div class="scholarships-layout">
+        <div class="scholarships-copy">
+          <span class="eyebrow">Scholarships</span>
+          <h2>Opening the door for every student</h2>
+          <p>Missio Dei Secondary School receives students on scholarships, ensuring that financial circumstances do not prevent a young person from accessing quality education rooted in Christian values.</p>
+          <p>Scholarships reflect our belief in God's mission — that every child in Rukungiri deserves the chance to become an excellent leader. If you are a family, supporter or organisation interested in sponsoring a student, we would love to hear from you.</p>
+          <div class="scholarships-actions">
+            <Button href="tel:+256776885657" icon={mdiPhone}>Ask about scholarships</Button>
+            <Button href="/contact" variant="outline">Contact the school</Button>
+          </div>
+        </div>
+        <figure class="scholarships-photo-frame">
+          <img
+            class="scholarships-photo"
+            src={studentsPhoto.src}
+            alt="Students gathered for a group activity at Missio Dei Secondary School"
+            loading="lazy"
+          />
+          <span class="scholarships-tape" aria-hidden="true"></span>
+          <figcaption>Every student deserves a chance to learn</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- How to enquire -->
+  <section class="enquire-section patterned-section section">
+    <LearningPattern />
+    <Container>
+      <div class="enquire-layout">
+        <div>
+          <span class="eyebrow">Ready to take the next step?</span>
+          <h2>Get in touch about fees</h2>
+          <p>For the most accurate and up-to-date fee and scholarship information, please contact the school directly. Our staff will be glad to answer your questions and help you understand the next steps.</p>
+        </div>
+        <div class="enquire-steps">
+          <div class="enquire-step">
+            <span class="enquire-step__number">01</span>
+            <div>
+              <h3>Call the school</h3>
+              <p>Speak with a member of our team on <a href="tel:+256776885657">+256 776 885 657</a>.</p>
+            </div>
+          </div>
+          <div class="enquire-step">
+            <span class="enquire-step__number">02</span>
+            <div>
+              <h3>Ask about current fees</h3>
+              <p>Confirm the latest fee amounts, term dates and any scholarship availability.</p>
+            </div>
+          </div>
+          <div class="enquire-step">
+            <span class="enquire-step__number">03</span>
+            <div>
+              <h3>Plan your next steps</h3>
+              <p>The school will explain what to bring and how to proceed with enrolment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <AdmissionsCTA />
+</SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Fee overview ──────────────────────────────────── */
+  .fees-overview {
+    background: var(--color-white);
+  }
+
+  .fees-overview__intro {
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .fees-overview__intro h2 {
+    margin-top: 0.5rem;
+  }
+
+  .fees-overview__intro p {
+    margin-top: 0.875rem;
+    font-size: var(--text-lg);
+    line-height: 1.75;
+  }
+
+  .fee-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .fee-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid rgba(74, 46, 20, 0.12);
+    background: var(--color-white);
+    box-shadow: 0 0.5rem 1.5rem rgba(59, 36, 16, 0.06);
+  }
+
+  .fee-card--term {
+    border-top: 4px solid var(--color-gold);
+  }
+
+  .fee-card--year {
+    border-top: 4px solid var(--color-brown);
+  }
+
+  .fee-card--welfare {
+    border-top: 4px solid var(--color-green);
+  }
+
+  .fee-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .fee-card__label {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .fee-card__amount {
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .fee-card__amount span {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .fee-card p {
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .fees-note {
+    margin-top: 1.75rem;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--color-gold);
+    background: var(--color-sand);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .fees-note strong {
+    color: var(--color-brown);
+  }
+
+  /* ── Welfare ───────────────────────────────────────── */
+  .welfare-section {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .welfare-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .welfare-photo-frame {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 1rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-1.25deg);
+    transition: transform 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .welfare-photo-frame:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+    .welfare-photo-frame:hover .welfare-photo {
+      transform: scale(1.015);
+    }
+  }
+
+  .welfare-photo {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .welfare-tape {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 5rem;
+    height: 1.5rem;
+    transform: translateX(-50%) rotate(2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  .welfare-copy {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .welfare-copy h2 {
+    margin-top: 0.25rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .welfare-copy > p {
+    font-size: var(--text-lg);
+    line-height: 1.75;
+  }
+
+  .welfare-list {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .welfare-list li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(74, 46, 20, 0.12);
+  }
+
+  .welfare-list__icon {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    color: var(--color-green);
+  }
+
+  .welfare-list strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .welfare-list p {
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+
+  /* ── Scholarships ──────────────────────────────────── */
+  .scholarships-section {
+    background: var(--color-white);
+  }
+
+  .scholarships-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .scholarships-copy {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  .scholarships-copy h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .scholarships-copy p {
+    max-width: 44rem;
+    font-size: var(--text-lg);
+    line-height: 1.75;
+  }
+
+  .scholarships-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  .scholarships-photo-frame {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(1.25deg);
+    transition: transform 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .scholarships-photo-frame:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+    .scholarships-photo-frame:hover .scholarships-photo {
+      transform: scale(1.015);
+    }
+  }
+
+  .scholarships-photo {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .scholarships-tape {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 5rem;
+    height: 1.5rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  .scholarships-photo-frame figcaption {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.45rem;
+    left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  /* ── Enquire ───────────────────────────────────────── */
+  .enquire-section {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .enquire-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .enquire-layout > div:first-child h2 {
+    margin-top: 0.5rem;
+    max-width: 18ch;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .enquire-layout > div:first-child p {
+    margin-top: 0.875rem;
+    font-size: var(--text-lg);
+    line-height: 1.75;
+  }
+
+  .enquire-steps {
+    display: grid;
+    gap: 0;
+  }
+
+  .enquire-step {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+  }
+
+  .enquire-step:first-child {
+    border-top: 1px solid rgba(74, 46, 20, 0.12);
+  }
+
+  .enquire-step__number {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding-top: 0.3rem;
+  }
+
+  .enquire-step h3 {
+    font-size: var(--text-xl);
+    margin-bottom: 0.4rem;
+  }
+
+  .enquire-step p {
+    line-height: 1.7;
+    font-size: var(--text-sm);
+  }
+
+  .enquire-step a {
+    color: var(--color-green);
+    font-weight: 600;
+  }
+
+  /* ── Responsive ────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .welfare-layout,
+    .scholarships-layout,
+    .enquire-layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .scholarships-photo-frame {
+      max-width: 34rem;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .fee-cards {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .scholarships-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .scholarships-actions :global(.button) {
+      width: 100%;
+    }
+  }
+</style>

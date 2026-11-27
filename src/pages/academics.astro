@@ -1,8 +1,500 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
 import AdmissionsCTA from "../components/AdmissionsCTA.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import SolidIcon from "../components/SolidIcon.astro";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import MicroscopeIcon from "@hugeicons/core-free-icons/MicroscopeIcon";
+import CalculatorIcon from "@hugeicons/core-free-icons/CalculatorIcon";
+import GlobeIcon from "@hugeicons/core-free-icons/GlobeIcon";
+import ComputerIcon from "@hugeicons/core-free-icons/ComputerIcon";
+import Scissor01Icon from "@hugeicons/core-free-icons/Scissor01Icon";
+import NotebookIcon from "@hugeicons/core-free-icons/NotebookIcon";
+import { mdiPhone, mdiChurch, mdiBookOpen, mdiHammerWrench } from "@mdi/js";
+import classroomPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.00.jpeg";
+import studentsActive from "../assets/WhatsApp Image 2026-11-21 at 14.35.00 (2).jpeg";
 ---
 
-<SiteLayout title="Academics | Missio Dei Secondary School" description="Academics at Missio Dei Secondary School.">
+<SiteLayout
+  title="Academics and Learning | Missio Dei Secondary School"
+  description="Explore the learning priorities at Missio Dei Secondary School in Rukungiri: academic subjects, Christian values, practical skills and a balanced school day."
+>
+  <PageHero
+    eyebrow="Academics at Missio Dei"
+    title="Learning that prepares students for life"
+    description="We encourage students to grow through academic learning, Christian values and practical preparation for life and service."
+  >
+    <Button href="/admissions">Ask about joining</Button>
+    <Button href="tel:+256776885657" variant="outline" icon={mdiPhone}>Call the school</Button>
+  </PageHero>
+
+  <!-- Approach -->
+  <section class="academics-priorities section">
+    <Container>
+      <header class="academics-intro">
+        <span class="eyebrow">A balanced purpose</span>
+        <h2>More than lessons</h2>
+        <p>Our approach brings knowledge, character and practical growth together to help young people learn, lead and serve in Rukungiri and beyond.</p>
+      </header>
+      <div class="academics-grid">
+        <article class="academics-card">
+          <span class="academics-card__icon" aria-hidden="true"><SolidIcon path={mdiBookOpen} size={26} /></span>
+          <span class="academics-card__label">01 / Knowledge</span>
+          <h3>Academic growth</h3>
+          <p>We value curiosity, steady effort and a supportive environment where students can build understanding and confidence across all subjects.</p>
+        </article>
+        <article class="academics-card">
+          <span class="academics-card__icon" aria-hidden="true"><SolidIcon path={mdiChurch} size={26} /></span>
+          <span class="academics-card__label">02 / Character</span>
+          <h3>Faith and values</h3>
+          <p>Christian values guide the way students treat others, make choices and contribute to their community. Character formation is woven throughout school life.</p>
+        </article>
+        <article class="academics-card">
+          <span class="academics-card__icon" aria-hidden="true"><SolidIcon path={mdiHammerWrench} size={26} /></span>
+          <span class="academics-card__label">03 / Application</span>
+          <h3>Practical preparation</h3>
+          <p>Useful life skills help students connect learning with everyday life, future work and community service. Vocational training is part of the school programme.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Subjects -->
+  <section class="subjects-section patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="subjects-intro">
+        <span class="eyebrow">What students study</span>
+        <h2>Subjects and learning areas</h2>
+        <p>Missio Dei offers a broad secondary curriculum preparing students for Uganda National Examinations Board (UNEB) qualifications. The following subjects form the core of the school's teaching programme.</p>
+      </header>
+      <div class="subjects-grid">
+        <article class="subject-card">
+          <span class="subject-card__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={24} /></span>
+          <h3>English Language &amp; Literature</h3>
+          <p>Building communication, comprehension and writing skills as a foundation for all other learning.</p>
+        </article>
+        <article class="subject-card">
+          <span class="subject-card__icon" aria-hidden="true"><HugeIcon icon={CalculatorIcon} size={24} /></span>
+          <h3>Mathematics</h3>
+          <p>Developing numeracy, logical thinking and problem-solving abilities across all levels.</p>
+        </article>
+        <article class="subject-card">
+          <span class="subject-card__icon" aria-hidden="true"><HugeIcon icon={MicroscopeIcon} size={24} /></span>
+          <h3>Sciences</h3>
+          <p>Biology, Chemistry and Physics taught with emphasis on inquiry, observation and understanding the natural world.</p>
+        </article>
+        <article class="subject-card">
+          <span class="subject-card__icon" aria-hidden="true"><HugeIcon icon={GlobeIcon} size={24} /></span>
+          <h3>Social Studies &amp; Geography</h3>
+          <p>Helping students understand their local community, Uganda and the wider world.</p>
+        </article>
+        <article class="subject-card">
+          <span class="subject-card__icon" aria-hidden="true"><HugeIcon icon={ComputerIcon} size={24} /></span>
+          <h3>Computer Studies</h3>
+          <p>Introducing students to digital tools and technology skills essential for modern life and work.</p>
+        </article>
+        <article class="subject-card">
+          <span class="subject-card__icon" aria-hidden="true"><HugeIcon icon={NotebookIcon} size={24} /></span>
+          <h3>Religious Education</h3>
+          <p>Exploring Christian faith, values and the Bible as part of the school's core identity and mission.</p>
+        </article>
+        <article class="subject-card">
+          <span class="subject-card__icon" aria-hidden="true"><HugeIcon icon={Scissor01Icon} size={24} /></span>
+          <h3>Vocational &amp; Practical Skills</h3>
+          <p>Hands-on subjects such as tailoring that give students real-world skills for employment and self-sufficiency.</p>
+        </article>
+      </div>
+      <p class="subjects-note">For a full and current list of subjects and class arrangements, please contact the school directly.</p>
+    </Container>
+  </section>
+
+  <!-- School day -->
+  <section class="school-day section">
+    <Container>
+      <div class="school-day__layout">
+        <figure class="school-day__photo">
+          <img
+            src={classroomPhoto.src}
+            alt="Students engaged in learning at Missio Dei Secondary School"
+            loading="lazy"
+          />
+          <span class="photo-tape" aria-hidden="true"></span>
+          <figcaption>A day in the classroom</figcaption>
+        </figure>
+        <div class="school-day__copy">
+          <span class="eyebrow">The school day</span>
+          <h2>A structured, purposeful day</h2>
+          <p>The school day at Missio Dei is designed to balance academic learning, personal development and community life. Students follow a timetable that moves through core subjects, guided by teachers who know them by name.</p>
+          <div class="day-items">
+            <div class="day-item">
+              <span class="day-item__time">Morning</span>
+              <div>
+                <strong>Assembly and devotions</strong>
+                <p>The day begins together as a community with prayer, scripture and school notices.</p>
+              </div>
+            </div>
+            <div class="day-item">
+              <span class="day-item__time">Daytime</span>
+              <div>
+                <strong>Lessons and learning</strong>
+                <p>Structured classes across core academic subjects, practical skills and religious education.</p>
+              </div>
+            </div>
+            <div class="day-item">
+              <span class="day-item__time">Break</span>
+              <div>
+                <strong>Meals and community time</strong>
+                <p>Students share meals and time together, supported by the school's welfare contribution.</p>
+              </div>
+            </div>
+            <div class="day-item">
+              <span class="day-item__time">Afternoon</span>
+              <div>
+                <strong>Continued learning &amp; activities</strong>
+                <p>Afternoon lessons, group work, vocational skills and extracurricular activity.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Facilities -->
+  <section class="facilities-section patterned-section section">
+    <LearningPattern />
+    <Container>
+      <div class="facilities-layout">
+        <div class="facilities-copy">
+          <span class="eyebrow">Our learning environment</span>
+          <h2>Building a place where students can thrive</h2>
+          <p>Missio Dei is actively developing its facilities to create a learning environment that matches the ambition of its students. The school currently operates with:</p>
+          <ul class="facilities-list">
+            <li><span aria-hidden="true">↗</span> Dedicated classrooms for secondary level teaching</li>
+            <li><span aria-hidden="true">↗</span> A growing library with books and reference materials</li>
+            <li><span aria-hidden="true">↗</span> Practical learning spaces for vocational subjects</li>
+            <li><span aria-hidden="true">↗</span> Outdoor areas used for assembly, sports and group learning</li>
+            <li><span aria-hidden="true">↗</span> Computer access to support digital education</li>
+          </ul>
+          <p>The school is seeking partners to help expand these facilities further — particularly in computing, library resources and vocational equipment. If you can help, please get in touch.</p>
+          <Button href="/contact" variant="outline">Partner with us</Button>
+        </div>
+        <figure class="facilities-photo">
+          <img
+            src={studentsActive.src}
+            alt="Students working together in an outdoor learning activity at Missio Dei"
+            loading="lazy"
+          />
+          <span class="photo-tape" aria-hidden="true"></span>
+          <figcaption>Learning in action</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
   <AdmissionsCTA />
 </SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Approach ───────────────────────────────────────── */
+  .academics-intro {
+    max-width: 46rem;
+    margin-bottom: 2rem;
+  }
+
+  .academics-intro h2 { margin-top: 0.5rem; }
+  .academics-intro p { margin-top: 0.85rem; line-height: 1.8; font-size: var(--text-lg); }
+
+  .academics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .academics-card {
+    min-height: 17rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(74, 46, 20, 0.13);
+    background: var(--color-white);
+  }
+
+  .academics-card__icon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.75rem;
+  }
+
+  .academics-card__label {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .academics-card h3 { margin-bottom: 0.75rem; }
+  .academics-card p { line-height: 1.75; }
+
+  /* ── Subjects ───────────────────────────────────────── */
+  .subjects-section {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .subjects-intro {
+    max-width: 50rem;
+    margin-bottom: 2rem;
+  }
+
+  .subjects-intro h2 { margin-top: 0.5rem; }
+  .subjects-intro p { margin-top: 0.85rem; line-height: 1.8; }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .subject-card {
+    padding: 1.25rem;
+    border-top: 2px solid var(--color-gold);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .subject-card__icon {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.6rem;
+  }
+
+  .subject-card h3 {
+    font-size: var(--text-base);
+    color: var(--color-brown);
+    margin-bottom: 0.4rem;
+  }
+
+  .subject-card p { font-size: var(--text-sm); line-height: 1.7; }
+
+  .subjects-note {
+    margin-top: 1.5rem;
+    padding: 0.875rem 1.25rem;
+    border-left: 4px solid var(--color-gold);
+    background: rgba(255,255,255,0.65);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  /* ── School day ─────────────────────────────────────── */
+  .school-day__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .school-day__photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-1.1deg);
+    transition: transform 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .school-day__photo:hover { transform: rotate(0deg) translateY(-3px); }
+    .school-day__photo:hover img { transform: scale(1.015); }
+  }
+
+  .school-day__photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .school-day__photo figcaption {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.45rem;
+    left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .photo-tape {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 5rem;
+    height: 1.5rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  .school-day__copy {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .school-day__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .school-day__copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .day-items {
+    display: grid;
+    gap: 0;
+    margin-top: 0.25rem;
+  }
+
+  .day-item {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    align-items: start;
+  }
+
+  .day-item:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+
+  .day-item__time {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 0.25rem;
+  }
+
+  .day-item strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .day-item p { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Facilities ─────────────────────────────────────── */
+  .facilities-section {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .facilities-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .facilities-copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .facilities-copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .facilities-copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .facilities-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .facilities-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-brown);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .facilities-list span { color: var(--color-green); }
+
+  .facilities-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(1.1deg);
+    transition: transform 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .facilities-photo:hover { transform: rotate(0deg) translateY(-3px); }
+    .facilities-photo:hover img { transform: scale(1.015); }
+  }
+
+  .facilities-photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .facilities-photo figcaption {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.45rem;
+    left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  /* ── Responsive ─────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .school-day__layout,
+    .facilities-layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .facilities-photo { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .academics-grid,
+    .subjects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .academics-card,
+    .subject-card { min-height: auto; }
+    .academics-card__label { margin-bottom: 1.25rem; }
+
+    .school-day__photo { max-width: 34rem; }
+  }
+</style>

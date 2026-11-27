@@ -1,6 +1,506 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import NotebookIcon from "@hugeicons/core-free-icons/NotebookIcon";
+import { mdiPhone, mdiMapMarker } from "@mdi/js";
+import admissionsPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.02 (1).jpeg";
 ---
 
-<SiteLayout title="Admissions | Missio Dei Secondary School" description="Admissions at Missio Dei Secondary School.">
+<SiteLayout
+  title="Admissions | Missio Dei Secondary School, Rukungiri"
+  description="Contact Missio Dei Secondary School in Rukungiri for admissions information, requirements, scholarships and school visits."
+>
+  <PageHero
+    eyebrow="Admissions"
+    title="Take the first step"
+    description="We welcome enquiries from families interested in Missio Dei Secondary School. Contact the school directly for the latest admissions information."
+  >
+    <Button href="tel:+256776885657" icon={mdiPhone}>Call admissions</Button>
+    <Button href="/contact" variant="outline" icon={mdiMapMarker}>Visit or contact us</Button>
+  </PageHero>
+
+  <!-- Process -->
+  <section class="admissions-process section">
+    <Container>
+      <header class="admissions-intro">
+        <span class="eyebrow">How to enquire</span>
+        <h2>We'll help you find the right information</h2>
+        <p>Admission details can change each term. A quick conversation with the school is always the best way to confirm what applies now and to ask any questions your family may have.</p>
+      </header>
+      <ol class="admissions-steps">
+        <li>
+          <span class="admissions-step__number">01</span>
+          <div>
+            <h3>Get in touch</h3>
+            <p>Call the school on <a href="tel:+256776885657">+256 776 885 657</a> or visit us at Kitimba Ward, Rukungiri District, on any school day.</p>
+          </div>
+        </li>
+        <li>
+          <span class="admissions-step__number">02</span>
+          <div>
+            <h3>Ask about the current intake</h3>
+            <p>Confirm available places, entry requirements, fees, scholarship availability and important dates directly with the school.</p>
+          </div>
+        </li>
+        <li>
+          <span class="admissions-step__number">03</span>
+          <div>
+            <h3>Plan your next steps</h3>
+            <p>The school will explain what information or documents to bring and guide you through the enrolment process.</p>
+          </div>
+        </li>
+      </ol>
+    </Container>
+  </section>
+
+  <!-- What to expect / bring -->
+  <section class="admissions-expect patterned-section section">
+    <LearningPattern />
+    <Container>
+      <div class="admissions-expect__layout">
+        <figure class="admissions-photo-frame">
+          <img
+            src={admissionsPhoto.src}
+            alt="Students at Missio Dei Secondary School"
+            loading="lazy"
+          />
+          <span class="admissions-tape" aria-hidden="true"></span>
+          <figcaption>Joining the Missio Dei community</figcaption>
+        </figure>
+        <div class="admissions-expect__copy">
+          <span class="eyebrow">What to expect</span>
+          <h2>Preparing for enrolment</h2>
+          <p>When you contact the school about admissions, you will typically be asked to provide or discuss the following. These requirements may vary — always confirm with the school directly.</p>
+          <div class="expect-items">
+            <div class="expect-item">
+              <span class="expect-item__icon" aria-hidden="true"><HugeIcon icon={NotebookIcon} size={20} /></span>
+              <div>
+                <strong>Previous academic records</strong>
+                <p>Reports or certificates from your child's previous school showing their level of study completed.</p>
+              </div>
+            </div>
+            <div class="expect-item">
+              <span class="expect-item__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={20} /></span>
+              <div>
+                <strong>Birth certificate or ID</strong>
+                <p>Proof of the student's identity and age to confirm eligibility for the appropriate class level.</p>
+              </div>
+            </div>
+            <div class="expect-item">
+              <span class="expect-item__icon" aria-hidden="true"><HugeIcon icon={GraduationCapIcon} size={20} /></span>
+              <div>
+                <strong>Family contact information</strong>
+                <p>Parent or guardian name, address and phone number for the school's records and communication.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Scholarships -->
+  <section class="admissions-scholarships section">
+    <Container>
+      <div class="admissions-scholarships__layout">
+        <div>
+          <span class="eyebrow">Scholarships</span>
+          <h2>Financial support available</h2>
+          <p>Missio Dei believes every young person in Rukungiri deserves access to quality secondary education. The school receives students on scholarships and welcomes enquiries from families who may need support with fees.</p>
+          <p>If you are interested in scholarship availability — either as a family seeking support or as an individual or organisation wanting to sponsor a student — please contact the school directly to discuss what is possible.</p>
+          <div class="scholarships-actions">
+            <Button href="tel:+256776885657" icon={mdiPhone}>Ask about scholarships</Button>
+            <Button href="/fees-and-scholarships" variant="outline">View fees information</Button>
+          </div>
+        </div>
+        <div class="admissions-fee-summary">
+          <span class="eyebrow">Fee summary</span>
+          <div class="fee-row">
+            <span>Per term</span>
+            <strong>$150</strong>
+          </div>
+          <div class="fee-row">
+            <span>Per year</span>
+            <strong>$450</strong>
+          </div>
+          <div class="fee-row fee-row--welfare">
+            <span>Monthly welfare</span>
+            <strong>$20 <em>/month</em></strong>
+          </div>
+          <p class="fee-disclaimer">Fees may change. Please confirm current amounts directly with the school before making arrangements.</p>
+          <a href="/fees-and-scholarships" class="fee-link">Full fees and scholarships information →</a>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- FAQ -->
+  <section class="admissions-faq patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="faq-intro">
+        <span class="eyebrow">Common questions</span>
+        <h2>Answers to what families often ask</h2>
+      </header>
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>What age or class level does Missio Dei accept?</h3>
+          <p>Missio Dei is a secondary school accepting students at secondary level. The school will confirm current class availability and entry levels when you contact them directly.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Does the school offer boarding?</h3>
+          <p>Please contact the school to ask about current boarding arrangements. The situation can vary and the school will give you accurate up-to-date information.</p>
+        </article>
+        <article class="faq-item">
+          <h3>When does the school year begin?</h3>
+          <p>The school follows Uganda's academic calendar with three terms per year. Contact the school for the current year's specific term dates before planning travel or making arrangements.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can my child join mid-term or mid-year?</h3>
+          <p>This depends on current availability and the academic stage of your child. Call the school to discuss your situation and they will advise on the best course of action.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is the school only for Christian students?</h3>
+          <p>Missio Dei is a Christian school and faith is central to its identity and teaching. Families considering the school should understand that Christian values, prayer and religious education are part of daily school life.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How do I arrange a visit to the school?</h3>
+          <p>Visits are welcome on any school day. Call <a href="tel:+256776885657">+256 776 885 657</a> ahead of time to let the school know you are coming so they can ensure someone is available to meet you.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Note -->
+  <section class="admissions-note section">
+    <Container>
+      <div class="admissions-note__card">
+        <div>
+          <span class="eyebrow">Before you apply</span>
+          <h2>Check details with the school</h2>
+          <p>This website gives general information only. Fees, term dates, entry requirements and availability all change. Please confirm current details with the school before making any arrangements.</p>
+        </div>
+        <Button href="tel:+256776885657" icon={mdiPhone}>+256 776 885 657</Button>
+      </div>
+    </Container>
+  </section>
 </SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Process ────────────────────────────────────────── */
+  .admissions-intro {
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .admissions-intro h2 { margin-top: 0.5rem; }
+  .admissions-intro p { margin-top: 0.85rem; line-height: 1.8; font-size: var(--text-lg); }
+
+  .admissions-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .admissions-steps li {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    min-height: 14rem;
+    padding: 1.5rem;
+    border-top: 2px solid var(--color-gold);
+    background: var(--color-white);
+    border: 1px solid rgba(74, 46, 20, 0.12);
+    border-top: 2px solid var(--color-gold);
+  }
+
+  .admissions-step__number {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .admissions-steps h3 { margin-bottom: 0.5rem; }
+  .admissions-steps p { line-height: 1.7; }
+  .admissions-steps a { color: var(--color-green); font-weight: 600; }
+
+  /* ── Expect ─────────────────────────────────────────── */
+  .admissions-expect {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .admissions-expect__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .admissions-photo-frame {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-1.25deg);
+    transition: transform 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .admissions-photo-frame:hover { transform: rotate(0deg) translateY(-3px); }
+    .admissions-photo-frame:hover img { transform: scale(1.015); }
+  }
+
+  .admissions-photo-frame img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .admissions-photo-frame figcaption {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.45rem;
+    left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .admissions-tape {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 5rem;
+    height: 1.5rem;
+    transform: translateX(-50%) rotate(2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  .admissions-expect__copy {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .admissions-expect__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .admissions-expect__copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .expect-items {
+    display: grid;
+    gap: 0;
+  }
+
+  .expect-item {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    align-items: start;
+  }
+
+  .expect-item:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+
+  .expect-item__icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--color-green);
+    padding-top: 0.1rem;
+  }
+
+  .expect-item strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .expect-item p { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Scholarships ───────────────────────────────────── */
+  .admissions-scholarships__layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .admissions-scholarships__layout > div:first-child h2 { margin-top: 0.5rem; font-size: clamp(2rem, 4vw, 2.75rem); }
+  .admissions-scholarships__layout > div:first-child p { margin-top: 0.85rem; line-height: 1.8; font-size: var(--text-lg); }
+
+  .scholarships-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: 1.25rem;
+  }
+
+  .admissions-fee-summary {
+    display: grid;
+    gap: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid rgba(74, 46, 20, 0.14);
+    background: var(--color-sand);
+  }
+
+  .admissions-fee-summary > .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .fee-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.1);
+  }
+
+  .fee-row span {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  .fee-row strong {
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 800;
+  }
+
+  .fee-row--welfare strong {
+    color: var(--color-green);
+  }
+
+  .fee-row em {
+    font-size: var(--text-xs);
+    font-style: normal;
+    color: var(--color-muted);
+  }
+
+  .fee-disclaimer {
+    margin-top: 0.875rem;
+    font-size: var(--text-xs);
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .fee-link {
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--color-green);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .fee-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  /* ── FAQ ────────────────────────────────────────────── */
+  .admissions-faq {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .faq-intro {
+    max-width: 42rem;
+    margin-bottom: 2rem;
+  }
+
+  .faq-intro h2 { margin-top: 0.5rem; }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .faq-item {
+    padding: 1.5rem;
+    border: 1px solid rgba(74, 46, 20, 0.12);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .faq-item h3 {
+    font-size: var(--text-base);
+    color: var(--color-brown);
+    margin-bottom: 0.6rem;
+    line-height: 1.4;
+  }
+
+  .faq-item p { font-size: var(--text-sm); line-height: 1.75; }
+  .faq-item a { color: var(--color-green); font-weight: 600; }
+
+  /* ── Note ───────────────────────────────────────────── */
+  .admissions-note { background: var(--color-white); }
+
+  .admissions-note__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-left: 4px solid var(--color-gold);
+    background: var(--color-sand);
+  }
+
+  .admissions-note__card > div { max-width: 42rem; }
+  .admissions-note__card h2 { margin-top: 0.5rem; font-size: clamp(1.75rem, 3vw, 2.25rem); }
+  .admissions-note__card p { margin-top: 0.75rem; line-height: 1.75; }
+
+  /* ── Responsive ─────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .admissions-expect__layout,
+    .admissions-scholarships__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .admissions-photo-frame { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .admissions-steps,
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .admissions-steps li { min-height: auto; }
+
+    .admissions-note__card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .scholarships-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .scholarships-actions :global(.button) { width: 100%; }
+  }
+</style>

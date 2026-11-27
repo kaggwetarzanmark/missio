@@ -1,8 +1,176 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import AdmissionsCTA from "../components/AdmissionsCTA.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import { mdiPhone } from "@mdi/js";
+
+import schoolSign       from "../assets/WhatsApp Image 2026-11-21 at 14.35.00 (1).jpeg";
+import campusAssembly   from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (3).jpeg";
+import campusGathering  from "../assets/WhatsApp Image 2026-11-21 at 14.35.02.jpeg";
+import outdoorActivity  from "../assets/WhatsApp Image 2026-11-21 at 14.34.58 (3).jpeg";
+import fieldTrip        from "../assets/WhatsApp Image 2026-11-21 at 14.34.58.jpeg";
+import studentsWorking  from "../assets/WhatsApp Image 2026-11-21 at 14.34.59.jpeg";
+import groupActivity    from "../assets/WhatsApp Image 2026-11-21 at 14.34.59 (1).jpeg";
+import studentsTogether from "../assets/WhatsApp Image 2026-11-21 at 14.34.59 (2).jpeg";
+import studentsActive   from "../assets/WhatsApp Image 2026-11-21 at 14.35.00 (2).jpeg";
+import studentsNotes    from "../assets/WhatsApp Image 2026-11-21 at 14.35.00.jpeg";
+import communityPhoto   from "../assets/WhatsApp Image 2026-11-21 at 14.34.58 (1).jpeg";
+import studentGathering from "../assets/WhatsApp Image 2026-11-21 at 14.35.02 (1).jpeg";
+import studentsGathered from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (1).jpeg";
+import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2).jpeg";
+import campusLife3a     from "../assets/WhatsApp Image 2026-11-21 at 14.35.03 (1).jpeg";
+import campusLife3b     from "../assets/WhatsApp Image 2026-11-21 at 14.35.03 (3).jpeg";
+import campusLife3c     from "../assets/WhatsApp Image 2026-11-21 at 14.35.03.jpeg";
+
+const photos = [
+  { src: schoolSign,       alt: "Missio Dei Secondary School sign at the school entrance" },
+  { src: outdoorActivity,  alt: "Students taking part in an outdoor learning activity" },
+  { src: communityPhoto,   alt: "Missio Dei students together during an outdoor school activity" },
+  { src: fieldTrip,        alt: "Students wearing life jackets during an outdoor school visit" },
+  { src: campusAssembly,   alt: "Students standing together on the school grounds" },
+  { src: groupActivity,    alt: "Students gathered for a group activity" },
+  { src: studentsNotes,    alt: "Students engaged in learning at Missio Dei" },
+  { src: studentsTogether, alt: "Students in green sweaters on a school outing" },
+  { src: studentsGathered, alt: "A group of Missio Dei students gathered on campus" },
+  { src: studentsWorking,  alt: "Students working together outdoors" },
+  { src: scholarshipPhoto, alt: "Missio Dei students gathered on the school grounds" },
+  { src: studentsActive,   alt: "Students in an active outdoor learning session" },
+  { src: campusGathering,  alt: "Students gathered outdoors at school" },
+  { src: studentGathering, alt: "Students at Missio Dei Secondary School" },
+  { src: campusLife3a,     alt: "Students and staff during a school community event" },
+  { src: campusLife3b,     alt: "Students at a school gathering outdoors" },
+  { src: campusLife3c,     alt: "School community gathered together" },
+];
 ---
 
-<SiteLayout title="Gallery | Missio Dei Secondary School" description="Gallery for Missio Dei Secondary School.">
-  <AdmissionsCTA />
+<SiteLayout
+  title="Photo Gallery | Missio Dei Secondary School, Rukungiri"
+  description="Browse photos of school life, student activities, campus and community moments from Missio Dei Secondary School in Rukungiri, Uganda."
+>
+  <PageHero
+    eyebrow="Life at Missio Dei"
+    title="A glimpse of our school community"
+    description="Browse photos from campus life, student learning, school visits and community moments at Missio Dei Secondary School in Rukungiri."
+  >
+    <Button href="/contact">Plan a visit</Button>
+    <Button href="tel:+256776885657" variant="outline" icon={mdiPhone}>Get in touch</Button>
+  </PageHero>
+
+  <section class="gallery-section patterned-section section">
+    <LearningPattern />
+    <Container>
+      <div class="gallery-grid">
+        {photos.map((photo, index) => (
+          <figure class:list={["gallery-photo", index % 5 === 1 && "gallery-photo--tall", index % 7 === 3 && "gallery-photo--wide"]}>
+            <img src={photo.src.src} alt={photo.alt} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    </Container>
+  </section>
 </SiteLayout>
+
+<style>
+  .gallery-section {
+    background: #f7eddd;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .gallery-photo {
+    position: relative;
+    align-self: start;
+    margin: 0;
+    padding: 0.625rem 0.625rem 0.625rem;
+    background: var(--color-white);
+    box-shadow: 0 0.75rem 1.5rem rgba(59, 36, 16, 0.12);
+    transform: rotate(-1deg);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .gallery-photo:nth-child(even) {
+    transform: rotate(1.2deg);
+  }
+
+  .gallery-photo::before {
+    content: "";
+    position: absolute;
+    top: -0.65rem;
+    left: 50%;
+    width: 4.5rem;
+    height: 1.3rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(235, 206, 145, 0.68);
+    z-index: 1;
+  }
+
+  .gallery-photo:nth-child(even)::before {
+    transform: translateX(-50%) rotate(2deg);
+  }
+
+  @media (hover: hover) {
+    .gallery-photo:hover {
+      z-index: 1;
+      transform: rotate(0deg) scale(1.025);
+      box-shadow: 0 1rem 2rem rgba(59, 36, 16, 0.18);
+    }
+
+    .gallery-photo:hover img {
+      transform: scale(1.015);
+    }
+  }
+
+  .gallery-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .gallery-photo--tall img {
+    aspect-ratio: 0.75;
+  }
+
+  .gallery-photo--wide {
+    grid-column: span 2;
+  }
+
+  .gallery-photo--wide img {
+    aspect-ratio: 2;
+  }
+
+  @media (max-width: 700px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gallery-photo--wide {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-photo--wide {
+      grid-column: auto;
+    }
+
+    .gallery-photo img,
+    .gallery-photo--tall img {
+      aspect-ratio: 1;
+    }
+  }
+</style>

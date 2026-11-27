@@ -1,8 +1,386 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import AdmissionsCTA from "../components/AdmissionsCTA.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import { mdiPhone } from "@mdi/js";
+import schoolSignPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.00 (1).jpeg";
 ---
 
-<SiteLayout title="News | Missio Dei Secondary School" description="News from Missio Dei Secondary School.">
-  <AdmissionsCTA />
+<SiteLayout
+  title="News and Updates | Missio Dei Secondary School"
+  description="Updates, school highlights and community news from Missio Dei Secondary School in Rukungiri. Contact the school for the latest information."
+>
+  <PageHero
+    eyebrow="News and updates"
+    title="What's happening at Missio Dei"
+    description="A place for school announcements, community highlights and important updates from Missio Dei Secondary School in Rukungiri."
+  >
+    <Button href="tel:+256776885657" icon={mdiPhone}>Ask for the latest updates</Button>
+  </PageHero>
+
+  <!-- Noticeboard -->
+  <section class="news-board section">
+    <Container>
+      <div class="news-board__card">
+        <div class="news-board__mark" aria-hidden="true">M<span>D</span></div>
+        <div class="news-board__content">
+          <span class="eyebrow">School noticeboard</span>
+          <h2>Updates will appear here</h2>
+          <p>There are no school announcements published on this page yet. For current term dates, events, fees or notices, please contact the school directly — they will give you the most accurate and up-to-date information available.</p>
+          <Button href="tel:+256776885657" icon={mdiPhone}>Call +256 776 885 657</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Milestones -->
+  <section class="news-milestones patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="milestones-intro">
+        <span class="eyebrow">Our journey</span>
+        <h2>School highlights and milestones</h2>
+        <p>Missio Dei has grown steadily since its founding. Here are some of the moments that have shaped who we are as a school community.</p>
+      </header>
+      <div class="milestones-layout">
+        <figure class="milestones-photo">
+          <img
+            src={schoolSignPhoto.src}
+            alt="Missio Dei Secondary School sign at the school entrance"
+            loading="lazy"
+          />
+          <span class="milestones-tape" aria-hidden="true"></span>
+          <figcaption>Missio Dei Secondary School, Rukungiri</figcaption>
+        </figure>
+        <div class="milestones-list">
+          <article class="milestone">
+            <span class="milestone__marker" aria-hidden="true"></span>
+            <div>
+              <h3>School founded in Rukungiri</h3>
+              <p>Missio Dei Secondary School was established in Kitimba Ward, Rukungiri District, with a vision to bring quality Christian education to the local community.</p>
+            </div>
+          </article>
+          <article class="milestone">
+            <span class="milestone__marker" aria-hidden="true"></span>
+            <div>
+              <h3>First student cohort enrolled</h3>
+              <p>The school welcomed its first students, beginning the journey of "Educating Excellent Leaders" in Western Uganda.</p>
+            </div>
+          </article>
+          <article class="milestone">
+            <span class="milestone__marker" aria-hidden="true"></span>
+            <div>
+              <h3>Scholarship programme established</h3>
+              <p>Missio Dei began receiving students on scholarships, opening the doors of education to young people whose families needed financial support.</p>
+            </div>
+          </article>
+          <article class="milestone">
+            <span class="milestone__marker" aria-hidden="true"></span>
+            <div>
+              <h3>Growing with the community</h3>
+              <p>The school continues to grow in student numbers, staff, resources and community partnerships — always guided by its founding mission.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Community life -->
+  <section class="news-community section">
+    <Container>
+      <header class="community-intro">
+        <span class="eyebrow">Community life</span>
+        <h2>Life at Missio Dei beyond the classroom</h2>
+        <p>School life at Missio Dei extends well beyond academic lessons. Students are part of a community shaped by faith, shared purpose and daily life together.</p>
+      </header>
+      <div class="community-highlights">
+        <article class="highlight-card">
+          <div class="highlight-card__number">01</div>
+          <h3>Morning devotions</h3>
+          <p>Each school day begins with the whole community gathering for prayer, scripture reading and reflection — setting the tone for the day ahead.</p>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-card__number">02</div>
+          <h3>Outdoor learning</h3>
+          <p>Students regularly take their learning outside the classroom — whether for group projects, practical activities, or the kind of conversations that happen best under a tree.</p>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-card__number">03</div>
+          <h3>School outings and visits</h3>
+          <p>Missio Dei organises educational trips and visits to broaden students' horizons and connect their classroom learning to the wider world.</p>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-card__number">04</div>
+          <h3>Student welfare and care</h3>
+          <p>The monthly welfare contribution ensures students have access to meals, books and support — so that every student can focus on learning regardless of their circumstances.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Stay connected links -->
+  <section class="news-links patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="news-links__intro">
+        <span class="eyebrow">Stay connected</span>
+        <h2>Explore the school</h2>
+        <p>Discover more about what Missio Dei has to offer — or get in touch with us directly.</p>
+      </header>
+      <div class="news-links__grid">
+        <a href="/gallery"><span>01</span><strong>See school life in photos</strong><span aria-hidden="true">→</span></a>
+        <a href="/admissions"><span>02</span><strong>Ask about admissions</strong><span aria-hidden="true">→</span></a>
+        <a href="/fees-and-scholarships"><span>03</span><strong>Fees and scholarships</strong><span aria-hidden="true">→</span></a>
+        <a href="/contact"><span>04</span><strong>Contact or visit us</strong><span aria-hidden="true">→</span></a>
+      </div>
+    </Container>
+  </section>
 </SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Noticeboard ────────────────────────────────────── */
+  .news-board__card {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    padding: clamp(1.5rem, 5vw, 4rem);
+    border: 1px solid rgba(74, 46, 20, 0.14);
+    background: var(--color-white);
+    box-shadow: 0 1rem 2rem rgba(59, 36, 16, 0.06);
+  }
+
+  .news-board__mark {
+    display: grid;
+    width: min(100%, 10rem);
+    aspect-ratio: 1;
+    border: 1px solid rgba(22, 101, 52, 0.32);
+    border-radius: 50%;
+    color: var(--color-green);
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: 1;
+    place-items: center;
+  }
+
+  .news-board__mark span {
+    margin-left: 1.4em;
+    margin-top: -1.1em;
+    color: var(--color-gold);
+    font-size: 0.6em;
+  }
+
+  .news-board__content {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  .news-board__content h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+  .news-board__content p { max-width: 42rem; line-height: 1.8; }
+
+  /* ── Milestones ─────────────────────────────────────── */
+  .news-milestones {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .milestones-intro {
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .milestones-intro h2 { margin-top: 0.5rem; }
+  .milestones-intro p { margin-top: 0.75rem; line-height: 1.75; font-size: var(--text-lg); }
+
+  .milestones-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .milestones-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-1.25deg);
+    transition: transform 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .milestones-photo:hover { transform: rotate(0deg) translateY(-3px); }
+    .milestones-photo:hover img { transform: scale(1.015); }
+  }
+
+  .milestones-photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .milestones-photo figcaption {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.45rem;
+    left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .milestones-tape {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 5rem;
+    height: 1.5rem;
+    transform: translateX(-50%) rotate(2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  .milestones-list {
+    display: grid;
+    gap: 0;
+  }
+
+  .milestone {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    align-items: start;
+  }
+
+  .milestone:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+
+  .milestone__marker {
+    display: block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-top: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-gold);
+    flex-shrink: 0;
+  }
+
+  .milestone h3 { font-size: var(--text-base); color: var(--color-brown); margin-bottom: 0.4rem; }
+  .milestone p { font-size: var(--text-sm); line-height: 1.75; }
+
+  /* ── Community life ─────────────────────────────────── */
+  .community-intro {
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .community-intro h2 { margin-top: 0.5rem; }
+  .community-intro p { margin-top: 0.75rem; line-height: 1.75; font-size: var(--text-lg); }
+
+  .community-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .highlight-card {
+    padding: 1.75rem;
+    border: 1px solid rgba(74, 46, 20, 0.12);
+    background: var(--color-white);
+  }
+
+  .highlight-card__number {
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .highlight-card h3 { font-size: var(--text-xl); margin-bottom: 0.6rem; }
+  .highlight-card p { line-height: 1.75; }
+
+  /* ── Stay connected ─────────────────────────────────── */
+  .news-links {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .news-links__intro {
+    margin-bottom: 1.5rem;
+  }
+
+  .news-links__intro h2 { margin-top: 0.5rem; }
+  .news-links__intro p { margin-top: 0.5rem; }
+
+  .news-links__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .news-links__grid a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    min-height: 8rem;
+    align-content: space-between;
+    padding: 1.25rem;
+    border: 1px solid rgba(74, 46, 20, 0.14);
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--color-brown);
+    text-decoration: none;
+    transition: transform 160ms ease, border-color 160ms ease;
+  }
+
+  .news-links__grid a:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-green);
+  }
+
+  .news-links__grid a span:first-child {
+    grid-column: 1 / -1;
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .news-links__grid strong { align-self: end; }
+
+  .news-links__grid a span:last-child {
+    color: var(--color-green);
+    font-size: 1.25rem;
+  }
+
+  /* ── Responsive ─────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .milestones-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .milestones-photo { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .news-board__card { grid-template-columns: 1fr; }
+    .news-board__mark { width: 7rem; }
+    .community-highlights { grid-template-columns: 1fr; }
+    .news-links__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .news-links__grid { grid-template-columns: 1fr; }
+  }
+</style>
