@@ -1,4 +1,4 @@
----
+﻿---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Container from "../components/Container.astro";
 import Button from "../components/Button.astro";
@@ -16,18 +16,18 @@ import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
 import LightbulbIcon from "@hugeicons/core-free-icons/LightbulbIcon";
 import MicroscopeIcon from "@hugeicons/core-free-icons/MicroscopeIcon";
 import { mdiBookOpen, mdiHammerWrench, mdiHeart, mdiMapMarker, mdiPhone, mdiSchool, mdiChurch, mdiPalette, mdiRunFast, mdiHandHeart } from "@mdi/js";
-import building from "../assets/school-building.jpg";
-import greenUniform from "../assets/green-uniform.jpg";
-import brownUniform from "../assets/brown-uniform.jpg";
-import schoolVisit from "../assets/school-visit.jpg";
-import outdoorStudents from "../assets/WhatsApp Image 2026-11-21 at 14.34.58 (2).jpeg";
-import studentActivity from "../assets/WhatsApp Image 2026-11-21 at 14.34.59 (3).jpeg";
-import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2).jpeg";
+import building from "../assets/34_missio_dei_school_building.jpg";
+import greenUniform from "../assets/33_students_in_green_school_uniform.jpg";
+import brownUniform from "../assets/32_students_in_brown_school_uniform.jpg";
+import schoolVisit from "../assets/01_students_trying_on_life_jackets.jpeg";
+import outdoorStudents from "../assets/16_students_assembled_for_scouting.jpeg";
+import studentActivity from "../assets/24_students_presenting_on_whiteboard.jpeg";
+import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg";
 ---
 
 <SiteLayout
   title="Missio Dei Secondary School | Rukungiri, Uganda"
-  description="Missio Dei Secondary School in Rukungiri, Uganda — Educating the Mind. Transforming the Heart. Empowering the Hands. Every child matters. Every talent counts."
+  description="Missio Dei Secondary School in Rukungiri, Uganda, Educating the Mind. Transforming the Heart. Empowering the Hands. Every child matters. Every talent counts."
 >
   <section class="home-hero">
     <LearningPattern variant="hero" />
@@ -35,9 +35,9 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
       <div class="hero-layout">
         <div class="hero-copy">
           <em class="eyebrow">Rukungiri, Western Uganda</em>
-          <h1>Every Child Matters.<br/>Every Talent Counts.</h1>
+          <h1>Every Child Matters. Every Talent Counts.</h1>
           <p class="hero-tagline">Educating the Mind. Transforming the Heart. Empowering the Hands.</p>
-          <p>Missio Dei Secondary School develops the whole person — academically, spiritually, practically and creatively — so every learner can flourish.</p>
+          <p>Missio Dei Secondary School develops the whole person: academically, spiritually, practically and creatively, so every learner can flourish.</p>
           <div class="hero-actions">
             <Button href="/admissions" icon={mdiSchool}>Apply for admission</Button>
             <Button href="/opportunity" variant="outline" icon={mdiHandHeart}>Apply for a scholarship</Button>
@@ -354,14 +354,14 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
             <p>Healthy bodies, teamwork, relationships, leadership, resilience and responsible citizenship.</p>
           </article>
         </div>
-        <p class="dimensions-verse"><em>"Jesus grew in wisdom, stature, and favour with God and people."</em> — Luke 2:52</p>
+        <p class="dimensions-verse"><em>"Jesus grew in wisdom, stature, and favour with God and people."</em>, Luke 2:52</p>
       </Container>
     </section>
 
     <section class="get-involved-section section">
       <Container>
         <SectionHeading title="Get involved" eyebrow="Ways to connect">
-          <p>There are many ways to be part of the Missio Dei story — as a family, a supporter, a partner or a friend.</p>
+          <p>There are many ways to be part of the Missio Dei story, as a family, a supporter, a partner or a friend.</p>
         </SectionHeading>
         <div class="involved-grid">
           <a href="/admissions" class="involved-card">
@@ -376,7 +376,7 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
           </a>
           <a href="/opportunity#partner" class="involved-card">
             <strong>Partner with Missio Dei</strong>
-            <p>Churches, businesses and individuals — your support changes lives. Find out how to get involved.</p>
+            <p>Churches, businesses and individuals, your support changes lives. Find out how to get involved.</p>
             <span aria-hidden="true">→</span>
           </a>
           <a href="/contact" class="involved-card">
@@ -422,7 +422,7 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding-block: 2.5rem 5.5rem;
+    padding-block: 4rem 6rem;
     background-color: var(--color-sand);
   }
 
@@ -430,16 +430,16 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 3.5rem;
+    gap: 4rem;
   }
 
   .hero-copy {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.375rem;
+    gap: 1rem;
   }
 
   .eyebrow {
@@ -452,31 +452,36 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
 
   .hero-copy h1 {
     font-size: var(--text-hero);
+    line-height: 1.08;
   }
 
-  .hero-copy > p {
+  .hero-copy > p:not(.hero-tagline) {
     font-size: var(--text-lg);
-    line-height: 1.6;
+    line-height: 1.65;
+    color: var(--color-muted);
+    max-width: 38rem;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.875rem;
+    margin-top: 0.25rem;
   }
 
   .hero-photos {
     display: grid;
     min-width: 0;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr 1fr;
     gap: 1rem;
+    height: 32rem;
   }
 
   .hero-photo {
     position: relative;
     width: 100%;
-    height: 13.25rem;
+    height: 100%;
     min-width: 0;
     margin: 0;
     padding: 0.625rem;
@@ -497,7 +502,6 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
 
   .hero-photo--main {
     height: 100%;
-    min-height: 27.5rem;
     grid-row: span 2;
     transform: rotate(-1.25deg);
   }
@@ -1021,14 +1025,14 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
     font-weight: 600;
     color: var(--color-green);
     letter-spacing: 0.01em;
-    margin-bottom: -0.25rem;
+    line-height: 1.5;
   }
 
   .hero-secondary-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: -0.25rem;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
   }
 
   .hero-secondary-actions a {
@@ -1276,7 +1280,8 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
       gap: 2.5rem;
     }
     .hero-photos {
-      grid-template-rows: 20rem 12rem;
+      height: 22rem;
+      grid-template-rows: 1fr 1fr;
     }
 
     .dimensions-grid { grid-template-columns: repeat(3, 1fr); }
@@ -1284,7 +1289,6 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
     .discover-grid   { grid-template-columns: repeat(2, 1fr); }
     .hero-photo--main {
       height: 100%;
-      min-height: 0;
       grid-column: 1 / -1;
       grid-row: 1;
     }
@@ -1296,11 +1300,12 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
 
   @media (max-width: 600px) {
     .home-hero {
-      padding-top: 1rem;
+      padding-block: 2.5rem 4rem;
     }
 
     .hero-photos {
-      grid-template-rows: min(62vw, 15rem) 8rem;
+      height: auto;
+      grid-template-rows: min(60vw, 14rem) min(32vw, 8rem);
       gap: 0.625rem;
     }
 

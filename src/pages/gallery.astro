@@ -6,60 +6,62 @@ import Button from "../components/Button.astro";
 import LearningPattern from "../components/LearningPattern.astro";
 import { mdiPhone } from "@mdi/js";
 
-import schoolSign       from "../assets/WhatsApp Image 2026-11-21 at 14.35.00 (1).jpeg";
-import campusAssembly   from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (3).jpeg";
-import campusGathering  from "../assets/WhatsApp Image 2026-11-21 at 14.35.02.jpeg";
-import outdoorActivity  from "../assets/WhatsApp Image 2026-11-21 at 14.34.58 (3).jpeg";
-import fieldTrip        from "../assets/WhatsApp Image 2026-11-21 at 14.34.58.jpeg";
-import studentsWorking  from "../assets/WhatsApp Image 2026-11-21 at 14.34.59.jpeg";
-import groupActivity    from "../assets/WhatsApp Image 2026-11-21 at 14.34.59 (1).jpeg";
-import studentsTogether from "../assets/WhatsApp Image 2026-11-21 at 14.34.59 (2).jpeg";
-import studentsActive   from "../assets/WhatsApp Image 2026-11-21 at 14.35.00 (2).jpeg";
-import studentsNotes    from "../assets/WhatsApp Image 2026-11-21 at 14.35.00.jpeg";
-import communityPhoto   from "../assets/WhatsApp Image 2026-11-21 at 14.34.58 (1).jpeg";
-import studentGathering from "../assets/WhatsApp Image 2026-11-21 at 14.35.02 (1).jpeg";
-import studentsGathered from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (1).jpeg";
-import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2).jpeg";
-import campusLife3a     from "../assets/WhatsApp Image 2026-11-21 at 14.35.03 (1).jpeg";
-import campusLife3b     from "../assets/WhatsApp Image 2026-11-21 at 14.35.03 (3).jpeg";
-import campusLife3c     from "../assets/WhatsApp Image 2026-11-21 at 14.35.03.jpeg";
-import dec1a from "../assets/WhatsApp Image 2026-12-01 at 19.50.47 (1).jpeg";
-import dec1b from "../assets/WhatsApp Image 2026-12-01 at 19.50.47 (2).jpeg";
-import dec1c from "../assets/WhatsApp Image 2026-12-01 at 19.50.47.jpeg";
-import dec2a from "../assets/WhatsApp Image 2026-12-01 at 19.50.48 (1).jpeg";
-import dec2b from "../assets/WhatsApp Image 2026-12-01 at 19.50.48 (2).jpeg";
-import dec2c from "../assets/WhatsApp Image 2026-12-01 at 19.50.48.jpeg";
-import dec3a from "../assets/WhatsApp Image 2026-12-01 at 19.50.49 (1).jpeg";
-import dec3b from "../assets/WhatsApp Image 2026-12-01 at 19.50.49 (2).jpeg";
-import dec3c from "../assets/WhatsApp Image 2026-12-01 at 19.50.49.jpeg";
+import img01 from "../assets/01_students_trying_on_life_jackets.jpeg";
+import img02 from "../assets/02_studying_life_jacket_gear.jpeg";
+import img03 from "../assets/03_students_in_river_workshop.jpeg";
+import img04 from "../assets/04_student_life_jacket_fitting.jpeg";
+import img05 from "../assets/05_poolside_safety_briefing.jpeg";
+import img06 from "../assets/06_students_waiting_at_pool.jpeg";
+import img07 from "../assets/07_students_discussing_at_poolside.jpeg";
+import img08 from "../assets/08_instructor_leading_poolside_activity.jpeg";
+import img09 from "../assets/09_students_carrying_training_equipment.jpeg";
+import img11 from "../assets/11_notice_sign_with_training_building.jpeg";
+import img12 from "../assets/12_notice_sign_and_scouting_group.jpeg";
+import img13 from "../assets/13_scouting_notice_sign_at_field.jpeg";
+import img15 from "../assets/15_students_preparing_a_scouting_activity.jpeg";
+import img16 from "../assets/16_students_assembled_for_scouting.jpeg";
+import img17 from "../assets/17_scouting_assembly_with_visitors.jpeg";
+import img18 from "../assets/18_students_in_scouting_line.jpeg";
+import img19 from "../assets/19_scouting_demonstration_in_progress.jpeg";
+import img20 from "../assets/20_scouting_demonstration_part_two.jpeg";
+import img22 from "../assets/22_scouting_group_wide_view.jpeg";
+import img23 from "../assets/23_students_collaborating_at_laptop.jpeg";
+import img24 from "../assets/24_students_presenting_on_whiteboard.jpeg";
+import img26 from "../assets/26_team_inspecting_laptop_project.jpeg";
+import img27 from "../assets/27_instructor_demonstrating_project_setup.jpeg";
+import img28 from "../assets/28_students_testing_electronic_project.jpeg";
+import img29 from "../assets/29_visitor_working_on_assembled_project.jpeg";
+import img30 from "../assets/30_students_examining_electronics.jpeg";
+import img31 from "../assets/31_team_testing_laptop_and_tools.jpeg";
 
 const photos = [
-  { src: schoolSign,       alt: "Missio Dei Secondary School sign at the school entrance" },
-  { src: outdoorActivity,  alt: "Students taking part in an outdoor learning activity" },
-  { src: communityPhoto,   alt: "Missio Dei students together during an outdoor school activity" },
-  { src: fieldTrip,        alt: "Students wearing life jackets during an outdoor school visit" },
-  { src: campusAssembly,   alt: "Students standing together on the school grounds" },
-  { src: groupActivity,    alt: "Students gathered for a group activity" },
-  { src: studentsNotes,    alt: "Students engaged in learning at Missio Dei" },
-  { src: studentsTogether, alt: "Students in green sweaters on a school outing" },
-  { src: studentsGathered, alt: "A group of Missio Dei students gathered on campus" },
-  { src: studentsWorking,  alt: "Students working together outdoors" },
-  { src: scholarshipPhoto, alt: "Missio Dei students gathered on the school grounds" },
-  { src: studentsActive,   alt: "Students in an active outdoor learning session" },
-  { src: campusGathering,  alt: "Students gathered outdoors at school" },
-  { src: studentGathering, alt: "Students at Missio Dei Secondary School" },
-  { src: campusLife3a,     alt: "Students and staff during a school community event" },
-  { src: campusLife3b,     alt: "Students at a school gathering outdoors" },
-  { src: campusLife3c,     alt: "School community gathered together" },
-  { src: dec1a,  alt: "Missio Dei students at a school event" },
-  { src: dec1b,  alt: "School community gathering at Missio Dei" },
-  { src: dec1c,  alt: "Students and staff together at Missio Dei" },
-  { src: dec2a,  alt: "Students participating in a school activity" },
-  { src: dec2b,  alt: "Missio Dei learners engaged together" },
-  { src: dec2c,  alt: "School life at Missio Dei Secondary School" },
-  { src: dec3a,  alt: "Students at Missio Dei during a school occasion" },
-  { src: dec3b,  alt: "Missio Dei community gathered for an event" },
-  { src: dec3c,  alt: "Students and teachers at Missio Dei Secondary School" },
+  { src: img01, alt: "Students trying on life jackets for water safety training" },
+  { src: img16, alt: "Students assembled for a scouting activity" },
+  { src: img23, alt: "Students collaborating at a laptop" },
+  { src: img05, alt: "Poolside safety briefing with students" },
+  { src: img17, alt: "Scouting assembly with visitors at Missio Dei" },
+  { src: img28, alt: "Students testing an electronic project" },
+  { src: img02, alt: "Students studying life jacket gear" },
+  { src: img19, alt: "Scouting demonstration in progress" },
+  { src: img24, alt: "Students presenting on a whiteboard" },
+  { src: img06, alt: "Students waiting at the poolside" },
+  { src: img22, alt: "Wide view of the scouting group" },
+  { src: img31, alt: "Team testing laptops and tools" },
+  { src: img03, alt: "Students in a river workshop" },
+  { src: img15, alt: "Students preparing a scouting activity" },
+  { src: img26, alt: "Team inspecting a laptop project" },
+  { src: img07, alt: "Students discussing at the poolside" },
+  { src: img18, alt: "Students in a scouting line" },
+  { src: img27, alt: "Instructor demonstrating project setup" },
+  { src: img04, alt: "Student life jacket fitting" },
+  { src: img20, alt: "Scouting demonstration part two" },
+  { src: img29, alt: "Visitor working on an assembled project" },
+  { src: img08, alt: "Instructor leading a poolside activity" },
+  { src: img12, alt: "Notice sign with scouting group" },
+  { src: img30, alt: "Students examining electronics" },
+  { src: img09, alt: "Students carrying training equipment" },
+  { src: img11, alt: "Notice sign with training building" },
+  { src: img13, alt: "Scouting notice sign at field" },
 ];
 ---
 
