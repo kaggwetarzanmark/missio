@@ -1,0 +1,312 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import ComputerIcon from "@hugeicons/core-free-icons/ComputerIcon";
+import Scissor01Icon from "@hugeicons/core-free-icons/Scissor01Icon";
+import CalculatorIcon from "@hugeicons/core-free-icons/CalculatorIcon";
+import LightbulbIcon from "@hugeicons/core-free-icons/LightbulbIcon";
+import NotebookIcon from "@hugeicons/core-free-icons/NotebookIcon";
+import MicroscopeIcon from "@hugeicons/core-free-icons/MicroscopeIcon";
+import { mdiPhone, mdiHammerWrench } from "@mdi/js";
+import SolidIcon from "../components/SolidIcon.astro";
+import AdmissionsCTA from "../components/AdmissionsCTA.astro";
+import skillsPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.00 (2).jpeg";
+import studentsActive from "../assets/WhatsApp Image 2026-11-21 at 14.34.59.jpeg";
+---
+
+<SiteLayout
+  title="Skills and Innovation | Missio Dei Secondary School"
+  description="Practical learning, vocational skills, digital literacy, entrepreneurship and innovation at Missio Dei Secondary School in Rukungiri, Uganda."
+>
+  <PageHero
+    eyebrow="Skills and innovation"
+    title="Empowering the hands"
+    description="We equip students with practical skills for real life — from digital literacy and entrepreneurship to vocational trades and problem-solving."
+  >
+    <Button href="/admissions">Join the school</Button>
+    <Button href="/contact" variant="outline" icon={mdiPhone}>Contact us</Button>
+  </PageHero>
+
+  <!-- Overview -->
+  <section class="si-overview section">
+    <Container>
+      <div class="si-overview__layout">
+        <div class="si-overview__copy">
+          <span class="eyebrow">Why practical skills matter</span>
+          <h2>Education that works in the real world</h2>
+          <p>At Missio Dei, we believe education must be useful. Alongside academic knowledge, we develop students' ability to work with their hands, solve real problems, use technology, manage resources and create opportunities for themselves and their communities.</p>
+          <p>This practical dimension of learning is not separate from Christian values — it is an expression of them. Students who can work, build and create are better equipped to serve their families, their communities and their God.</p>
+          <Button href="/opportunity" variant="outline">Support a learner</Button>
+        </div>
+        <figure class="si-photo">
+          <img src={skillsPhoto.src} alt="Students engaged in an active learning session at Missio Dei" loading="lazy" />
+          <span class="si-tape" aria-hidden="true"></span>
+          <figcaption>Hands-on learning in action</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Skills areas -->
+  <section class="si-areas patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="si-intro">
+        <span class="eyebrow">Practical learning areas</span>
+        <h2>Skills students develop at Missio Dei</h2>
+        <p>These are the core practical and vocational learning areas currently offered or in development at the school. Contact us for the most up-to-date information.</p>
+      </header>
+      <div class="si-grid">
+        <article class="si-card">
+          <span class="si-card__icon" aria-hidden="true"><HugeIcon icon={Scissor01Icon} size={26} /></span>
+          <h3>Tailoring and textile skills</h3>
+          <p>Students learn garment construction, pattern making and textile craft — practical skills with direct employment value in the local economy.</p>
+        </article>
+        <article class="si-card">
+          <span class="si-card__icon" aria-hidden="true"><HugeIcon icon={ComputerIcon} size={26} /></span>
+          <h3>Digital literacy and computing</h3>
+          <p>Foundational computer skills, digital tools, information literacy and introduction to coding — preparing students for a technology-connected world.</p>
+        </article>
+        <article class="si-card">
+          <span class="si-card__icon" aria-hidden="true"><HugeIcon icon={CalculatorIcon} size={26} /></span>
+          <h3>Entrepreneurship and financial literacy</h3>
+          <p>Understanding money, enterprise and business basics so students can generate income, manage resources and create opportunities for themselves.</p>
+        </article>
+        <article class="si-card">
+          <span class="si-card__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={26} /></span>
+          <h3>Problem-solving and innovation</h3>
+          <p>Applying knowledge creatively to real challenges. We encourage students to ask "how can I improve this?" and act on the answer.</p>
+        </article>
+        <article class="si-card">
+          <span class="si-card__icon" aria-hidden="true"><HugeIcon icon={NotebookIcon} size={26} /></span>
+          <h3>Agriculture and food production</h3>
+          <p>Practical knowledge of growing, managing and valuing food — relevant to the local context and to sustainable livelihoods.</p>
+        </article>
+        <article class="si-card">
+          <span class="si-card__icon" aria-hidden="true"><HugeIcon icon={MicroscopeIcon} size={26} /></span>
+          <h3>Science practicals and applied learning</h3>
+          <p>Using science not just as theory but as a hands-on investigation of the world — connecting classroom learning to real experiments and outcomes.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Resources needed -->
+  <section class="si-resources section">
+    <Container>
+      <div class="si-resources__layout">
+        <figure class="si-photo si-photo--right">
+          <img src={studentsActive.src} alt="Students working together at Missio Dei Secondary School" loading="lazy" />
+          <span class="si-tape" aria-hidden="true"></span>
+          <figcaption>Students at work</figcaption>
+        </figure>
+        <div class="si-resources__copy">
+          <span class="eyebrow">Help us grow</span>
+          <h2>Resources that make skills education possible</h2>
+          <p>Practical skills learning requires equipment. Missio Dei is actively seeking partners to help expand what it can offer its students. The following resources would directly expand the school's practical learning programme:</p>
+          <ul class="si-needs">
+            <li>
+              <span class="si-needs__icon" aria-hidden="true"><HugeIcon icon={Scissor01Icon} size={18} /></span>
+              <span>Additional tailoring machines for vocational training</span>
+            </li>
+            <li>
+              <span class="si-needs__icon" aria-hidden="true"><HugeIcon icon={ComputerIcon} size={18} /></span>
+              <span>More than 20 computers for digital education</span>
+            </li>
+            <li>
+              <span class="si-needs__icon" aria-hidden="true"><HugeIcon icon={NotebookIcon} size={18} /></span>
+              <span>Science laboratory equipment for practical lessons</span>
+            </li>
+            <li>
+              <span class="si-needs__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={18} /></span>
+              <span>Workshop tools and materials for construction skills</span>
+            </li>
+          </ul>
+          <div class="si-actions">
+            <Button href="/opportunity#partner" icon={mdiHammerWrench}>Partner with us</Button>
+            <Button href="tel:+256776885657" variant="outline" icon={mdiPhone}>Call to discuss</Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <AdmissionsCTA />
+</SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Overview ─────────────────────────────────────── */
+  .si-overview__layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .si-overview__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .si-overview__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .si-overview__copy p  { font-size: var(--text-lg); line-height: 1.75; }
+
+  .si-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-1.1deg);
+    transition: transform 220ms ease;
+  }
+
+  .si-photo--right { transform: rotate(1.1deg); }
+
+  @media (hover: hover) {
+    .si-photo:hover, .si-photo--right:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+    .si-photo:hover img { transform: scale(1.015); }
+  }
+
+  .si-photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .si-photo figcaption {
+    position: absolute;
+    right: 0.75rem; bottom: 0.45rem; left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .si-tape {
+    position: absolute;
+    top: -0.75rem; left: 50%;
+    width: 5rem; height: 1.5rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  /* ── Skills areas ─────────────────────────────────── */
+  .si-areas {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .si-intro { max-width: 46rem; margin-bottom: 2rem; }
+  .si-intro h2 { margin-top: 0.5rem; }
+  .si-intro p  { margin-top: 0.75rem; line-height: 1.75; font-size: var(--text-lg); }
+
+  .si-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .si-card {
+    padding: 1.5rem;
+    border-top: 2px solid var(--color-gold);
+    background: rgba(255,255,255,0.72);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .si-card__icon {
+    display: grid;
+    width: 2.75rem; height: 2.75rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .si-card h3 { font-size: var(--text-base); color: var(--color-brown); }
+  .si-card p  { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Resources ────────────────────────────────────── */
+  .si-resources__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .si-resources__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .si-resources__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .si-resources__copy p  { font-size: var(--text-lg); line-height: 1.75; }
+
+  .si-needs {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: grid;
+    gap: 0;
+    width: 100%;
+  }
+
+  .si-needs li {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    color: var(--color-brown);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .si-needs li:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+
+  .si-needs__icon {
+    display: grid;
+    width: 2rem; height: 2rem;
+    place-items: center;
+    color: var(--color-green);
+    flex-shrink: 0;
+  }
+
+  .si-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 900px) {
+    .si-overview__layout, .si-resources__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .si-photo, .si-photo--right { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .si-grid { grid-template-columns: 1fr; }
+    .si-actions { flex-direction: column; width: 100%; }
+    .si-actions :global(.button) { width: 100%; }
+  }
+</style>

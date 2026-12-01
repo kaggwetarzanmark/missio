@@ -1,0 +1,288 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
+import HeartCheckIcon from "@hugeicons/core-free-icons/HeartCheckIcon";
+import LightbulbIcon from "@hugeicons/core-free-icons/LightbulbIcon";
+import { mdiPhone, mdiRunFast } from "@mdi/js";
+import SolidIcon from "../components/SolidIcon.astro";
+import AdmissionsCTA from "../components/AdmissionsCTA.astro";
+import sportsPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.34.58 (3).jpeg";
+import teamPhoto   from "../assets/WhatsApp Image 2026-11-21 at 14.35.03 (1).jpeg";
+---
+
+<SiteLayout
+  title="Sports and Talent | Missio Dei Secondary School"
+  description="Sports programmes, physical education, team activities and talent development at Missio Dei Secondary School in Rukungiri, Uganda."
+>
+  <PageHero
+    eyebrow="Sports and talent"
+    title="Built for more than the classroom"
+    description="Physical wellbeing, teamwork and talent development are central to life at Missio Dei. Every student is encouraged to participate, grow and excel."
+  >
+    <Button href="/admissions">Join the school</Button>
+    <Button href="/contact" variant="outline" icon={mdiPhone}>Contact us</Button>
+  </PageHero>
+
+  <!-- Why sport -->
+  <section class="st-why section">
+    <Container>
+      <div class="st-why__layout">
+        <div class="st-why__copy">
+          <span class="eyebrow">Physical development</span>
+          <h2>Healthy bodies, strong communities</h2>
+          <p>Sport and physical activity are not extras at Missio Dei — they are part of a whole-person education. Physical education builds discipline, resilience, teamwork and leadership qualities that serve students throughout their lives.</p>
+          <p>We believe every student has a talent worth discovering. Whether on the pitch, the court or the track, sport provides a space where students can grow in confidence, learn to work with others and find their place in the community.</p>
+        </div>
+        <figure class="st-photo">
+          <img src={sportsPhoto.src} alt="Missio Dei students engaged in an outdoor activity" loading="lazy" />
+          <span class="st-tape" aria-hidden="true"></span>
+          <figcaption>Active and engaged learners</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- What sport develops -->
+  <section class="st-develops patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="st-intro">
+        <span class="eyebrow">What sport develops</span>
+        <h2>More than fitness</h2>
+        <p>Sport at Missio Dei develops qualities that matter well beyond the game. Here is what students build through physical education and team activities.</p>
+      </header>
+      <div class="st-qualities">
+        <article class="st-quality">
+          <span class="st-quality__icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={24} /></span>
+          <h3>Resilience</h3>
+          <p>Learning to persevere when it is hard, recover from setbacks and keep going — a quality that serves students in every area of life.</p>
+        </article>
+        <article class="st-quality">
+          <span class="st-quality__icon" aria-hidden="true"><HugeIcon icon={GraduationCapIcon} size={24} /></span>
+          <h3>Teamwork</h3>
+          <p>Cooperating, communicating and contributing to a shared goal. Sport teaches students how to function as part of a group.</p>
+        </article>
+        <article class="st-quality">
+          <span class="st-quality__icon" aria-hidden="true"><SolidIcon path={mdiRunFast} size={22} /></span>
+          <h3>Discipline and commitment</h3>
+          <p>Showing up, working hard and respecting the rules. Physical training reinforces the habits of discipline that make students effective in their studies too.</p>
+        </article>
+        <article class="st-quality">
+          <span class="st-quality__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={24} /></span>
+          <h3>Leadership</h3>
+          <p>Through captaincy, team roles and peer encouragement, sport gives students practice in leading, motivating and taking responsibility for others.</p>
+        </article>
+        <article class="st-quality">
+          <span class="st-quality__icon" aria-hidden="true"><HeartCheckIcon /></span>
+          <h3>Inclusion</h3>
+          <p>Sport at Missio Dei is for every student — regardless of ability. Participation, effort and growth matter more than performance.</p>
+        </article>
+        <article class="st-quality">
+          <span class="st-quality__icon" aria-hidden="true"><HugeIcon icon={GraduationCapIcon} size={24} /></span>
+          <h3>Healthy development</h3>
+          <p>Regular physical activity supports students' physical health and mental wellbeing — an essential foundation for learning.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Sports and activities -->
+  <section class="st-activities section">
+    <Container>
+      <div class="st-activities__layout">
+        <figure class="st-photo st-photo--right">
+          <img src={teamPhoto.src} alt="Students at Missio Dei participating in a school activity" loading="lazy" />
+          <span class="st-tape" aria-hidden="true"></span>
+          <figcaption>Team spirit at Missio Dei</figcaption>
+        </figure>
+        <div class="st-activities__copy">
+          <span class="eyebrow">Sports and activities</span>
+          <h2>What students participate in</h2>
+          <p>Missio Dei offers a range of physical and talent development activities. For the most current list of teams, competitions and clubs, please contact the school directly.</p>
+          <div class="st-list">
+            <div class="st-list-item">
+              <strong>Football</strong>
+              <p>Team football for students at different levels, with emphasis on participation, fair play and skill development.</p>
+            </div>
+            <div class="st-list-item">
+              <strong>Athletics and track</strong>
+              <p>Running, jumping and throwing disciplines that develop individual physical capacity and competitive spirit.</p>
+            </div>
+            <div class="st-list-item">
+              <strong>Netball and court sports</strong>
+              <p>Court-based team sports that develop coordination, strategy and teamwork.</p>
+            </div>
+            <div class="st-list-item">
+              <strong>Physical education</strong>
+              <p>Structured PE classes as part of the core school timetable, ensuring every student benefits from regular physical activity.</p>
+            </div>
+            <div class="st-list-item">
+              <strong>Talent competitions and events</strong>
+              <p>School events that give students a chance to perform, compete, celebrate and showcase their abilities.</p>
+            </div>
+          </div>
+          <Button href="tel:+256776885657" variant="outline" icon={mdiPhone}>Ask about sports</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <AdmissionsCTA />
+</SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .st-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-1.1deg);
+    transition: transform 220ms ease;
+  }
+
+  .st-photo--right { transform: rotate(1.1deg); }
+
+  @media (hover: hover) {
+    .st-photo:hover, .st-photo--right:hover { transform: rotate(0deg) translateY(-3px); }
+    .st-photo:hover img { transform: scale(1.015); }
+  }
+
+  .st-photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .st-photo figcaption {
+    position: absolute;
+    right: 0.75rem; bottom: 0.45rem; left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .st-tape {
+    position: absolute;
+    top: -0.75rem; left: 50%;
+    width: 5rem; height: 1.5rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  /* ── Why ──────────────────────────────────────────── */
+  .st-why__layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .st-why__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .st-why__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .st-why__copy p  { font-size: var(--text-lg); line-height: 1.75; }
+
+  /* ── Develops ─────────────────────────────────────── */
+  .st-develops {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .st-intro { max-width: 46rem; margin-bottom: 2rem; }
+  .st-intro h2 { margin-top: 0.5rem; }
+  .st-intro p  { margin-top: 0.75rem; line-height: 1.75; font-size: var(--text-lg); }
+
+  .st-qualities {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .st-quality {
+    padding: 1.5rem;
+    border-top: 2px solid var(--color-gold);
+    background: rgba(255,255,255,0.72);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .st-quality__icon {
+    display: grid;
+    width: 2.5rem; height: 2.5rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .st-quality h3 { font-size: var(--text-base); color: var(--color-brown); }
+  .st-quality p  { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Activities ───────────────────────────────────── */
+  .st-activities__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .st-activities__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .st-activities__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .st-activities__copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .st-list { display: grid; gap: 0; width: 100%; }
+
+  .st-list-item {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+  }
+
+  .st-list-item:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+
+  .st-list-item strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .st-list-item p { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 900px) {
+    .st-why__layout, .st-activities__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .st-photo, .st-photo--right { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .st-qualities { grid-template-columns: 1fr; }
+  }
+</style>

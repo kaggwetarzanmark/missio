@@ -1,0 +1,356 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import HeartCheckIcon from "@hugeicons/core-free-icons/HeartCheckIcon";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
+import LightbulbIcon from "@hugeicons/core-free-icons/LightbulbIcon";
+import { mdiPhone, mdiChurch } from "@mdi/js";
+import SolidIcon from "../components/SolidIcon.astro";
+import communityPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (1).jpeg";
+import studentsGathered from "../assets/WhatsApp Image 2026-11-21 at 14.35.02.jpeg";
+---
+
+<SiteLayout
+  title="Christian Identity | Missio Dei Secondary School"
+  description="Discover the Christian identity of Missio Dei Secondary School in Rukungiri — our faith foundation, discipleship, worship, character formation and service ethos."
+>
+  <PageHero
+    eyebrow="Our Christian identity"
+    title="Faith at the heart of everything"
+    description="Missio Dei means 'the mission of God'. Our Christian faith is not an add-on — it is the foundation from which every part of school life grows."
+  >
+    <Button href="/contact" icon={mdiChurch}>Get in touch</Button>
+    <Button href="/about" variant="outline">About the school</Button>
+  </PageHero>
+
+  <!-- Foundation -->
+  <section class="ci-foundation section">
+    <Container>
+      <div class="ci-foundation__layout">
+        <div class="ci-foundation__copy">
+          <span class="eyebrow">Our foundation</span>
+          <h2>Built on God's mission</h2>
+          <p>The name Missio Dei — "the mission of God" — is both a description and a commitment. This school exists because we believe God is at work in Rukungiri, and that education is one of the most powerful ways to participate in that work.</p>
+          <p>We believe every child is made in the image of God, and therefore every child has inherent worth, potential and dignity — regardless of their background, ability or family income. This conviction shapes how we teach, how we treat students, and how we build community.</p>
+          <blockquote class="ci-quote">
+            <p>"Jesus grew in wisdom, stature, and favour with God and people."</p>
+            <cite>— Luke 2:52</cite>
+          </blockquote>
+          <p>This verse from Luke grounds our vision for whole-person development — growing students academically, physically, spiritually and socially, just as Jesus did.</p>
+        </div>
+        <figure class="ci-photo">
+          <img src={communityPhoto.src} alt="Missio Dei students gathered together on the school grounds" loading="lazy" />
+          <span class="ci-tape" aria-hidden="true"></span>
+          <figcaption>Together in community</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Character formation -->
+  <section class="ci-character patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="ci-section-intro">
+        <span class="eyebrow">Character formation</span>
+        <h2>Growing people of integrity</h2>
+        <p>We do not educate children merely to pass examinations. We develop people who can think, create, work, serve, lead and transform their communities — with Christian character at the core.</p>
+      </header>
+      <div class="ci-virtues">
+        <article class="ci-virtue">
+          <span class="ci-virtue__icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={24} /></span>
+          <h3>Integrity</h3>
+          <p>Doing what is right even when no one is watching. We encourage students to be honest, trustworthy and consistent in all they do.</p>
+        </article>
+        <article class="ci-virtue">
+          <span class="ci-virtue__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={24} /></span>
+          <h3>Compassion</h3>
+          <p>Seeing the needs of others and responding with kindness. Christian compassion is active — it moves students from awareness to action.</p>
+        </article>
+        <article class="ci-virtue">
+          <span class="ci-virtue__icon" aria-hidden="true"><HugeIcon icon={GraduationCapIcon} size={24} /></span>
+          <h3>Responsibility</h3>
+          <p>Taking ownership of one's learning, relationships and choices. We help students understand they are accountable to God, to others and to themselves.</p>
+        </article>
+        <article class="ci-virtue">
+          <span class="ci-virtue__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={24} /></span>
+          <h3>Humility</h3>
+          <p>Recognising that every gift comes from God and is meant to serve others. Humility shapes how students lead, learn and relate.</p>
+        </article>
+        <article class="ci-virtue">
+          <span class="ci-virtue__icon" aria-hidden="true"><SolidIcon path={mdiChurch} size={22} /></span>
+          <h3>Service</h3>
+          <p>Using one's education for the benefit of the community. We encourage students to see their skills and knowledge as tools for serving others.</p>
+        </article>
+        <article class="ci-virtue">
+          <span class="ci-virtue__icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={24} /></span>
+          <h3>Self-discipline</h3>
+          <p>Managing time, effort and behaviour with purpose. Discipline is taught as a form of respect — for God, for others and for the gift of education itself.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Daily faith life -->
+  <section class="ci-daily section">
+    <Container>
+      <div class="ci-daily__layout">
+        <figure class="ci-photo ci-photo--right">
+          <img src={studentsGathered.src} alt="Students gathered for assembly at Missio Dei Secondary School" loading="lazy" />
+          <span class="ci-tape" aria-hidden="true"></span>
+          <figcaption>Morning assembly at Missio Dei</figcaption>
+        </figure>
+        <div class="ci-daily__copy">
+          <span class="eyebrow">Faith in daily life</span>
+          <h2>Worship, reflection and community</h2>
+          <p>Christian faith at Missio Dei is woven into the fabric of every school day — not confined to a religious education class, but expressed in how we begin each morning, how we treat one another, and how we approach our work.</p>
+          <div class="ci-daily-items">
+            <div class="ci-daily-item">
+              <strong>Morning devotions</strong>
+              <p>Each day begins with the whole school community gathering for prayer, scripture and reflection — setting a tone of purpose and gratitude.</p>
+            </div>
+            <div class="ci-daily-item">
+              <strong>Religious Education</strong>
+              <p>Students study the Bible, Christian ethics, and the application of faith to real-life decisions as a core part of their curriculum.</p>
+            </div>
+            <div class="ci-daily-item">
+              <strong>Service and community</strong>
+              <p>Students are encouraged to contribute to the life of the school and wider community as an expression of their faith in action.</p>
+            </div>
+            <div class="ci-daily-item">
+              <strong>Pastoral care</strong>
+              <p>Staff take an interest in the whole person — not just academic progress, but wellbeing, relationships, faith and future aspirations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Safeguarding note -->
+  <section class="ci-safeguarding patterned-section section">
+    <LearningPattern />
+    <Container>
+      <div class="ci-safeguarding__card">
+        <div>
+          <span class="eyebrow">Safeguarding and care</span>
+          <h2>Every child is safe here</h2>
+          <p>Missio Dei is committed to the safety, dignity and wellbeing of every student. The school operates safeguarding arrangements consistent with its Christian values and its duty of care to all learners. For information about our child protection policies, please contact the school directly.</p>
+        </div>
+        <Button href="tel:+256776885657" icon={mdiPhone}>Speak to the school</Button>
+      </div>
+    </Container>
+  </section>
+</SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Foundation ───────────────────────────────────── */
+  .ci-foundation__layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .ci-foundation__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .ci-foundation__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .ci-foundation__copy p  { font-size: var(--text-lg); line-height: 1.75; }
+
+  .ci-quote {
+    margin: 0.25rem 0;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--color-gold);
+    background: var(--color-sand);
+  }
+
+  .ci-quote p {
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.4;
+    font-style: italic;
+    margin: 0;
+  }
+
+  .ci-quote cite {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  .ci-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-1.1deg);
+    transition: transform 220ms ease;
+  }
+
+  .ci-photo--right { transform: rotate(1.1deg); }
+
+  @media (hover: hover) {
+    .ci-photo:hover, .ci-photo--right:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+    .ci-photo:hover img { transform: scale(1.015); }
+  }
+
+  .ci-photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .ci-photo figcaption {
+    position: absolute;
+    right: 0.75rem; bottom: 0.45rem; left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .ci-tape {
+    position: absolute;
+    top: -0.75rem; left: 50%;
+    width: 5rem; height: 1.5rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  /* ── Character ────────────────────────────────────── */
+  .ci-character {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .ci-section-intro {
+    max-width: 46rem;
+    margin-bottom: 2rem;
+  }
+
+  .ci-section-intro h2 { margin-top: 0.5rem; }
+  .ci-section-intro p  { margin-top: 0.75rem; line-height: 1.75; font-size: var(--text-lg); }
+
+  .ci-virtues {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .ci-virtue {
+    padding: 1.5rem;
+    border-top: 2px solid var(--color-gold);
+    background: rgba(255,255,255,0.72);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .ci-virtue__icon {
+    display: grid;
+    width: 2.5rem; height: 2.5rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .ci-virtue h3 { font-size: var(--text-base); color: var(--color-brown); }
+  .ci-virtue p  { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Daily ────────────────────────────────────────── */
+  .ci-daily__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .ci-daily__copy {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .ci-daily__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .ci-daily__copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .ci-daily-items { display: grid; gap: 0; margin-top: 0.5rem; }
+
+  .ci-daily-item {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+  }
+
+  .ci-daily-item:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+
+  .ci-daily-item strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .ci-daily-item p { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Safeguarding ─────────────────────────────────── */
+  .ci-safeguarding {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .ci-safeguarding__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-left: 4px solid var(--color-green);
+    background: rgba(255,255,255,0.65);
+  }
+
+  .ci-safeguarding__card > div { max-width: 42rem; }
+  .ci-safeguarding__card h2   { margin-top: 0.5rem; font-size: clamp(1.75rem, 3vw, 2.25rem); }
+  .ci-safeguarding__card p    { margin-top: 0.75rem; line-height: 1.75; }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 900px) {
+    .ci-foundation__layout,
+    .ci-daily__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .ci-photo, .ci-photo--right { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .ci-virtues { grid-template-columns: 1fr; }
+    .ci-safeguarding__card { flex-direction: column; align-items: flex-start; }
+  }
+</style>

@@ -1,0 +1,283 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import LightbulbIcon from "@hugeicons/core-free-icons/LightbulbIcon";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import NotebookIcon from "@hugeicons/core-free-icons/NotebookIcon";
+import { mdiPhone, mdiPalette } from "@mdi/js";
+import SolidIcon from "../components/SolidIcon.astro";
+import AdmissionsCTA from "../components/AdmissionsCTA.astro";
+import creativityPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.34.59 (2).jpeg";
+import studentsPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (3).jpeg";
+---
+
+<SiteLayout
+  title="Creativity and Expression | Missio Dei Secondary School"
+  description="Music, drama, art, writing, debate and creative expression at Missio Dei Secondary School in Rukungiri, Uganda."
+>
+  <PageHero
+    eyebrow="Creativity and expression"
+    title="Transforming the heart"
+    description="Every student has a creative voice. At Missio Dei we create space for students to discover and develop their talents through art, music, drama, writing and debate."
+  >
+    <Button href="/admissions">Join the school</Button>
+    <Button href="/contact" variant="outline" icon={mdiPhone}>Contact us</Button>
+  </PageHero>
+
+  <!-- Why creativity -->
+  <section class="ce-why section">
+    <Container>
+      <div class="ce-why__layout">
+        <div class="ce-why__copy">
+          <span class="eyebrow">Why creativity matters</span>
+          <h2>Nurturing the whole person</h2>
+          <p>Creativity is not a luxury in education — it is essential. When students discover how to express themselves through art, music, words and performance, they develop confidence, communication skills, emotional intelligence and a sense of their own unique contribution to the world.</p>
+          <p>At Missio Dei, creative subjects are valued alongside academic ones. We believe that a student who can sing, draw, debate or write is better equipped for life — and better able to serve their community.</p>
+        </div>
+        <figure class="ce-photo">
+          <img src={creativityPhoto.src} alt="Students engaged in a creative activity together" loading="lazy" />
+          <span class="ce-tape" aria-hidden="true"></span>
+          <figcaption>Students expressing themselves</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Creative areas -->
+  <section class="ce-areas patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="ce-intro">
+        <span class="eyebrow">Creative disciplines</span>
+        <h2>Ways students express themselves at Missio Dei</h2>
+        <p>These are the creative and expressive areas we develop and celebrate at the school.</p>
+      </header>
+      <div class="ce-grid">
+        <article class="ce-card">
+          <span class="ce-card__num">01</span>
+          <span class="ce-card__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={24} /></span>
+          <h3>Music and performance</h3>
+          <p>Singing, instrumental music and group performance. Music connects students to worship, community and cultural expression.</p>
+        </article>
+        <article class="ce-card">
+          <span class="ce-card__num">02</span>
+          <span class="ce-card__icon" aria-hidden="true"><SolidIcon path={mdiPalette} size={22} /></span>
+          <h3>Drama and theatre</h3>
+          <p>Acting, storytelling and dramatic performance. Drama builds confidence, empathy and the ability to communicate powerfully.</p>
+        </article>
+        <article class="ce-card">
+          <span class="ce-card__num">03</span>
+          <span class="ce-card__icon" aria-hidden="true"><NotebookIcon /></span>
+          <h3>Creative writing and poetry</h3>
+          <p>Short stories, poems, essays and student journalism. Writing gives students a voice and develops their command of language.</p>
+        </article>
+        <article class="ce-card">
+          <span class="ce-card__num">04</span>
+          <span class="ce-card__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={24} /></span>
+          <h3>Debate and public speaking</h3>
+          <p>Structured argumentation, public speaking and leadership communication. Students learn to think critically and speak with clarity and conviction.</p>
+        </article>
+        <article class="ce-card">
+          <span class="ce-card__num">05</span>
+          <span class="ce-card__icon" aria-hidden="true"><SolidIcon path={mdiPalette} size={22} /></span>
+          <h3>Art and visual expression</h3>
+          <p>Drawing, painting, design and craft. Visual art develops observation, imagination and an appreciation for beauty.</p>
+        </article>
+        <article class="ce-card">
+          <span class="ce-card__num">06</span>
+          <span class="ce-card__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={24} /></span>
+          <h3>Innovation and project work</h3>
+          <p>Student-led projects that apply creative thinking to real problems — combining imagination with practical action.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Student voices -->
+  <section class="ce-voices section">
+    <Container>
+      <div class="ce-voices__layout">
+        <figure class="ce-photo ce-photo--right">
+          <img src={studentsPhoto.src} alt="Students gathered for a school activity at Missio Dei" loading="lazy" />
+          <span class="ce-tape" aria-hidden="true"></span>
+          <figcaption>Students at Missio Dei</figcaption>
+        </figure>
+        <div class="ce-voices__copy">
+          <span class="eyebrow">Student voices and creations</span>
+          <h2>A platform for learner expression</h2>
+          <p>Missio Dei is building a space where students can share what they create — poems, artwork, project summaries, performances and reflections. This gives students a visible platform and helps supporters and families see the richness of learning that takes place every day.</p>
+          <div class="ce-voices-note">
+            <strong>Coming soon</strong>
+            <p>Student Voices and Creations will be published here with appropriate consent and editorial oversight from school staff. If you have a question about how student work is shared, please contact the school.</p>
+          </div>
+          <Button href="tel:+256776885657" variant="outline" icon={mdiPhone}>Ask the school</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <AdmissionsCTA />
+</SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Why ──────────────────────────────────────────── */
+  .ce-why__layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .ce-why__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .ce-why__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .ce-why__copy p  { font-size: var(--text-lg); line-height: 1.75; }
+
+  .ce-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-1.1deg);
+    transition: transform 220ms ease;
+  }
+
+  .ce-photo--right { transform: rotate(1.1deg); }
+
+  @media (hover: hover) {
+    .ce-photo:hover, .ce-photo--right:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+    .ce-photo:hover img { transform: scale(1.015); }
+  }
+
+  .ce-photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .ce-photo figcaption {
+    position: absolute;
+    right: 0.75rem; bottom: 0.45rem; left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .ce-tape {
+    position: absolute;
+    top: -0.75rem; left: 50%;
+    width: 5rem; height: 1.5rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  /* ── Areas ────────────────────────────────────────── */
+  .ce-areas {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .ce-intro { max-width: 46rem; margin-bottom: 2rem; }
+  .ce-intro h2 { margin-top: 0.5rem; }
+  .ce-intro p  { margin-top: 0.75rem; line-height: 1.75; font-size: var(--text-lg); }
+
+  .ce-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .ce-card {
+    padding: 1.5rem;
+    border-top: 2px solid var(--color-gold);
+    background: rgba(255,255,255,0.72);
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+
+  .ce-card__num {
+    color: var(--color-gold);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .ce-card__icon {
+    display: grid;
+    width: 2.5rem; height: 2.5rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .ce-card h3 { font-size: var(--text-base); color: var(--color-brown); }
+  .ce-card p  { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Voices ───────────────────────────────────────── */
+  .ce-voices__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .ce-voices__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .ce-voices__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .ce-voices__copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .ce-voices-note {
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--color-gold);
+    background: var(--color-sand);
+    width: 100%;
+  }
+
+  .ce-voices-note strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .ce-voices-note p { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 900px) {
+    .ce-why__layout, .ce-voices__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .ce-photo, .ce-photo--right { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .ce-grid { grid-template-columns: 1fr; }
+  }
+</style>

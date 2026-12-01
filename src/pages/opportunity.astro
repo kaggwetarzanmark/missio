@@ -1,0 +1,481 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import HeartCheckIcon from "@hugeicons/core-free-icons/HeartCheckIcon";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
+import LightbulbIcon from "@hugeicons/core-free-icons/LightbulbIcon";
+import { mdiPhone, mdiHandHeart, mdiAccountGroup, mdiChurch } from "@mdi/js";
+import SolidIcon from "../components/SolidIcon.astro";
+import opportunityPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2).jpeg";
+import studentsPhoto    from "../assets/WhatsApp Image 2026-11-21 at 14.34.59 (1).jpeg";
+---
+
+<SiteLayout
+  title="Opportunity and Student Support | Missio Dei Secondary School"
+  description="Every Child Opportunity Programme at Missio Dei Secondary School — scholarships, bursaries, meals, learning materials, mentorship and learner welfare in Rukungiri."
+>
+  <PageHero
+    eyebrow="Every child opportunity"
+    title="Every child deserves a chance"
+    description="Financial hardship should never be the reason a capable young person misses out on education. Missio Dei's Every Child Opportunity Programme exists to change that."
+  >
+    <Button href="#apply" icon={mdiHandHeart}>Apply for a scholarship</Button>
+    <Button href="#partner" variant="outline" icon={mdiAccountGroup}>Partner with us</Button>
+  </PageHero>
+
+  <!-- Promise -->
+  <section class="op-promise section">
+    <Container>
+      <div class="op-promise__layout">
+        <div class="op-promise__copy">
+          <span class="eyebrow">Our commitment</span>
+          <h2>No child left behind because of money</h2>
+          <p>Missio Dei was founded on the conviction that every child is made in the image of God and therefore deserves access to education — regardless of their family's income. The Every Child Opportunity Programme is how we turn that belief into action.</p>
+          <p>Through scholarships, bursaries, welfare support and community partnerships, we work to ensure that the most capable and committed students can study at Missio Dei, even when their families cannot cover the full cost.</p>
+          <blockquote class="op-quote">
+            <p>"Every child matters. Every talent counts. Every learner deserves an opportunity to flourish."</p>
+            <cite>— Missio Dei Secondary School</cite>
+          </blockquote>
+        </div>
+        <figure class="op-photo">
+          <img src={opportunityPhoto.src} alt="Students gathered at Missio Dei Secondary School" loading="lazy" />
+          <span class="op-tape" aria-hidden="true"></span>
+          <figcaption>Students at Missio Dei</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- What support covers -->
+  <section class="op-support patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="op-intro">
+        <span class="eyebrow">What we support</span>
+        <h2>Removing the barriers to learning</h2>
+        <p>Learner support at Missio Dei goes beyond fee waivers. We address the full range of barriers that can prevent a student from accessing or completing their education.</p>
+      </header>
+      <div class="op-support-grid">
+        <article class="op-support-card">
+          <span class="op-support-icon" aria-hidden="true"><HugeIcon icon={GraduationCapIcon} size={26} /></span>
+          <h3>School fees and bursaries</h3>
+          <p>Full or partial fee support for students whose families cannot meet the cost of tuition. Currently $150 per term / $450 per year.</p>
+        </article>
+        <article class="op-support-card">
+          <span class="op-support-icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={26} /></span>
+          <h3>Books and learning materials</h3>
+          <p>Textbooks, exercise books and stationery so that every student has what they need to participate fully in their lessons.</p>
+        </article>
+        <article class="op-support-card">
+          <span class="op-support-icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={26} /></span>
+          <h3>Meals and nutrition</h3>
+          <p>Support with school meals so students are nourished and able to concentrate — covered in part by the $20/month welfare contribution.</p>
+        </article>
+        <article class="op-support-card">
+          <span class="op-support-icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={26} /></span>
+          <h3>Mentorship and guidance</h3>
+          <p>Pastoral support, career guidance and adult mentorship to help students navigate their education and plan for their futures.</p>
+        </article>
+        <article class="op-support-card">
+          <span class="op-support-icon" aria-hidden="true"><SolidIcon path={mdiChurch} size={24} /></span>
+          <h3>Psychosocial support</h3>
+          <p>Counselling and wellbeing support for students who face difficult personal or family circumstances that affect their learning.</p>
+        </article>
+        <article class="op-support-card">
+          <span class="op-support-icon" aria-hidden="true"><SolidIcon path={mdiAccountGroup} size={24} /></span>
+          <h3>Community care</h3>
+          <p>Building a school community where every student feels seen, valued and supported — not just those whose fees are paid in full.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Apply for scholarship -->
+  <section class="op-apply section" id="apply">
+    <Container>
+      <div class="op-apply__layout">
+        <figure class="op-photo op-photo--right">
+          <img src={studentsPhoto.src} alt="Students learning together at Missio Dei Secondary School" loading="lazy" />
+          <span class="op-tape" aria-hidden="true"></span>
+          <figcaption>Learners at Missio Dei</figcaption>
+        </figure>
+        <div class="op-apply__copy">
+          <span class="eyebrow">Apply for a scholarship</span>
+          <h2>Starting the conversation</h2>
+          <p>To enquire about scholarship or bursary support for your child, please contact the school directly. All enquiries are treated with care and confidentiality.</p>
+          <p>When you get in touch, the school will explain the current availability of support, the selection process, and what information or documentation may be needed.</p>
+          <div class="op-steps">
+            <div class="op-step">
+              <span class="op-step__num">01</span>
+              <div>
+                <strong>Call the school</strong>
+                <p>Speak privately with a member of staff on <a href="tel:+256776885657">+256 776 885 657</a>.</p>
+              </div>
+            </div>
+            <div class="op-step">
+              <span class="op-step__num">02</span>
+              <div>
+                <strong>Explain your situation</strong>
+                <p>The school will listen and explain what support may be available for your child.</p>
+              </div>
+            </div>
+            <div class="op-step">
+              <span class="op-step__num">03</span>
+              <div>
+                <strong>Follow the process</strong>
+                <p>The school will guide you through any next steps, documentation and decisions.</p>
+              </div>
+            </div>
+          </div>
+          <div class="op-apply__privacy">
+            <strong>Privacy note</strong>
+            <p>Missio Dei does not publish the names, photographs or personal circumstances of students receiving support without appropriate informed consent. All scholarship enquiries are handled confidentially.</p>
+          </div>
+          <Button href="tel:+256776885657" icon={mdiPhone}>Call to enquire</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Partner -->
+  <section class="op-partner patterned-section section" id="partner">
+    <LearningPattern />
+    <Container>
+      <div class="op-partner__layout">
+        <div>
+          <span class="eyebrow">Partner with Missio Dei</span>
+          <h2>Your support changes a child's future</h2>
+          <p>The Every Child programme depends on the generosity of partners — churches, businesses, individuals, foundations and community organisations who believe that every child deserves a chance to learn.</p>
+          <p>Here are the ways you can get involved:</p>
+        </div>
+        <div class="op-partner-cards">
+          <article class="op-partner-card">
+            <span class="op-partner-card__icon" aria-hidden="true"><SolidIcon path={mdiHandHeart} size={22} /></span>
+            <h3>Sponsor a student</h3>
+            <p>Cover part or all of a student's school fees, books or welfare costs — giving one child a full year of education.</p>
+            <a href="tel:+256776885657" class="op-link">Call to discuss →</a>
+          </article>
+          <article class="op-partner-card">
+            <span class="op-partner-card__icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={20} /></span>
+            <h3>Contribute to the welfare fund</h3>
+            <p>A monthly donation of $20 covers meals, books and welfare for one student each month.</p>
+            <a href="tel:+256776885657" class="op-link">Call to discuss →</a>
+          </article>
+          <article class="op-partner-card">
+            <span class="op-partner-card__icon" aria-hidden="true"><SolidIcon path={mdiChurch} size={22} /></span>
+            <h3>Church and mission partners</h3>
+            <p>Partner as a church or mission organisation — through prayer, advocacy, visits or coordinated giving.</p>
+            <a href="tel:+256776885657" class="op-link">Call to discuss →</a>
+          </article>
+          <article class="op-partner-card">
+            <span class="op-partner-card__icon" aria-hidden="true"><SolidIcon path={mdiAccountGroup} size={22} /></span>
+            <h3>Organisations and foundations</h3>
+            <p>Businesses, foundations and community organisations can partner at programme level to support multiple learners.</p>
+            <a href="tel:+256776885657" class="op-link">Call to discuss →</a>
+          </article>
+        </div>
+      </div>
+      <div class="op-partner-cta">
+        <p>To discuss any form of partnership or giving, please call the school directly. We will be glad to explain how your support is used and how outcomes are reported.</p>
+        <Button href="tel:+256776885657" icon={mdiPhone}>Call +256 776 885 657</Button>
+      </div>
+    </Container>
+  </section>
+</SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Promise ──────────────────────────────────────── */
+  .op-promise__layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .op-promise__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .op-promise__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .op-promise__copy p  { font-size: var(--text-lg); line-height: 1.75; }
+
+  .op-quote {
+    margin: 0.25rem 0;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--color-green);
+    background: var(--color-sand);
+  }
+
+  .op-quote p {
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.4;
+    font-style: italic;
+    margin: 0;
+  }
+
+  .op-quote cite {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  .op-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    transform: rotate(-1.1deg);
+    transition: transform 220ms ease;
+  }
+
+  .op-photo--right { transform: rotate(1.1deg); }
+
+  @media (hover: hover) {
+    .op-photo:hover, .op-photo--right:hover { transform: rotate(0deg) translateY(-3px); }
+    .op-photo:hover img { transform: scale(1.015); }
+  }
+
+  .op-photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .op-photo figcaption {
+    position: absolute;
+    right: 0.75rem; bottom: 0.45rem; left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .op-tape {
+    position: absolute;
+    top: -0.75rem; left: 50%;
+    width: 5rem; height: 1.5rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(235, 206, 145, 0.68);
+  }
+
+  /* ── Support ──────────────────────────────────────── */
+  .op-support {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .op-intro { max-width: 46rem; margin-bottom: 2rem; }
+  .op-intro h2 { margin-top: 0.5rem; }
+  .op-intro p  { margin-top: 0.75rem; line-height: 1.75; font-size: var(--text-lg); }
+
+  .op-support-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .op-support-card {
+    padding: 1.5rem;
+    border-top: 2px solid var(--color-green);
+    background: rgba(255,255,255,0.72);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .op-support-icon {
+    display: grid;
+    width: 2.75rem; height: 2.75rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .op-support-card h3 { font-size: var(--text-base); color: var(--color-brown); }
+  .op-support-card p  { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Apply ────────────────────────────────────────── */
+  .op-apply__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .op-apply__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .op-apply__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .op-apply__copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .op-steps { display: grid; gap: 0; width: 100%; }
+
+  .op-step {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    align-items: start;
+  }
+
+  .op-step:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+
+  .op-step__num {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding-top: 0.25rem;
+  }
+
+  .op-step strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .op-step p  { font-size: var(--text-sm); line-height: 1.7; }
+  .op-step a  { color: var(--color-green); font-weight: 600; }
+
+  .op-apply__privacy {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--color-gold);
+    background: var(--color-sand);
+    width: 100%;
+  }
+
+  .op-apply__privacy strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .op-apply__privacy p { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Partner ──────────────────────────────────────── */
+  .op-partner {
+    border-block: 1px solid rgba(74, 46, 20, 0.1);
+    background: #f7eddd;
+  }
+
+  .op-partner__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .op-partner__layout > div:first-child h2 {
+    margin-top: 0.5rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .op-partner__layout > div:first-child p {
+    margin-top: 0.85rem;
+    font-size: var(--text-lg);
+    line-height: 1.75;
+  }
+
+  .op-partner-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .op-partner-card {
+    padding: 1.25rem;
+    border: 1px solid rgba(74, 46, 20, 0.12);
+    background: rgba(255,255,255,0.72);
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+
+  .op-partner-card__icon {
+    display: grid;
+    width: 2.25rem; height: 2.25rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .op-partner-card h3 { font-size: var(--text-base); color: var(--color-brown); }
+  .op-partner-card p  { font-size: var(--text-sm); line-height: 1.65; }
+
+  .op-link {
+    color: var(--color-green);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 0.25rem;
+  }
+
+  .op-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .op-partner-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border-left: 4px solid var(--color-green);
+    background: rgba(255,255,255,0.65);
+  }
+
+  .op-partner-cta > p {
+    max-width: 40rem;
+    font-size: var(--text-sm);
+    line-height: 1.75;
+  }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 900px) {
+    .op-promise__layout,
+    .op-apply__layout,
+    .op-partner__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .op-photo, .op-photo--right { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .op-support-grid { grid-template-columns: 1fr; }
+    .op-partner-cards { grid-template-columns: 1fr; }
+    .op-partner-cta { flex-direction: column; align-items: flex-start; }
+  }
+</style>

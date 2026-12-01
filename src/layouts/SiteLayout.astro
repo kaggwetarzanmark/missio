@@ -31,6 +31,51 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
     <title>{title}</title>
   </head>
   <body>
+    <!-- Preloader -->
+    <div id="preloader" aria-hidden="true">
+      <div class="preloader__inner">
+        <img src="/favicon.png" alt="" class="preloader__logo" width="64" height="64" />
+        <div class="preloader__name">
+          <span>Missio Dei</span>
+          <span>Secondary School</span>
+        </div>
+        <div class="preloader__bar" role="progressbar" aria-hidden="true">
+          <div class="preloader__bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page skeleton shown while fonts/content load -->
+    <div id="page-skeleton" aria-hidden="true">
+      <div class="skel-header">
+        <div class="skel-block skel-logo"></div>
+        <div class="skel-nav">
+          <div class="skel-block skel-navitem"></div>
+          <div class="skel-block skel-navitem"></div>
+          <div class="skel-block skel-navitem"></div>
+          <div class="skel-block skel-navitem"></div>
+        </div>
+      </div>
+      <div class="skel-hero">
+        <div class="skel-hero__copy">
+          <div class="skel-block skel-eyebrow"></div>
+          <div class="skel-block skel-h1"></div>
+          <div class="skel-block skel-h1 skel-h1--short"></div>
+          <div class="skel-block skel-para"></div>
+          <div class="skel-block skel-para skel-para--short"></div>
+          <div class="skel-buttons">
+            <div class="skel-block skel-btn"></div>
+            <div class="skel-block skel-btn skel-btn--outline"></div>
+          </div>
+        </div>
+        <div class="skel-hero__photos">
+          <div class="skel-block skel-photo skel-photo--main"></div>
+          <div class="skel-block skel-photo"></div>
+          <div class="skel-block skel-photo"></div>
+        </div>
+      </div>
+    </div>
+
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <SiteHeader />
     <main id="main-content"><slot /></main>
@@ -39,6 +84,37 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
 </html>
 
 <script>
+  /* ── Preloader + skeleton ───────────────────────────── */
+  const preloader = document.getElementById("preloader");
+  const skeleton  = document.getElementById("page-skeleton");
+
+  function dismissLoaders() {
+    if (preloader) {
+      preloader.classList.add("preloader--done");
+      preloader.addEventListener("transitionend", () => preloader.remove(), { once: true });
+    }
+    if (skeleton) {
+      skeleton.classList.add("skel--done");
+      skeleton.addEventListener("transitionend", () => skeleton.remove(), { once: true });
+    }
+    document.body.classList.add("page-ready");
+  }
+
+  // Minimum display time so it doesn't flash on fast connections
+  const minTime = 600;
+  const start   = Date.now();
+
+  if (document.readyState === "complete") {
+    const elapsed = Date.now() - start;
+    setTimeout(dismissLoaders, Math.max(0, minTime - elapsed));
+  } else {
+    window.addEventListener("load", () => {
+      const elapsed = Date.now() - start;
+      setTimeout(dismissLoaders, Math.max(0, minTime - elapsed));
+    });
+  }
+
+  /* ── Scroll reveal ──────────────────────────────────── */
   const revealTargets = document.querySelectorAll(
     ".hero-copy, .hero-photos, .school-motto, .facts-block, .mission-layout, .section-heading, .uniform-card, .value, .support-card, .visit-layout, .admissions-card, .page-hero__content, .about-value, .academics-card, .admissions-steps li, .news-board__card, .gallery-photo, .contact-card",
   );
@@ -68,3 +144,246 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
     document.documentElement.classList.add("motion-enabled");
   }
 </script>
+
+<style is:global>
+  /* ── Keep actual page hidden until ready ───────────────*/
+  body:not(.page-ready) .skip-link,
+  body:not(.page-ready) #main-content,
+  body:not(.page-ready) header,
+  body:not(.page-ready) footer {
+    visibility: hidden;
+  }
+
+  body.page-ready #page-skeleton,
+  body.page-ready #preloader {
+    display: none;
+  }
+
+  /* ── Preloader ─────────────────────────────────────── */
+  #preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-brown-deep);
+    transition: opacity 400ms ease, visibility 400ms ease;
+  }
+
+  #preloader.preloader--done {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .preloader__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .preloader__logo {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: preloader-pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes preloader-pulse {
+    0%, 100% { transform: scale(1);    opacity: 1;    }
+    50%       { transform: scale(1.08); opacity: 0.85; }
+  }
+
+  .preloader__name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    color: var(--color-cream);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  .preloader__name span:last-child {
+    color: #b8d7b8;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .preloader__bar {
+    width: 7rem;
+    height: 3px;
+    background: rgba(251, 243, 230, 0.15);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .preloader__bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--color-gold);
+    border-radius: 999px;
+    animation: preloader-bar 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes preloader-bar {
+    0%   { width: 0%; }
+    60%  { width: 75%; }
+    100% { width: 100%; }
+  }
+
+  /* ── Page skeleton ─────────────────────────────────── */
+  #page-skeleton {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: var(--color-cream);
+    padding: 0;
+    overflow: hidden;
+    transition: opacity 300ms ease 100ms, visibility 300ms ease 100ms;
+  }
+
+  #page-skeleton.skel--done {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* shimmer animation */
+  @keyframes skel-shimmer {
+    0%   { background-position: -60rem 0; }
+    100% { background-position:  60rem 0; }
+  }
+
+  .skel-block {
+    border-radius: 4px;
+    background: linear-gradient(
+      90deg,
+      rgba(74, 46, 20, 0.07) 25%,
+      rgba(74, 46, 20, 0.14) 50%,
+      rgba(74, 46, 20, 0.07) 75%
+    );
+    background-size: 60rem 100%;
+    animation: skel-shimmer 1.6s linear infinite;
+  }
+
+  /* skeleton header bar */
+  .skel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 5rem;
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+    background: var(--color-brown-deep);
+    gap: 1.5rem;
+  }
+
+  .skel-logo {
+    width: 10rem;
+    height: 2.25rem;
+    border-radius: 4px;
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.08) 25%,
+      rgba(255,255,255,0.16) 50%,
+      rgba(255,255,255,0.08) 75%
+    );
+    background-size: 60rem 100%;
+  }
+
+  .skel-nav {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .skel-navitem {
+    width: 3.5rem;
+    height: 0.875rem;
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.08) 25%,
+      rgba(255,255,255,0.15) 50%,
+      rgba(255,255,255,0.08) 75%
+    );
+    background-size: 60rem 100%;
+  }
+
+  /* skeleton hero area */
+  .skel-hero {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 4rem clamp(1.5rem, 4vw, 3rem);
+    max-width: 80rem;
+    margin-inline: auto;
+  }
+
+  .skel-hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .skel-eyebrow { width: 7rem;  height: 0.75rem; }
+  .skel-h1      { width: 100%;  height: 3rem;    border-radius: 6px; }
+  .skel-h1--short { width: 72%; }
+  .skel-para    { width: 100%; height: 0.875rem; }
+  .skel-para--short { width: 60%; }
+
+  .skel-buttons {
+    display: flex;
+    gap: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  .skel-btn { width: 10rem; height: 3rem; border-radius: 6px; }
+  .skel-btn--outline { width: 8rem; }
+
+  .skel-hero__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1rem;
+    height: 28rem;
+  }
+
+  .skel-photo {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .skel-photo--main {
+    grid-row: span 2;
+  }
+
+  @media (max-width: 700px) {
+    .skel-nav { display: none; }
+
+    .skel-hero {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-block: 2.5rem;
+    }
+
+    .skel-hero__photos {
+      height: 16rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preloader__logo,
+    .preloader__bar-fill,
+    .skel-block {
+      animation: none;
+    }
+  }
+</style>

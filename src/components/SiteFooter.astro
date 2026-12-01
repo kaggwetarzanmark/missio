@@ -2,15 +2,23 @@
 import crest from "../assets/school-crest.png";
 import Container from "./Container.astro";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/academics", label: "Academics" },
-  { href: "/admissions", label: "Admissions" },
-  { href: "/fees-and-scholarships", label: "Fees & Scholarships" },
-  { href: "/news", label: "News" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
+const mainLinks = [
+  { href: "/",                    label: "Home" },
+  { href: "/about",               label: "About" },
+  { href: "/academics",           label: "Academics" },
+  { href: "/admissions",          label: "Admissions" },
+  { href: "/opportunity",         label: "Opportunity & Support" },
+  { href: "/fees-and-scholarships",label: "Fees & Scholarships" },
+  { href: "/news",                label: "News" },
+  { href: "/gallery",             label: "Gallery" },
+  { href: "/contact",             label: "Contact" },
+];
+
+const programmeLinks = [
+  { href: "/christian-identity",        label: "Christian Identity" },
+  { href: "/skills-and-innovation",     label: "Skills & Innovation" },
+  { href: "/creativity-and-expression", label: "Creativity & Expression" },
+  { href: "/sports-and-talent",         label: "Sports & Talent" },
 ];
 ---
 
@@ -22,26 +30,36 @@ const links = [
           <img src={crest.src} width="44" height="44" alt="" />
           <span>Missio Dei<br />Secondary School</span>
         </a>
-        <p>Educating Excellent Leaders through Christian values, academic excellence and practical life skills.</p>
+        <p class="footer-tagline">Educating the Mind.<br/>Transforming the Heart.<br/>Empowering the Hands.</p>
+        <p>A Christian secondary school in Rukungiri, Uganda — developing every student academically, spiritually, practically and creatively.</p>
       </div>
 
       <nav class="footer-links" aria-label="Footer navigation">
         <h2 class="footer-heading">Quick links</h2>
         <ul>
-          {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          {mainLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
         </ul>
       </nav>
 
-      <div class="footer-contact">
-        <h2 class="footer-heading">Contact</h2>
-        <address>Kitimba Ward, Western Division,<br />Rukungiri District, Uganda</address>
-        <a class="footer-phone" href="tel:+256776885657">+256 776 885 657</a>
+      <div class="footer-programmes-contact">
+        <nav aria-label="Programmes navigation">
+          <h2 class="footer-heading">Our programmes</h2>
+          <ul class="footer-programmes">
+            {programmeLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <h2 class="footer-heading">Contact</h2>
+          <address>Kitimba Ward, Western Division,<br />Rukungiri District, Uganda</address>
+          <a class="footer-phone" href="tel:+256776885657">+256 776 885 657</a>
+        </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; {new Date().getFullYear()} Missio Dei Secondary School</span>
-      <span>Rukungiri, Uganda</span>
+      <span>&copy; {new Date().getFullYear()} Missio Dei Secondary School · Rukungiri, Uganda</span>
+      <span>Every child matters. Every talent counts.</span>
     </div>
   </Container>
 </footer>
@@ -56,7 +74,7 @@ const links = [
 
   .footer-main {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.1fr);
     gap: 3rem;
     padding-bottom: 2.5rem;
   }
@@ -65,10 +83,19 @@ const links = [
     display: grid;
     align-content: start;
     justify-items: start;
-    gap: 1rem;
+    gap: 0.875rem;
   }
 
-  .footer-about p {
+  .footer-tagline {
+    color: #b8d7b8;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .footer-about > p:last-child {
     max-width: 22rem;
     color: #e8d9c4;
     line-height: 1.7;
@@ -103,16 +130,33 @@ const links = [
     text-transform: uppercase;
   }
 
+  /* Main links — 2-col grid */
   .footer-links ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem 1rem;
+    gap: 0.625rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Programmes column + contact stacked */
+  .footer-programmes-contact {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+
+  .footer-programmes {
+    display: grid;
+    gap: 0.625rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .footer-links a,
+  .footer-programmes a,
   .footer-phone {
     color: #e8d9c4;
     text-decoration: none;
@@ -120,6 +164,7 @@ const links = [
   }
 
   .footer-links a:hover,
+  .footer-programmes a:hover,
   .footer-phone:hover {
     color: #b8d7b8;
     text-decoration: underline;
@@ -127,7 +172,7 @@ const links = [
   }
 
   .footer-contact address {
-    margin-bottom: 0.875rem;
+    margin-bottom: 0.75rem;
     font-style: normal;
     line-height: 1.7;
   }
@@ -139,29 +184,30 @@ const links = [
     gap: 0.75rem 1.5rem;
     padding-top: 1rem;
     border-top: 1px solid rgba(251, 243, 230, 0.2);
-    color: #e8d9c4;
+    color: rgba(232, 217, 196, 0.65);
     font-size: var(--text-xs);
   }
 
-  @media (max-width: 760px) {
+  .footer-bottom span:last-child {
+    font-style: italic;
+    color: rgba(184, 215, 184, 0.7);
+  }
+
+  @media (max-width: 900px) {
     .footer-main {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 2rem;
     }
 
-    .footer-about {
-      grid-column: 1 / -1;
-    }
+    .footer-about { grid-column: 1 / -1; }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 540px) {
     .footer-main {
       grid-template-columns: 1fr;
       gap: 1.75rem;
     }
 
-    .footer-about {
-      grid-column: auto;
-    }
+    .footer-about { grid-column: auto; }
   }
 </style>

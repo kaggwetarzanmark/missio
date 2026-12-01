@@ -11,7 +11,11 @@ import ComputerIcon from "@hugeicons/core-free-icons/ComputerIcon";
 import HeartCheckIcon from "@hugeicons/core-free-icons/HeartCheckIcon";
 import LibraryIcon from "@hugeicons/core-free-icons/LibraryIcon";
 import Scissor01Icon from "@hugeicons/core-free-icons/Scissor01Icon";
-import { mdiBookOpen, mdiHammerWrench, mdiHeart, mdiMapMarker, mdiPhone, mdiSchool } from "@mdi/js";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
+import LightbulbIcon from "@hugeicons/core-free-icons/LightbulbIcon";
+import MicroscopeIcon from "@hugeicons/core-free-icons/MicroscopeIcon";
+import { mdiBookOpen, mdiHammerWrench, mdiHeart, mdiMapMarker, mdiPhone, mdiSchool, mdiChurch, mdiPalette, mdiRunFast, mdiHandHeart } from "@mdi/js";
 import building from "../assets/school-building.jpg";
 import greenUniform from "../assets/green-uniform.jpg";
 import brownUniform from "../assets/brown-uniform.jpg";
@@ -22,8 +26,8 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
 ---
 
 <SiteLayout
-  title="Missio Dei Secondary School in Rukungiri, Uganda"
-  description="Missio Dei Secondary School in Rukungiri, Uganda nurtures learners through Christian values, academic learning and practical life skills. Contact us for admissions information."
+  title="Missio Dei Secondary School | Rukungiri, Uganda"
+  description="Missio Dei Secondary School in Rukungiri, Uganda — Educating the Mind. Transforming the Heart. Empowering the Hands. Every child matters. Every talent counts."
 >
   <section class="home-hero">
     <LearningPattern variant="hero" />
@@ -31,11 +35,16 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
       <div class="hero-layout">
         <div class="hero-copy">
           <em class="eyebrow">Rukungiri, Western Uganda</em>
-          <h1>Missio Dei Secondary School in Rukungiri</h1>
-          <p>We nurture young people through Christian values, academic learning and practical life skills. Contact us to ask about current admissions.</p>
+          <h1>Every Child Matters.<br/>Every Talent Counts.</h1>
+          <p class="hero-tagline">Educating the Mind. Transforming the Heart. Empowering the Hands.</p>
+          <p>Missio Dei Secondary School develops the whole person — academically, spiritually, practically and creatively — so every learner can flourish.</p>
           <div class="hero-actions">
-            <Button href="tel:+256776885657" icon={mdiPhone}>Admissions enquiries</Button>
-            <Button href="#visit-us" variant="outline" icon={mdiMapMarker}>Find the school</Button>
+            <Button href="/admissions" icon={mdiSchool}>Apply for admission</Button>
+            <Button href="/opportunity" variant="outline" icon={mdiHandHeart}>Apply for a scholarship</Button>
+          </div>
+          <div class="hero-secondary-actions">
+            <a href="/academics">Explore student life →</a>
+            <a href="/fees-and-scholarships">Fees information →</a>
           </div>
         </div>
 
@@ -63,7 +72,7 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
   </section>
 
   <div class="home-content">
-    <div class="school-motto" aria-label="School motto">Educating Excellent Leaders</div>
+    <div class="school-motto" aria-label="School tagline">Educating the Mind. Transforming the Heart. Empowering the Hands.</div>
 
     <section class="school-overview-section" aria-label="School information and mission">
       <Container>
@@ -139,6 +148,52 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
             <span class="photo-tape" aria-hidden="true"></span>
             <figcaption>Learning in action</figcaption>
           </figure>
+        </div>
+      </Container>
+    </section>
+
+    <section class="discover-section section">
+      <Container>
+        <SectionHeading title="Discover your potential" eyebrow="What we offer">
+          <p>Every learner has unique gifts. Missio Dei opens pathways across six areas of growth and opportunity.</p>
+        </SectionHeading>
+        <div class="discover-grid">
+          <a href="/christian-identity" class="discover-card">
+            <span class="discover-card__icon" aria-hidden="true"><SolidIcon path={mdiChurch} size={28} /></span>
+            <h3>Christian Identity</h3>
+            <p>Faith, character, discipleship and service.</p>
+            <span class="discover-card__arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/academics" class="discover-card">
+            <span class="discover-card__icon" aria-hidden="true"><SolidIcon path={mdiBookOpen} size={28} /></span>
+            <h3>Academic Excellence</h3>
+            <p>Curriculum, subjects and academic support.</p>
+            <span class="discover-card__arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/skills-and-innovation" class="discover-card">
+            <span class="discover-card__icon" aria-hidden="true"><SolidIcon path={mdiHammerWrench} size={28} /></span>
+            <h3>Skills & Innovation</h3>
+            <p>Practical learning, enterprise and digital skills.</p>
+            <span class="discover-card__arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/creativity-and-expression" class="discover-card">
+            <span class="discover-card__icon" aria-hidden="true"><SolidIcon path={mdiPalette} size={28} /></span>
+            <h3>Creativity & Expression</h3>
+            <p>Music, art, drama, writing and debate.</p>
+            <span class="discover-card__arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/sports-and-talent" class="discover-card">
+            <span class="discover-card__icon" aria-hidden="true"><SolidIcon path={mdiRunFast} size={28} /></span>
+            <h3>Sports & Talent</h3>
+            <p>Physical education, teams and talent development.</p>
+            <span class="discover-card__arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/opportunity" class="discover-card discover-card--highlight">
+            <span class="discover-card__icon" aria-hidden="true"><SolidIcon path={mdiHandHeart} size={28} /></span>
+            <h3>Opportunity & Support</h3>
+            <p>Scholarships, bursaries, meals and learner welfare.</p>
+            <span class="discover-card__arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </Container>
     </section>
@@ -257,6 +312,78 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
             <h3>Tailoring machines</h3>
             <p>Equipment to help students develop practical vocational skills.</p>
           </article>
+        </div>
+      </Container>
+    </section>
+
+    <section class="dimensions-section patterned-section section">
+      <LearningPattern />
+      <Container>
+        <SectionHeading title="Five dimensions of learner development" eyebrow="How we develop every student">
+          <p>We do not educate children merely to pass examinations. We develop people who can think, create, work, serve, lead and transform their communities.</p>
+        </SectionHeading>
+        <div class="dimensions-grid">
+          <article class="dimension-card">
+            <span class="dimension-card__num">01</span>
+            <span class="dimension-card__icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={26} /></span>
+            <h3>Faith and Character</h3>
+            <p>Christian ethics, integrity, compassion, responsibility, humility, self-discipline and service.</p>
+          </article>
+          <article class="dimension-card">
+            <span class="dimension-card__num">02</span>
+            <span class="dimension-card__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={26} /></span>
+            <h3>Knowledge and Understanding</h3>
+            <p>Intellectual capacity, academic competence, curiosity, critical thinking and the ability to apply knowledge.</p>
+          </article>
+          <article class="dimension-card">
+            <span class="dimension-card__num">03</span>
+            <span class="dimension-card__icon" aria-hidden="true"><HugeIcon icon={ComputerIcon} size={26} /></span>
+            <h3>Skills and Enterprise</h3>
+            <p>Practical abilities, problem-solving, entrepreneurship, digital competence and readiness for work.</p>
+          </article>
+          <article class="dimension-card">
+            <span class="dimension-card__num">04</span>
+            <span class="dimension-card__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={26} /></span>
+            <h3>Creativity and Expression</h3>
+            <p>Art, music, drama, writing, innovation, debate and confident communication.</p>
+          </article>
+          <article class="dimension-card">
+            <span class="dimension-card__num">05</span>
+            <span class="dimension-card__icon" aria-hidden="true"><HugeIcon icon={MicroscopeIcon} size={26} /></span>
+            <h3>Physical and Community</h3>
+            <p>Healthy bodies, teamwork, relationships, leadership, resilience and responsible citizenship.</p>
+          </article>
+        </div>
+        <p class="dimensions-verse"><em>"Jesus grew in wisdom, stature, and favour with God and people."</em> — Luke 2:52</p>
+      </Container>
+    </section>
+
+    <section class="get-involved-section section">
+      <Container>
+        <SectionHeading title="Get involved" eyebrow="Ways to connect">
+          <p>There are many ways to be part of the Missio Dei story — as a family, a supporter, a partner or a friend.</p>
+        </SectionHeading>
+        <div class="involved-grid">
+          <a href="/admissions" class="involved-card">
+            <strong>Apply for admission</strong>
+            <p>Start the journey for your child. Contact us about current availability and joining requirements.</p>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/opportunity" class="involved-card">
+            <strong>Apply for a scholarship</strong>
+            <p>Financial hardship should not prevent a capable child from learning. Ask about our Every Child programme.</p>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/opportunity#partner" class="involved-card">
+            <strong>Partner with Missio Dei</strong>
+            <p>Churches, businesses and individuals — your support changes lives. Find out how to get involved.</p>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/contact" class="involved-card">
+            <strong>Contact the school</strong>
+            <p>Call us, visit us on a school day, or use our contact page to send an enquiry.</p>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </Container>
     </section>
@@ -413,7 +540,10 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
   .home-content > .school-overview-section,
   .home-content > .uniform-section,
   .home-content > .values-section,
+  .home-content > .discover-section,
   .home-content > .fees-section,
+  .home-content > .dimensions-section,
+  .home-content > .get-involved-section,
   .home-content > .support-section,
   .home-content > .visit-section {
     border-top: 1px solid rgba(167, 124, 63, 0.28);
@@ -883,7 +1013,220 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
 
   .visit-section {
     background: var(--color-sand);
-  }  .visit-layout {
+  }
+
+  /* ── Hero tagline & secondary links ───────────────── */
+  .hero-tagline {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-green);
+    letter-spacing: 0.01em;
+    margin-bottom: -0.25rem;
+  }
+
+  .hero-secondary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: -0.25rem;
+  }
+
+  .hero-secondary-actions a {
+    color: var(--color-green);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .hero-secondary-actions a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ── Discover Your Potential ───────────────────────── */
+  .discover-section {
+    background: var(--color-white);
+  }
+
+  .discover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .discover-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(74, 46, 20, 0.12);
+    background: var(--color-white);
+    color: var(--color-brown);
+    text-decoration: none;
+    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    position: relative;
+    min-height: 11rem;
+  }
+
+  .discover-card:hover {
+    border-color: var(--color-green);
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1.25rem rgba(59, 36, 16, 0.08);
+  }
+
+  .discover-card--highlight {
+    border-top: 3px solid var(--color-green);
+    background: var(--color-sand);
+  }
+
+  .discover-card__icon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .discover-card h3 {
+    font-size: var(--text-base);
+    color: var(--color-brown);
+    line-height: 1.3;
+  }
+
+  .discover-card p {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  .discover-card__arrow {
+    position: absolute;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    color: var(--color-green);
+    font-size: 1.1rem;
+    transition: transform 160ms ease;
+  }
+
+  .discover-card:hover .discover-card__arrow {
+    transform: translateX(3px);
+  }
+
+  /* ── Five Dimensions ───────────────────────────────── */
+  .dimensions-section {
+    background: var(--color-sand);
+  }
+
+  .dimensions-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .dimension-card {
+    padding: 1.5rem 1.25rem;
+    border-top: 3px solid var(--color-gold);
+    background: var(--color-white);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .dimension-card__num {
+    color: var(--color-gold);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .dimension-card__icon {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .dimension-card h3 {
+    font-size: var(--text-base);
+    color: var(--color-brown);
+    line-height: 1.3;
+  }
+
+  .dimension-card p {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .dimensions-verse {
+    margin-top: 2rem;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-style: italic;
+  }
+
+  /* ── Get Involved ──────────────────────────────────── */
+  .get-involved-section {
+    background: var(--color-white);
+  }
+
+  .involved-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .involved-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border-top: 3px solid var(--color-brown);
+    background: var(--color-sand);
+    color: var(--color-brown);
+    text-decoration: none;
+    transition: border-top-color 160ms ease, transform 160ms ease;
+  }
+
+  .involved-card:hover {
+    border-top-color: var(--color-green);
+    transform: translateY(-2px);
+  }
+
+  .involved-card strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-brown);
+  }
+
+  .involved-card p {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .involved-card > span {
+    color: var(--color-green);
+    font-size: 1.1rem;
+    margin-top: 0.25rem;
+    transition: transform 160ms ease;
+    justify-self: start;
+  }
+
+  .involved-card:hover > span {
+    transform: translateX(3px);
+  }
+
+  .visit-layout {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     align-items: center;
@@ -932,11 +1275,13 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
       grid-template-columns: 1fr;
       gap: 2.5rem;
     }
-
     .hero-photos {
       grid-template-rows: 20rem 12rem;
     }
 
+    .dimensions-grid { grid-template-columns: repeat(3, 1fr); }
+    .involved-grid   { grid-template-columns: repeat(2, 1fr); }
+    .discover-grid   { grid-template-columns: repeat(2, 1fr); }
     .hero-photo--main {
       height: 100%;
       min-height: 0;
@@ -1017,6 +1362,13 @@ import scholarshipPhoto from "../assets/WhatsApp Image 2026-11-21 at 14.35.01 (2
     .fees-cards {
       grid-template-columns: 1fr;
       gap: 1.75rem;
+    }
+
+    .discover-grid,
+    .involved-grid,
+    .dimensions-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
     }
 
     .gratitude-card {
