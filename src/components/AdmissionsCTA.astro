@@ -12,7 +12,10 @@ import { mdiPhone } from "@mdi/js";
         <h2 id="admissions-cta-title">Interested in joining Missio Dei?</h2>
         <p>Contact the school directly for current admission dates and requirements.</p>
       </div>
-      <Button href="tel:+256776885657" icon={mdiPhone}>Call the school</Button>
+      <div class="admissions-actions">
+        <Button href="tel:+256776885657" icon={mdiPhone}>Call the school</Button>
+        <a class="admissions-support-link" href="/opportunity#partner">Sponsor a student's education <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </Container>
 </section>
@@ -31,6 +34,24 @@ import { mdiPhone } from "@mdi/js";
     gap: 2rem;
     padding: 2rem;
     border-left: 0.375rem solid var(--color-gold);
+  }
+
+  .admissions-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .admissions-support-link {
+    color: var(--color-accent-highlight);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .admissions-support-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .admissions-copy {
@@ -70,6 +91,11 @@ import { mdiPhone } from "@mdi/js";
       flex-direction: column;
       gap: 1.5rem;
       padding: 1.25rem 1rem;
+    }
+
+    .admissions-actions {
+      align-items: flex-start;
+      flex-direction: column;
     }
 
     .admissions-copy h2 {

@@ -14,7 +14,7 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
 
 <SiteLayout
   title="Admissions | Missio Dei Secondary School, Rukungiri"
-  description="Contact Missio Dei Secondary School in Rukungiri for admissions information, requirements, scholarships and school visits."
+  description="Contact Missio Dei Secondary School in Rukungiri about admissions, scholarship support for families, student sponsorship and school visits."
 >
   <PageHero
     eyebrow="Admissions"
@@ -56,6 +56,42 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
           </div>
         </li>
       </ol>
+    </Container>
+  </section>
+
+  <section class="admissions-enquiry section" id="admission-enquiry">
+    <Container>
+      <div class="admissions-enquiry__layout">
+        <div class="admissions-enquiry__intro">
+          <span class="eyebrow">Admission enquiry</span>
+          <h2>Tell us how we can help</h2>
+          <p>Share the student's name, the class you are asking about and a parent or guardian's contact details.</p>
+          <p class="admissions-enquiry__note">Online submissions are not available yet. Your details stay in this page; call <a href="tel:+256776885657">+256 776 885 657</a> to complete your enquiry.</p>
+        </div>
+        <form class="admissions-form" id="admissions-enquiry-form" method="post">
+          <div class="admissions-form__field">
+            <label for="student-name">Student's name</label>
+            <input id="student-name" name="studentName" autocomplete="name" required />
+          </div>
+          <div class="admissions-form__field">
+            <label for="guardian-name">Parent or guardian</label>
+            <input id="guardian-name" name="guardianName" autocomplete="name" required />
+          </div>
+          <div class="admissions-form__field">
+            <label for="guardian-phone">Phone number</label>
+            <input id="guardian-phone" name="guardianPhone" type="tel" autocomplete="tel" required />
+          </div>
+          <div class="admissions-form__field">
+            <label for="class-interest">Class of interest</label>
+            <input id="class-interest" name="classInterest" placeholder="For example, S1 or S2" required />
+          </div>
+          <div class="admissions-form__actions admissions-form__field--full">
+            <button class="button button--primary" type="submit" disabled>Continue</button>
+            <a href="tel:+256776885657">Call to complete your enquiry</a>
+          </div>
+          <p class="admissions-form__status admissions-form__field--full" id="admissions-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </Container>
   </section>
 
@@ -113,10 +149,11 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
           <span class="eyebrow">Scholarships</span>
           <h2>Financial support available</h2>
           <p>Missio Dei believes every young person in Rukungiri deserves access to quality secondary education. The school receives students on scholarships and welcomes enquiries from families who may need support with fees.</p>
-          <p>If you are interested in scholarship availability, either as a family seeking support or as an individual or organisation wanting to sponsor a student, please contact the school directly to discuss what is possible.</p>
+          <p>Families seeking help with fees can ask the school privately about current scholarship availability. Individuals, churches and organisations interested in sponsoring a learner can explore the programme's current needs and contribution options.</p>
           <div class="scholarships-actions">
             <Button href="tel:+256776885657" icon={mdiPhone}>Ask about scholarships</Button>
             <Button href="/fees-and-scholarships" variant="outline">View fees information</Button>
+            <Button href="/opportunity#partner" variant="outline">Sponsor a student</Button>
           </div>
         </div>
         <div class="admissions-fee-summary">
@@ -192,6 +229,22 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
   </section>
 </SiteLayout>
 
+<script>
+  const admissionForm = document.querySelector<HTMLFormElement>("#admissions-enquiry-form");
+  const admissionFormStatus = document.querySelector<HTMLElement>("#admissions-form-status");
+  const admissionFormSubmit = admissionForm?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  if (!admissionForm || !admissionFormStatus || !admissionFormSubmit) {
+    throw new Error("The admissions enquiry form is missing a required element.");
+  }
+
+  admissionFormSubmit.disabled = false;
+  admissionForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    admissionFormStatus.textContent = "Your details have not been sent. Call the school to complete your enquiry.";
+  });
+</script>
+
 <style>
   .eyebrow {
     color: var(--color-green);
@@ -209,6 +262,112 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
 
   .admissions-intro h2 { margin-top: 0.5rem; }
   .admissions-intro p { margin-top: 0.85rem; line-height: 1.8; font-size: var(--text-lg); }
+
+  .admissions-enquiry {
+    background: var(--color-background-alt);
+  }
+
+  .admissions-enquiry__layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .admissions-enquiry__intro {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .admissions-enquiry__intro h2 {
+    margin-top: 0.25rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .admissions-enquiry__intro > p {
+    font-size: var(--text-lg);
+    line-height: 1.75;
+  }
+
+  .admissions-enquiry__note {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.65;
+  }
+
+  .admissions-enquiry__note a,
+  .admissions-form__actions > a {
+    color: var(--color-primary);
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+
+  .admissions-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+  }
+
+  .admissions-form__field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .admissions-form__field--full {
+    grid-column: 1 / -1;
+  }
+
+  .admissions-form__field label {
+    color: var(--color-primary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .admissions-form__field label span {
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+
+  .admissions-form__field input {
+    width: 100%;
+    min-height: 2.625rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgba(var(--rgb-primary), 0.24);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font: inherit;
+  }
+
+  .admissions-form__field input:focus {
+    border-color: var(--color-secondary);
+    outline: 3px solid rgba(var(--rgb-secondary), 0.18);
+    outline-offset: 1px;
+  }
+
+  .admissions-form__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .admissions-form__status {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .admissions-form__actions .button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 
   .admissions-steps {
     display: grid;
@@ -474,6 +633,7 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
 
   /* ── Responsive ─────────────────────────────────────── */
   @media (max-width: 900px) {
+    .admissions-enquiry__layout,
     .admissions-expect__layout,
     .admissions-scholarships__layout {
       grid-template-columns: 1fr;
@@ -484,6 +644,10 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
   }
 
   @media (max-width: 700px) {
+    .admissions-form {
+      grid-template-columns: 1fr;
+    }
+
     .admissions-steps,
     .faq-grid {
       grid-template-columns: 1fr;
@@ -494,6 +658,15 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     .admissions-note__card {
       flex-direction: column;
       align-items: flex-start;
+    }
+
+    .admissions-form__actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .admissions-form__actions .button {
+      width: 100%;
     }
 
     .scholarships-actions {
