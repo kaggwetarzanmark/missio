@@ -97,7 +97,7 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
         <p>School life at Missio Dei extends well beyond academic lessons. Students are part of a community shaped by faith, shared purpose and daily life together.</p>
       </header>
       <div class="community-highlights">
-        <article class="highlight-card">
+        <article class="highlight-card theme-card--navy">
           <div class="highlight-card__number">01</div>
           <h3>Morning devotions</h3>
           <p>Each school day begins with the whole community gathering for prayer, scripture reading and reflection, setting the tone for the day ahead.</p>
@@ -107,7 +107,7 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
           <h3>Outdoor learning</h3>
           <p>Students regularly take their learning outside the classroom, whether for group projects, practical activities, or the kind of conversations that happen best under a tree.</p>
         </article>
-        <article class="highlight-card">
+        <article class="highlight-card theme-card--forest">
           <div class="highlight-card__number">03</div>
           <h3>School outings and visits</h3>
           <p>Missio Dei organises educational trips and visits to broaden students' horizons and connect their classroom learning to the wider world.</p>
@@ -156,16 +156,16 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
     align-items: center;
     gap: clamp(2rem, 6vw, 5rem);
     padding: clamp(1.5rem, 5vw, 4rem);
-    border: 1px solid rgba(74, 46, 20, 0.14);
+    border: 1px solid rgba(var(--rgb-primary), 0.14);
     background: var(--color-white);
-    box-shadow: 0 1rem 2rem rgba(59, 36, 16, 0.06);
+    box-shadow: 0 1rem 2rem rgba(var(--rgb-primary-deep), 0.06);
   }
 
   .news-board__mark {
     display: grid;
     width: min(100%, 10rem);
     aspect-ratio: 1;
-    border: 1px solid rgba(22, 101, 52, 0.32);
+    border: 1px solid rgba(var(--rgb-secondary), 0.32);
     border-radius: 50%;
     color: var(--color-green);
     font-family: var(--font-heading);
@@ -192,8 +192,8 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
 
   /* ── Milestones ─────────────────────────────────────── */
   .news-milestones {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .milestones-intro {
@@ -216,7 +216,7 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-1.25deg);
     transition: transform 220ms ease;
   }
@@ -250,7 +250,7 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
     width: 5rem;
     height: 1.5rem;
     transform: translateX(-50%) rotate(2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   .milestones-list {
@@ -263,11 +263,11 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
     grid-template-columns: 1.25rem minmax(0, 1fr);
     gap: 1rem;
     padding-block: 1.25rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.12);
     align-items: start;
   }
 
-  .milestone:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+  .milestone:first-child { border-top: 1px solid rgba(var(--rgb-primary), 0.12); }
 
   .milestone__marker {
     display: block;
@@ -299,7 +299,7 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
 
   .highlight-card {
     padding: 1.75rem;
-    border: 1px solid rgba(74, 46, 20, 0.12);
+    border: 1px solid rgba(var(--rgb-primary), 0.12);
     background: var(--color-white);
   }
 
@@ -317,8 +317,8 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
 
   /* ── Stay connected ─────────────────────────────────── */
   .news-links {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .news-links__intro {
@@ -341,8 +341,8 @@ import schoolSignPhoto from "../assets/11_notice_sign_with_training_building.jpe
     min-height: 8rem;
     align-content: space-between;
     padding: 1.25rem;
-    border: 1px solid rgba(74, 46, 20, 0.14);
-    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(var(--rgb-primary), 0.14);
+    background: rgba(var(--rgb-white), 0.75);
     color: var(--color-brown);
     text-decoration: none;
     transition: transform 160ms ease, border-color 160ms ease;

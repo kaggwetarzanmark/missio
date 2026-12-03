@@ -24,6 +24,7 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
   description="Explore the learning priorities at Missio Dei Secondary School in Rukungiri: academic subjects, Christian values, practical skills and a balanced school day."
 >
   <PageHero
+    accent="navy"
     eyebrow="Academics at Missio Dei"
     title="Learning that prepares students for life"
     description="We encourage students to grow through academic learning, Christian values and practical preparation for life and service."
@@ -41,13 +42,13 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
         <p>Our approach brings knowledge, character and practical growth together to help young people learn, lead and serve in Rukungiri and beyond.</p>
       </header>
       <div class="academics-grid">
-        <article class="academics-card">
+        <article class="academics-card theme-card--navy">
           <span class="academics-card__icon" aria-hidden="true"><SolidIcon path={mdiBookOpen} size={26} /></span>
           <span class="academics-card__label">01 / Knowledge</span>
           <h3>Academic growth</h3>
           <p>We value curiosity, steady effort and a supportive environment where students can build understanding and confidence across all subjects.</p>
         </article>
-        <article class="academics-card">
+        <article class="academics-card theme-card--forest">
           <span class="academics-card__icon" aria-hidden="true"><SolidIcon path={mdiChurch} size={26} /></span>
           <span class="academics-card__label">02 / Character</span>
           <h3>Faith and values</h3>
@@ -227,7 +228,7 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
   .academics-card {
     min-height: 17rem;
     padding: 1.5rem;
-    border: 1px solid rgba(74, 46, 20, 0.13);
+    border: 1px solid rgba(var(--rgb-primary), 0.13);
     background: var(--color-white);
   }
 
@@ -255,8 +256,8 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
 
   /* ── Subjects ───────────────────────────────────────── */
   .subjects-section {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .subjects-intro {
@@ -276,7 +277,7 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
   .subject-card {
     padding: 1.25rem;
     border-top: 2px solid var(--color-gold);
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(var(--rgb-white), 0.72);
   }
 
   .subject-card__icon {
@@ -300,7 +301,7 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
     margin-top: 1.5rem;
     padding: 0.875rem 1.25rem;
     border-left: 4px solid var(--color-gold);
-    background: rgba(255,255,255,0.65);
+    background: rgba(var(--rgb-white), 0.65);
     font-size: var(--text-sm);
     line-height: 1.7;
     color: var(--color-muted);
@@ -319,7 +320,7 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-1.1deg);
     transition: transform 220ms ease;
   }
@@ -353,7 +354,7 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
     width: 5rem;
     height: 1.5rem;
     transform: translateX(-50%) rotate(-2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   .school-day__copy {
@@ -375,11 +376,11 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
     grid-template-columns: 5.5rem minmax(0, 1fr);
     gap: 1rem;
     padding-block: 1.1rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.12);
     align-items: start;
   }
 
-  .day-item:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+  .day-item:first-child { border-top: 1px solid rgba(var(--rgb-primary), 0.12); }
 
   .day-item__time {
     color: var(--color-green);
@@ -403,8 +404,8 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
 
   /* ── Facilities ─────────────────────────────────────── */
   .facilities-section {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .facilities-layout {
@@ -455,7 +456,7 @@ import studentsActive from "../assets/23_students_collaborating_at_laptop.jpeg";
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(1.1deg);
     transition: transform 220ms ease;
   }

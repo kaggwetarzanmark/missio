@@ -37,11 +37,11 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
       </header>
 
       <div class="fee-cards">
-        <article class="fee-card fee-card--term">
+        <article class="fee-card fee-card--term theme-card--navy">
           <div class="fee-card__header">
             <span class="fee-card__label">Per term</span>
           </div>
-          <strong class="fee-card__amount">$150</strong>
+          <strong class="fee-card__amount">UGX 639,000</strong>
           <p>School fees per student for each term. Three terms make up the academic year.</p>
         </article>
 
@@ -49,21 +49,21 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
           <div class="fee-card__header">
             <span class="fee-card__label">Per year</span>
           </div>
-          <strong class="fee-card__amount">$450</strong>
+          <strong class="fee-card__amount">UGX 1,918,000</strong>
           <p>Total annual school fees per student, covering all three terms of the academic year.</p>
         </article>
 
-        <article class="fee-card fee-card--welfare">
+        <article class="fee-card fee-card--welfare theme-card--forest">
           <div class="fee-card__header">
             <span class="fee-card__label">Monthly welfare</span>
           </div>
-          <strong class="fee-card__amount">$20<span>/month</span></strong>
+          <strong class="fee-card__amount">UGX 85,000<span>/month</span></strong>
           <p>A monthly contribution towards student welfare including books, meals and essential learning materials.</p>
         </article>
       </div>
 
       <p class="fees-note">
-        <strong>Note:</strong> Fees are subject to change. Please contact the school directly to confirm current amounts before making any arrangements.
+        <strong>Note:</strong> UGX amounts are approximate conversions at the 3 December 2026 reference rate of USD 1 = UGX 4,262.60, rounded to the nearest UGX 1,000. Fees may change; contact the school to confirm current amounts.
       </p>
     </Container>
   </section>
@@ -85,7 +85,7 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
         <div class="welfare-copy">
           <span class="eyebrow">Student welfare</span>
           <h2>Looking after the whole student</h2>
-          <p>The monthly welfare contribution of $20 goes directly towards the resources that keep students learning and thriving day to day. This includes:</p>
+          <p>The monthly welfare contribution of approximately UGX 85,000 goes directly towards the resources that keep students learning and thriving day to day. This includes:</p>
           <ul class="welfare-list">
             <li>
               <span class="welfare-list__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={20} /></span>
@@ -222,9 +222,9 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     flex-direction: column;
     gap: 0.75rem;
     padding: clamp(1.25rem, 3vw, 2rem);
-    border: 1px solid rgba(74, 46, 20, 0.12);
+    border: 1px solid rgba(var(--rgb-primary), 0.12);
     background: var(--color-white);
-    box-shadow: 0 0.5rem 1.5rem rgba(59, 36, 16, 0.06);
+    box-shadow: 0 0.5rem 1.5rem rgba(var(--rgb-primary-deep), 0.06);
   }
 
   .fee-card--term {
@@ -256,7 +256,7 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
   .fee-card__amount {
     color: var(--color-brown);
     font-family: var(--font-heading);
-    font-size: clamp(2.25rem, 4vw, 3rem);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
     font-weight: 800;
     line-height: 1;
   }
@@ -289,8 +289,8 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
 
   /* ── Welfare ───────────────────────────────────────── */
   .welfare-section {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .welfare-layout {
@@ -305,7 +305,7 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     margin: 0;
     padding: 0.75rem 0.75rem 1rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-1.25deg);
     transition: transform 220ms ease;
   }
@@ -333,7 +333,7 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     width: 5rem;
     height: 1.5rem;
     transform: translateX(-50%) rotate(2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   .welfare-copy {
@@ -364,7 +364,7 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     grid-template-columns: 2.25rem minmax(0, 1fr);
     gap: 0.875rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(74, 46, 20, 0.12);
+    border-top: 1px solid rgba(var(--rgb-primary), 0.12);
   }
 
   .welfare-list__icon {
@@ -429,7 +429,7 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(1.25deg);
     transition: transform 220ms ease;
   }
@@ -457,7 +457,7 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     width: 5rem;
     height: 1.5rem;
     transform: translateX(-50%) rotate(-2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   .scholarships-photo-frame figcaption {
@@ -472,8 +472,8 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
 
   /* ── Enquire ───────────────────────────────────────── */
   .enquire-section {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .enquire-layout {
@@ -505,11 +505,11 @@ import studentsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     grid-template-columns: 3rem minmax(0, 1fr);
     gap: 1rem;
     padding-block: 1.5rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.12);
   }
 
   .enquire-step:first-child {
-    border-top: 1px solid rgba(74, 46, 20, 0.12);
+    border-top: 1px solid rgba(var(--rgb-primary), 0.12);
   }
 
   .enquire-step__number {

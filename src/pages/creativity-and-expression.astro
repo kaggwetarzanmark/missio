@@ -20,6 +20,7 @@ import studentsPhoto from "../assets/26_team_inspecting_laptop_project.jpeg";
   description="Music, drama, art, writing, debate and creative expression at Missio Dei Secondary School in Rukungiri, Uganda."
 >
   <PageHero
+    accent="forest-soft"
     eyebrow="Creativity and expression"
     title="Transforming the heart"
     description="Every student has a creative voice. At Missio Dei we create space for students to discover and develop their talents through art, music, drama, writing and debate."
@@ -57,7 +58,7 @@ import studentsPhoto from "../assets/26_team_inspecting_laptop_project.jpeg";
         <p>These are the creative and expressive areas we develop and celebrate at the school.</p>
       </header>
       <div class="ce-grid">
-        <article class="ce-card">
+        <article class="ce-card theme-card--forest">
           <span class="ce-card__num">01</span>
           <span class="ce-card__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={24} /></span>
           <h3>Music and performance</h3>
@@ -75,7 +76,7 @@ import studentsPhoto from "../assets/26_team_inspecting_laptop_project.jpeg";
           <h3>Creative writing and poetry</h3>
           <p>Short stories, poems, essays and student journalism. Writing gives students a voice and develops their command of language.</p>
         </article>
-        <article class="ce-card">
+        <article class="ce-card theme-card--navy">
           <span class="ce-card__num">04</span>
           <span class="ce-card__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={24} /></span>
           <h3>Debate and public speaking</h3>
@@ -154,7 +155,7 @@ import studentsPhoto from "../assets/26_team_inspecting_laptop_project.jpeg";
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-1.1deg);
     transition: transform 220ms ease;
   }
@@ -188,13 +189,13 @@ import studentsPhoto from "../assets/26_team_inspecting_laptop_project.jpeg";
     top: -0.75rem; left: 50%;
     width: 5rem; height: 1.5rem;
     transform: translateX(-50%) rotate(-2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   /* ── Areas ────────────────────────────────────────── */
   .ce-areas {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .ce-intro { max-width: 46rem; margin-bottom: 2rem; }
@@ -210,7 +211,7 @@ import studentsPhoto from "../assets/26_team_inspecting_laptop_project.jpeg";
   .ce-card {
     padding: 1.5rem;
     border-top: 2px solid var(--color-gold);
-    background: rgba(255,255,255,0.72);
+    background: rgba(var(--rgb-white), 0.72);
     display: grid;
     gap: 0.4rem;
     align-content: start;

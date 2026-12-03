@@ -1,4 +1,4 @@
----
+﻿---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Container from "../components/Container.astro";
 import PageHero from "../components/PageHero.astro";
@@ -94,7 +94,7 @@ const photos = [
 
 <style>
   .gallery-section {
-    background: #f7eddd;
+    background: var(--color-background-alt);
   }
 
   .gallery-grid {
@@ -110,7 +110,7 @@ const photos = [
     margin: 0;
     padding: 0.625rem 0.625rem 0.625rem;
     background: var(--color-white);
-    box-shadow: 0 0.75rem 1.5rem rgba(59, 36, 16, 0.12);
+    box-shadow: 0 0.75rem 1.5rem rgba(var(--rgb-primary-deep), 0.12);
     transform: rotate(-1deg);
     transition: transform 180ms ease, box-shadow 180ms ease;
   }
@@ -127,7 +127,7 @@ const photos = [
     width: 4.5rem;
     height: 1.3rem;
     transform: translateX(-50%) rotate(-2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
     z-index: 1;
   }
 
@@ -139,7 +139,7 @@ const photos = [
     .gallery-photo:hover {
       z-index: 1;
       transform: rotate(0deg) scale(1.025);
-      box-shadow: 0 1rem 2rem rgba(59, 36, 16, 0.18);
+      box-shadow: 0 1rem 2rem rgba(var(--rgb-primary-deep), 0.18);
     }
 
     .gallery-photo:hover img {

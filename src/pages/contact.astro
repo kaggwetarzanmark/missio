@@ -26,7 +26,7 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
   <section class="contact-details section" id="school-location">
     <Container>
       <div class="contact-grid">
-        <article class="contact-card contact-card--phone">
+        <article class="contact-card contact-card--phone theme-card--navy">
           <span class="contact-card__eyebrow">Call the school</span>
           <h2>Speak with us</h2>
           <p>For admissions enquiries, current school information, scholarship questions or to arrange a visit, call the school directly. Our staff will be happy to help.</p>
@@ -108,7 +108,7 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
         <p>We welcome enquiries from a wide range of people. Here are the most common reasons people contact Missio Dei, whatever yours is, we are glad you reached out.</p>
       </header>
       <div class="contact-who__grid">
-        <article class="who-card">
+        <article class="who-card theme-card--forest">
           <h3>Prospective families</h3>
           <p>If you are considering Missio Dei for your child, call us to ask about current places, fees, scholarships and what a typical school day looks like.</p>
           <a href="/admissions">Admissions information →</a>
@@ -177,7 +177,7 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
     align-items: flex-start;
     flex-direction: column;
     padding: clamp(1.5rem, 4vw, 2.5rem);
-    border: 1px solid rgba(74, 46, 20, 0.14);
+    border: 1px solid rgba(var(--rgb-primary), 0.14);
     background: var(--color-white);
     gap: 0.5rem;
   }
@@ -226,8 +226,8 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
 
   /* ── Visit ───────────────────────────────────────────── */
   .contact-visit {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .contact-visit__layout {
@@ -257,11 +257,11 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
     grid-template-columns: 2.25rem minmax(0, 1fr);
     gap: 0.875rem;
     padding-block: 1.1rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.12);
     align-items: start;
   }
 
-  .visit-detail:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+  .visit-detail:first-child { border-top: 1px solid rgba(var(--rgb-primary), 0.12); }
 
   .visit-detail__icon {
     display: grid;
@@ -287,7 +287,7 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(1.1deg);
     transition: transform 220ms ease;
   }
@@ -321,7 +321,7 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
     width: 5rem;
     height: 1.5rem;
     transform: translateX(-50%) rotate(-2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   /* ── Who ─────────────────────────────────────────────── */
@@ -341,7 +341,7 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
 
   .who-card {
     padding: 1.75rem;
-    border: 1px solid rgba(74, 46, 20, 0.12);
+    border: 1px solid rgba(var(--rgb-primary), 0.12);
     background: var(--color-white);
     display: grid;
     gap: 0.5rem;
@@ -363,8 +363,8 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
 
   /* ── Help links ──────────────────────────────────────── */
   .contact-help {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .contact-help__layout {
@@ -392,13 +392,13 @@ import schoolBuildingPhoto from "../assets/school-building.jpg";
     justify-content: space-between;
     gap: 1rem;
     padding-block: 0.9rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.15);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.15);
     color: var(--color-brown);
     font-weight: 600;
     text-decoration: none;
   }
 
-  .contact-help__links a:first-child { border-top: 1px solid rgba(74, 46, 20, 0.15); }
+  .contact-help__links a:first-child { border-top: 1px solid rgba(var(--rgb-primary), 0.15); }
 
   .contact-help__links a span {
     color: var(--color-green);

@@ -23,6 +23,7 @@ import studentsActive from "../assets/31_team_testing_laptop_and_tools.jpeg";
   description="Practical learning, vocational skills, digital literacy, entrepreneurship and innovation at Missio Dei Secondary School in Rukungiri, Uganda."
 >
   <PageHero
+    accent="gold"
     eyebrow="Skills and innovation"
     title="Empowering the hands"
     description="We equip students with practical skills for real life, from digital literacy and entrepreneurship to vocational trades and problem-solving."
@@ -61,7 +62,7 @@ import studentsActive from "../assets/31_team_testing_laptop_and_tools.jpeg";
         <p>These are the core practical and vocational learning areas currently offered or in development at the school. Contact us for the most up-to-date information.</p>
       </header>
       <div class="si-grid">
-        <article class="si-card">
+        <article class="si-card theme-card--navy">
           <span class="si-card__icon" aria-hidden="true"><HugeIcon icon={Scissor01Icon} size={26} /></span>
           <h3>Tailoring and textile skills</h3>
           <p>Students learn garment construction, pattern making and textile craft, practical skills with direct employment value in the local economy.</p>
@@ -76,7 +77,7 @@ import studentsActive from "../assets/31_team_testing_laptop_and_tools.jpeg";
           <h3>Entrepreneurship and financial literacy</h3>
           <p>Understanding money, enterprise and business basics so students can generate income, manage resources and create opportunities for themselves.</p>
         </article>
-        <article class="si-card">
+        <article class="si-card theme-card--forest">
           <span class="si-card__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={26} /></span>
           <h3>Problem-solving and innovation</h3>
           <p>Applying knowledge creatively to real challenges. We encourage students to ask "how can I improve this?" and act on the answer.</p>
@@ -169,7 +170,7 @@ import studentsActive from "../assets/31_team_testing_laptop_and_tools.jpeg";
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-1.1deg);
     transition: transform 220ms ease;
   }
@@ -203,13 +204,13 @@ import studentsActive from "../assets/31_team_testing_laptop_and_tools.jpeg";
     top: -0.75rem; left: 50%;
     width: 5rem; height: 1.5rem;
     transform: translateX(-50%) rotate(-2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   /* ── Skills areas ─────────────────────────────────── */
   .si-areas {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .si-intro { max-width: 46rem; margin-bottom: 2rem; }
@@ -225,7 +226,7 @@ import studentsActive from "../assets/31_team_testing_laptop_and_tools.jpeg";
   .si-card {
     padding: 1.5rem;
     border-top: 2px solid var(--color-gold);
-    background: rgba(255,255,255,0.72);
+    background: rgba(var(--rgb-white), 0.72);
     display: grid;
     gap: 0.5rem;
     align-content: start;
@@ -272,13 +273,13 @@ import studentsActive from "../assets/31_team_testing_laptop_and_tools.jpeg";
     align-items: center;
     gap: 0.875rem;
     padding-block: 0.9rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.12);
     color: var(--color-brown);
     font-weight: 600;
     font-size: var(--text-sm);
   }
 
-  .si-needs li:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+  .si-needs li:first-child { border-top: 1px solid rgba(var(--rgb-primary), 0.12); }
 
   .si-needs__icon {
     display: grid;

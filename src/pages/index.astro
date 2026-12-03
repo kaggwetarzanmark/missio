@@ -1,9 +1,11 @@
 ﻿---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { Picture } from "astro:assets";
 import Container from "../components/Container.astro";
 import Button from "../components/Button.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import LearningPattern from "../components/LearningPattern.astro";
+import SectionDivider from "../components/SectionDivider.astro";
 import AdmissionsCTA from "../components/AdmissionsCTA.astro";
 import HugeIcon from "../components/HugeIcon.astro";
 import SolidIcon from "../components/SolidIcon.astro";
@@ -12,67 +14,89 @@ import HeartCheckIcon from "@hugeicons/core-free-icons/HeartCheckIcon";
 import LibraryIcon from "@hugeicons/core-free-icons/LibraryIcon";
 import Scissor01Icon from "@hugeicons/core-free-icons/Scissor01Icon";
 import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
-import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
 import LightbulbIcon from "@hugeicons/core-free-icons/LightbulbIcon";
 import MicroscopeIcon from "@hugeicons/core-free-icons/MicroscopeIcon";
 import { mdiBookOpen, mdiHammerWrench, mdiHeart, mdiMapMarker, mdiPhone, mdiSchool, mdiChurch, mdiPalette, mdiRunFast, mdiHandHeart } from "@mdi/js";
 import building from "../assets/34_missio_dei_school_building.jpg";
-import greenUniform from "../assets/33_students_in_green_school_uniform.jpg";
-import brownUniform from "../assets/32_students_in_brown_school_uniform.jpg";
-import schoolVisit from "../assets/01_students_trying_on_life_jackets.jpeg";
+import heroImage from "../assets/03_students_in_river_workshop.jpeg";
 import outdoorStudents from "../assets/16_students_assembled_for_scouting.jpeg";
 import studentActivity from "../assets/24_students_presenting_on_whiteboard.jpeg";
 import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg";
+
+const heroImageAlt = "Missio Dei students learning together beneath a tree in Rukungiri, Uganda.";
+const homeDescription = "Missio Dei Secondary School in Rukungiri, Uganda educates the mind, transforms the heart and empowers the hands through whole-person learning.";
+const schoolSchema = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: "Missio Dei Secondary School",
+  description: homeDescription,
+  slogan: "Educating the Mind. Transforming the Heart. Empowering the Hands.",
+  telephone: "+256776885657",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Kitimba Ward, Western Division",
+    addressLocality: "Rukungiri",
+    addressRegion: "Western Uganda",
+    addressCountry: "UG",
+  },
+};
 ---
 
 <SiteLayout
   title="Missio Dei Secondary School | Rukungiri, Uganda"
-  description="Missio Dei Secondary School in Rukungiri, Uganda, Educating the Mind. Transforming the Heart. Empowering the Hands. Every child matters. Every talent counts."
+  description={homeDescription}
+  socialImage={heroImage.src}
+  socialImageAlt={heroImageAlt}
+  structuredData={schoolSchema}
 >
   <section class="home-hero">
+    <div class="home-hero-image">
+      <Picture
+        src={heroImage}
+        alt={heroImageAlt}
+        widths={[480, 768, 1024, 1280]}
+        sizes="100vw"
+        formats={["webp"]}
+        quality={65}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
     <LearningPattern variant="hero" />
     <Container wide>
       <div class="hero-layout">
         <div class="hero-copy">
           <em class="eyebrow">Rukungiri, Western Uganda</em>
-          <h1>Every Child Matters. Every Talent Counts.</h1>
+          <h1>Every Child Matters. <span class="hero-title-highlight">Every Talent Counts.</span></h1>
           <p class="hero-tagline">Educating the Mind. Transforming the Heart. Empowering the Hands.</p>
           <p>Missio Dei Secondary School develops the whole person: academically, spiritually, practically and creatively, so every learner can flourish.</p>
           <div class="hero-actions">
             <Button href="/admissions" icon={mdiSchool}>Apply for admission</Button>
             <Button href="/opportunity" variant="outline" icon={mdiHandHeart}>Apply for a scholarship</Button>
           </div>
-          <div class="hero-secondary-actions">
-            <a href="/academics">Explore student life →</a>
-            <a href="/fees-and-scholarships">Fees information →</a>
-          </div>
-        </div>
-
-        <div class="hero-photos" aria-label="Scenes from Missio Dei Secondary School">
-          <figure class="hero-photo hero-photo--main">
-            <img
-              class="hero-photo-image"
-              src={greenUniform.src}
-              alt="Students in green uniforms gathered at school"
-              fetchpriority="high"
-            />
-            <span class="photo-tape" aria-hidden="true"></span>
-          </figure>
-          <figure class="hero-photo">
-            <img class="hero-photo-image" src={brownUniform.src} alt="Students in brown uniforms" />
-            <span class="photo-tape" aria-hidden="true"></span>
-          </figure>
-          <figure class="hero-photo">
-            <img class="hero-photo-image" src={schoolVisit.src} alt="School staff and students on an educational visit" />
-            <span class="photo-tape" aria-hidden="true"></span>
-          </figure>
         </div>
       </div>
     </Container>
   </section>
 
   <div class="home-content">
-    <div class="school-motto" aria-label="School tagline">Educating the Mind. Transforming the Heart. Empowering the Hands.</div>
+    <div
+      class="school-motto"
+      role="group"
+      aria-label="School motto: Educating the Mind. Transforming the Heart. Empowering the Hands."
+    >
+      <div class="school-motto__track" aria-hidden="true">
+        <div class="school-motto__group">
+          <span class="school-motto__item">Educating the Mind. Transforming the Heart. Empowering the Hands.</span>
+          <span class="school-motto__item">Educating the Mind. Transforming the Heart. Empowering the Hands.</span>
+        </div>
+        <div class="school-motto__group">
+          <span class="school-motto__item">Educating the Mind. Transforming the Heart. Empowering the Hands.</span>
+          <span class="school-motto__item">Educating the Mind. Transforming the Heart. Empowering the Hands.</span>
+        </div>
+      </div>
+    </div>
 
     <section class="school-overview-section" aria-label="School information and mission">
       <Container>
@@ -131,7 +155,9 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
       </Container>
     </section>
 
-    <section class="uniform-section patterned-section section">
+    <SectionDivider />
+
+    <section class="uniform-section patterned-section section section--brand-blue">
       <LearningPattern />
       <Container>
         <SectionHeading title="A look at school life" eyebrow="Our school community">
@@ -158,13 +184,13 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
           <p>Every learner has unique gifts. Missio Dei opens pathways across six areas of growth and opportunity.</p>
         </SectionHeading>
         <div class="discover-grid">
-          <a href="/christian-identity" class="discover-card">
+          <a href="/christian-identity" class="discover-card discover-card--navy">
             <span class="discover-card__icon" aria-hidden="true"><SolidIcon path={mdiChurch} size={28} /></span>
             <h3>Christian Identity</h3>
             <p>Faith, character, discipleship and service.</p>
             <span class="discover-card__arrow" aria-hidden="true">→</span>
           </a>
-          <a href="/academics" class="discover-card">
+          <a href="/academics" class="discover-card discover-card--forest">
             <span class="discover-card__icon" aria-hidden="true"><SolidIcon path={mdiBookOpen} size={28} /></span>
             <h3>Academic Excellence</h3>
             <p>Curriculum, subjects and academic support.</p>
@@ -259,22 +285,23 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
             <h2 id="fees-heading">Education within reach</h2>
             <p>Missio Dei welcomes students on scholarships and keeps fees accessible so that more young people in Rukungiri can receive a quality secondary education.</p>
             <div class="fees-cards">
-              <article class="fees-card">
+              <article class="fees-card fees-card--navy">
                 <span class="fees-card__label">Per term</span>
-                <strong class="fees-card__amount">$150</strong>
+                <strong class="fees-card__amount">UGX 639,000</strong>
                 <p>School fees per student, per term.</p>
               </article>
               <article class="fees-card">
                 <span class="fees-card__label">Per year</span>
-                <strong class="fees-card__amount">$450</strong>
+                <strong class="fees-card__amount">UGX 1,918,000</strong>
                 <p>Full annual school fees per student.</p>
               </article>
-              <article class="fees-card fees-card--welfare">
+              <article class="fees-card fees-card--welfare fees-card--forest">
                 <span class="fees-card__label">Welfare contribution</span>
-                <strong class="fees-card__amount">$20<span>/mo</span></strong>
+                <strong class="fees-card__amount">UGX 85,000<span>/mo</span></strong>
                 <p>Monthly contribution towards books, meals and student welfare.</p>
               </article>
             </div>
+            <p class="fees-approx-note">Amounts are approximate conversions; contact the school to confirm current fees.</p>
             <Button href="/fees-and-scholarships" variant="outline">Learn more about fees</Button>
           </div>
         </div>
@@ -288,7 +315,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
           <p>We are seeking partners to help provide resources that support learning, research and practical skills.</p>
         </SectionHeading>
         <div class="support-grid">
-          <article class="support-card">
+          <article class="support-card support-card--forest">
             <div class="support-card-heading">
               <span class="support-icon" aria-hidden="true"><HugeIcon icon={ComputerIcon} size={28} /></span>
               <span class="support-number">01</span>
@@ -304,7 +331,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
             <h3>Library materials</h3>
             <p>Additional books and learning resources for study and research.</p>
           </article>
-          <article class="support-card">
+          <article class="support-card support-card--navy">
             <div class="support-card-heading">
               <span class="support-icon" aria-hidden="true"><HugeIcon icon={Scissor01Icon} size={28} /></span>
               <span class="support-number">03</span>
@@ -316,7 +343,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
       </Container>
     </section>
 
-    <section class="dimensions-section patterned-section section">
+    <section class="dimensions-section patterned-section section section--brand-green">
       <LearningPattern />
       <Container>
         <SectionHeading title="Five dimensions of learner development" eyebrow="How we develop every student">
@@ -364,12 +391,12 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
           <p>There are many ways to be part of the Missio Dei story, as a family, a supporter, a partner or a friend.</p>
         </SectionHeading>
         <div class="involved-grid">
-          <a href="/admissions" class="involved-card">
+          <a href="/admissions" class="involved-card involved-card--navy">
             <strong>Apply for admission</strong>
             <p>Start the journey for your child. Contact us about current availability and joining requirements.</p>
             <span aria-hidden="true">→</span>
           </a>
-          <a href="/opportunity" class="involved-card">
+          <a href="/opportunity" class="involved-card involved-card--forest">
             <strong>Apply for a scholarship</strong>
             <p>Financial hardship should not prevent a capable child from learning. Ask about our Every Child programme.</p>
             <span aria-hidden="true">→</span>
@@ -390,7 +417,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
 
     <AdmissionsCTA />
 
-    <section class="visit-section patterned-section section" id="visit-us">
+    <section class="visit-section patterned-section section section--brand-green" id="visit-us">
       <LearningPattern />
       <Container>
         <div class="visit-layout">
@@ -420,19 +447,57 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
 <style>
   .home-hero {
     position: relative;
+    display: grid;
+    align-items: center;
     isolation: isolate;
     overflow: hidden;
-    padding-block: 4rem 6rem;
-    background-color: var(--color-sand);
+    min-height: clamp(36rem, 76svh, 48rem);
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    background: var(--color-primary-deep);
+  }
+
+  .home-hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(var(--rgb-primary-deep), 0.96) 0%, rgba(var(--rgb-primary-deep), 0.88) 43%, rgba(var(--rgb-primary-deep), 0.54) 73%, rgba(var(--rgb-primary-deep), 0.42) 100%),
+      linear-gradient(0deg, rgba(var(--rgb-primary-deep), 0.36), transparent 58%);
+    content: "";
+  }
+
+  .home-hero-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .home-hero-image :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .home-hero-image :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .home-hero :global(.learning-pattern--hero) {
+    opacity: 0.42;
   }
 
   .hero-layout {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: 4rem;
+    gap: 0;
   }
 
   .hero-copy {
@@ -440,6 +505,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+    max-width: 52rem;
   }
 
   .eyebrow {
@@ -451,14 +517,27 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
   }
 
   .hero-copy h1 {
+    color: var(--color-white);
     font-size: var(--text-hero);
     line-height: 1.08;
+  }
+
+  .hero-title-highlight {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    color: var(--color-accent-text);
+  }
+
+  .hero-copy > .eyebrow,
+  .hero-tagline {
+    color: var(--color-accent-highlight);
   }
 
   .hero-copy > p:not(.hero-tagline) {
     font-size: var(--text-lg);
     line-height: 1.65;
-    color: var(--color-muted);
+    color: var(--color-text-on-dark);
     max-width: 38rem;
   }
 
@@ -469,43 +548,6 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     margin-top: 0.25rem;
   }
 
-  .hero-photos {
-    display: grid;
-    min-width: 0;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 1rem;
-    height: 32rem;
-  }
-
-  .hero-photo {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    margin: 0;
-    padding: 0.625rem;
-    background: var(--color-white);
-    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.16);
-    transform: rotate(1.25deg);
-  }
-
-  .hero-photo:nth-child(3) {
-    transform: rotate(-1deg);
-  }
-
-  .hero-photo-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hero-photo--main {
-    height: 100%;
-    grid-row: span 2;
-    transform: rotate(-1.25deg);
-  }
-
   .photo-tape {
     position: absolute;
     z-index: 1;
@@ -513,9 +555,9 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     left: 50%;
     width: 5.25rem;
     height: 1.35rem;
-    border: 1px solid rgba(151, 123, 80, 0.2);
-    background: rgba(226, 207, 169, 0.88);
-    box-shadow: 0 0.15rem 0.3rem rgba(59, 36, 16, 0.12);
+    border: 1px solid rgba(var(--rgb-accent), 0.2);
+    background: var(--color-photo-tape);
+    box-shadow: 0 0.15rem 0.3rem rgba(var(--rgb-primary-deep), 0.12);
     transform: translateX(-50%) rotate(-4deg);
   }
 
@@ -526,14 +568,65 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
 
   .school-motto {
     margin-top: 0;
-    padding: 1.375rem 1rem;
+    overflow: hidden;
+    padding-block: 1.375rem;
     background: var(--color-brown-deep);
     color: var(--color-white);
+  }
+
+  .school-motto__track {
+    display: flex;
+    width: max-content;
+    animation: school-motto-scroll 32s linear infinite;
+  }
+
+  .school-motto__group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-inline-end: clamp(2rem, 5vw, 5rem);
+  }
+
+  .school-motto__item {
     font-family: var(--font-heading);
-    font-size: var(--text-2xl);
+    font-size: clamp(1.05rem, 2.4vw, var(--text-2xl));
     letter-spacing: 0.06em;
-    text-align: center;
     text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .school-motto:hover .school-motto__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes school-motto-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .school-motto__track {
+      width: 100%;
+      animation: none;
+      justify-content: center;
+    }
+
+    .school-motto__group:not(:first-child),
+    .school-motto__item:not(:first-child) {
+      display: none;
+    }
+
+    .school-motto__group:first-child {
+      justify-content: center;
+      padding-inline: 1rem;
+    }
+
+    .school-motto__item {
+      white-space: normal;
+      text-align: center;
+    }
   }
 
   .school-overview-section {
@@ -550,7 +643,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
   .home-content > .get-involved-section,
   .home-content > .support-section,
   .home-content > .visit-section {
-    border-top: 1px solid rgba(167, 124, 63, 0.28);
+    border-top: 1px solid rgba(var(--rgb-accent), 0.28);
   }
 
   .facts-intro {
@@ -572,7 +665,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
   .facts-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-block: 1px solid rgba(74, 46, 20, 0.12);
+    border-block: 1px solid rgba(var(--rgb-primary), 0.12);
   }
 
   .fact {
@@ -583,7 +676,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     gap: 0.875rem;
     min-height: 4.75rem;
     padding: 0.875rem 1.125rem;
-    border-right: 1px solid rgba(74, 46, 20, 0.12);
+    border-right: 1px solid rgba(var(--rgb-primary), 0.12);
   }
 
   .fact:last-child {
@@ -652,7 +745,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     gap: clamp(2rem, 4vw, 3.5rem);
     margin-top: 2rem;
     padding-top: 2rem;
-    border-top: 1px solid rgba(74, 46, 20, 0.12);
+    border-top: 1px solid rgba(var(--rgb-primary), 0.12);
   }
 
   .mission-copy {
@@ -679,11 +772,11 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     align-content: center;
     gap: 1rem;
     padding: clamp(1.5rem, 3vw, 2.5rem);
-    border: 1px solid rgba(167, 124, 63, 0.28);
+    border: 1px solid rgba(var(--rgb-accent), 0.28);
     border-left: 4px solid var(--color-gold);
     border-radius: 1.125rem;
     background: var(--color-sand);
-    box-shadow: 0 0.75rem 2rem rgba(59, 36, 16, 0.07);
+    box-shadow: 0 0.75rem 2rem rgba(var(--rgb-primary-deep), 0.07);
   }
 
   .gratitude-card-heading {
@@ -721,7 +814,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     margin: 0;
     padding: 0.75rem 0.75rem 1rem;
     background: var(--color-white);
-    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 0.75rem 1.75rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-0.9deg);
     transition: transform 220ms ease;
   }
@@ -754,7 +847,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     margin: 0;
     padding: 0.75rem 0.75rem 1rem;
     background: var(--color-white);
-    box-shadow: 0 0.75rem 1.75rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 0.75rem 1.75rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(1deg);
     transition: transform 220ms ease;
   }
@@ -778,7 +871,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
 
     .support-card:hover {
       transform: translateY(-3px);
-      background: rgba(255, 255, 255, 0.3);
+      background: rgba(var(--rgb-white), 0.3);
     }
   }
 
@@ -824,7 +917,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
   }
 
   .values-list {
-    border-top: 1px solid rgba(74, 46, 20, 0.14);
+    border-top: 1px solid rgba(var(--rgb-primary), 0.14);
   }
 
   .value {
@@ -833,7 +926,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     align-items: start;
     gap: 1.25rem;
     padding-block: 1.5rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.14);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.14);
   }
 
   .value-icon {
@@ -885,7 +978,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     margin: 0;
     padding: 0.75rem 0.75rem 1rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-1.25deg);
     transition: transform 220ms ease;
   }
@@ -927,11 +1020,43 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     gap: 0.35rem;
     padding: 1.125rem 1rem;
     border-top: 3px solid var(--color-gold);
+    border-radius: 0.875rem;
     background: var(--color-sand);
+    box-shadow: 0 0.5rem 1.25rem rgba(var(--rgb-primary-deep), 0.08);
   }
 
   .fees-card--welfare {
     border-top-color: var(--color-green);
+  }
+
+  .fees-card--navy {
+    border-top-color: var(--color-accent);
+    background: var(--color-primary);
+  }
+
+  .fees-card--forest {
+    border-top-color: var(--color-accent-highlight);
+    background: var(--color-secondary);
+  }
+
+  .fees-card--navy .fees-card__label,
+  .fees-card--forest .fees-card__label {
+    color: var(--color-text-on-dark);
+  }
+
+  .fees-card--navy .fees-card__amount,
+  .fees-card--forest .fees-card__amount {
+    color: var(--color-white);
+  }
+
+  .fees-card--navy .fees-card__amount span,
+  .fees-card--forest .fees-card__amount span {
+    color: var(--color-text-on-dark);
+  }
+
+  .fees-card--navy p,
+  .fees-card--forest p {
+    color: var(--color-text-on-dark);
   }
 
   .fees-card__label {
@@ -945,9 +1070,16 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
   .fees-card__amount {
     color: var(--color-brown);
     font-family: var(--font-heading);
-    font-size: 2rem;
+    font-size: clamp(1rem, 1.8vw, 1.5rem);
     font-weight: 800;
     line-height: 1.1;
+  }
+
+  .fees-approx-note {
+    margin: -0.75rem 0 0;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    line-height: 1.6;
   }
 
   .fees-card__amount span {
@@ -977,7 +1109,19 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
   .support-card {
     padding: 1.75rem;
     border-top: 4px solid var(--color-gold);
-    background: transparent;
+    border-radius: 1rem;
+    background: var(--color-white);
+    box-shadow: 0 0.5rem 1.5rem rgba(var(--rgb-primary-deep), 0.08);
+  }
+
+  .support-card--navy {
+    border-top-color: var(--color-accent);
+    background: var(--color-primary);
+  }
+
+  .support-card--forest {
+    border-top-color: var(--color-accent-highlight);
+    background: var(--color-secondary);
   }
 
   .support-card-heading {
@@ -991,7 +1135,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     width: 3.25rem;
     height: 3.25rem;
     border-radius: 0.875rem;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(var(--rgb-white), 0.72);
     color: var(--color-green);
     place-items: center;
   }
@@ -1015,36 +1159,48 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     line-height: 1.7;
   }
 
+  .support-card--navy h3,
+  .support-card--forest h3 {
+    color: var(--color-white);
+  }
+
+  .support-card--navy p,
+  .support-card--forest p {
+    color: var(--color-text-on-dark);
+  }
+
+  .support-card--navy .support-icon,
+  .support-card--forest .support-icon {
+    background: rgba(var(--rgb-white), 0.14);
+    color: var(--color-accent-highlight);
+  }
+
+  .support-card--navy .support-number,
+  .support-card--forest .support-number {
+    color: var(--color-accent-highlight);
+  }
+
   .visit-section {
     background: var(--color-sand);
   }
 
-  /* ── Hero tagline & secondary links ───────────────── */
+  /* ── Hero tagline ──────────────────────────────────── */
   .hero-tagline {
     font-size: var(--text-base);
     font-weight: 600;
-    color: var(--color-green);
+    color: var(--color-accent-highlight);
     letter-spacing: 0.01em;
     line-height: 1.5;
   }
 
-  .hero-secondary-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-    margin-top: 0.25rem;
+  .hero-actions :global(.button--outline) {
+    border-color: var(--color-text-on-dark);
+    color: var(--color-text-on-dark);
   }
 
-  .hero-secondary-actions a {
-    color: var(--color-green);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .hero-secondary-actions a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .hero-actions :global(.button--outline:hover) {
+    background: var(--color-white);
+    color: var(--color-primary);
   }
 
   /* ── Discover Your Potential ───────────────────────── */
@@ -1064,24 +1220,53 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     align-content: start;
     gap: 0.5rem;
     padding: 1.5rem;
-    border: 1px solid rgba(74, 46, 20, 0.12);
+    border: 1px solid rgba(var(--rgb-primary), 0.12);
+    border-radius: 1rem;
     background: var(--color-white);
     color: var(--color-brown);
     text-decoration: none;
     transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
     position: relative;
     min-height: 11rem;
+    box-shadow: 0 0.5rem 1.25rem rgba(var(--rgb-primary-deep), 0.06);
   }
 
   .discover-card:hover {
     border-color: var(--color-green);
     transform: translateY(-2px);
-    box-shadow: 0 0.5rem 1.25rem rgba(59, 36, 16, 0.08);
+    box-shadow: 0 0.5rem 1.25rem rgba(var(--rgb-primary-deep), 0.08);
   }
 
   .discover-card--highlight {
     border-top: 3px solid var(--color-green);
     background: var(--color-sand);
+  }
+
+  .discover-card--navy {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+
+  .discover-card--forest {
+    border-color: var(--color-secondary);
+    background: var(--color-secondary);
+  }
+
+  .discover-card--navy .discover-card__icon,
+  .discover-card--forest .discover-card__icon,
+  .discover-card--navy .discover-card__arrow,
+  .discover-card--forest .discover-card__arrow {
+    color: var(--color-accent-highlight);
+  }
+
+  .discover-card--navy:hover {
+    border-color: var(--color-primary-soft);
+    background: var(--color-primary-soft);
+  }
+
+  .discover-card--forest:hover {
+    border-color: var(--color-secondary-soft);
+    background: var(--color-secondary-soft);
   }
 
   .discover-card__icon {
@@ -1103,6 +1288,16 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     font-size: var(--text-sm);
     line-height: 1.6;
     color: var(--color-muted);
+  }
+
+  .discover-card--navy h3,
+  .discover-card--forest h3 {
+    color: var(--color-white);
+  }
+
+  .discover-card--navy p,
+  .discover-card--forest p {
+    color: var(--color-text-on-dark);
   }
 
   .discover-card__arrow {
@@ -1193,15 +1388,37 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     gap: 0.5rem;
     padding: 1.5rem;
     border-top: 3px solid var(--color-brown);
+    border-radius: 1rem;
     background: var(--color-sand);
     color: var(--color-brown);
     text-decoration: none;
-    transition: border-top-color 160ms ease, transform 160ms ease;
+    transition: background-color 160ms ease, border-top-color 160ms ease, transform 160ms ease;
+    box-shadow: 0 0.5rem 1.25rem rgba(var(--rgb-primary-deep), 0.06);
   }
 
   .involved-card:hover {
     border-top-color: var(--color-green);
     transform: translateY(-2px);
+  }
+
+  .involved-card--navy {
+    border-top-color: var(--color-accent);
+    background: var(--color-primary);
+  }
+
+  .involved-card--forest {
+    border-top-color: var(--color-accent-highlight);
+    background: var(--color-secondary);
+  }
+
+  .involved-card--navy:hover {
+    border-top-color: var(--color-accent-highlight);
+    background: var(--color-primary-soft);
+  }
+
+  .involved-card--forest:hover {
+    border-top-color: var(--color-accent-highlight);
+    background: var(--color-secondary-soft);
   }
 
   .involved-card strong {
@@ -1224,6 +1441,21 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     margin-top: 0.25rem;
     transition: transform 160ms ease;
     justify-self: start;
+  }
+
+  .involved-card--navy strong,
+  .involved-card--forest strong {
+    color: var(--color-white);
+  }
+
+  .involved-card--navy p,
+  .involved-card--forest p {
+    color: var(--color-text-on-dark);
+  }
+
+  .involved-card--navy > span,
+  .involved-card--forest > span {
+    color: var(--color-accent-highlight);
   }
 
   .involved-card:hover > span {
@@ -1271,7 +1503,6 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
   }
 
   @media (max-width: 900px) {
-    .hero-layout,
     .mission-layout,
     .visit-layout,
     .fees-layout,
@@ -1279,42 +1510,20 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
       grid-template-columns: 1fr;
       gap: 2.5rem;
     }
-    .hero-photos {
-      height: 22rem;
-      grid-template-rows: 1fr 1fr;
+
+    .hero-copy h1 {
+      line-height: 1.12;
     }
 
     .dimensions-grid { grid-template-columns: repeat(3, 1fr); }
     .involved-grid   { grid-template-columns: repeat(2, 1fr); }
     .discover-grid   { grid-template-columns: repeat(2, 1fr); }
-    .hero-photo--main {
-      height: 100%;
-      grid-column: 1 / -1;
-      grid-row: 1;
-    }
-
-    .hero-photo:not(.hero-photo--main) {
-      height: 100%;
-    }
   }
 
   @media (max-width: 600px) {
     .home-hero {
-      padding-block: 2.5rem 4rem;
-    }
-
-    .hero-photos {
-      height: auto;
-      grid-template-rows: min(60vw, 14rem) min(32vw, 8rem);
-      gap: 0.625rem;
-    }
-
-    .hero-photo {
-      padding: 0.4rem;
-    }
-
-    .hero-photo--main {
-      transform: rotate(-0.75deg);
+      min-height: clamp(38rem, 80svh, 48rem);
+      padding-block: 4rem;
     }
 
     .hero-actions {
@@ -1330,7 +1539,6 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
 
     .school-motto {
       margin-top: 0;
-      font-size: clamp(1rem, 5vw, 1.25rem);
     }
 
     .facts-grid {
@@ -1341,7 +1549,7 @@ import scholarshipPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg"
     .fact {
       padding-inline: 0;
       border-right: 0;
-      border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+      border-bottom: 1px solid rgba(var(--rgb-primary), 0.12);
     }
 
     .fact:last-child {

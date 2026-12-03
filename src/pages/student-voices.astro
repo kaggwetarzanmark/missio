@@ -1,0 +1,370 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import LightbulbIcon from "@hugeicons/core-free-icons/LightbulbIcon";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import NotebookIcon from "@hugeicons/core-free-icons/NotebookIcon";
+import MicroscopeIcon from "@hugeicons/core-free-icons/MicroscopeIcon";
+import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
+import { mdiPhone, mdiPalette, mdiRunFast } from "@mdi/js";
+import SolidIcon from "../components/SolidIcon.astro";
+import studentsPhoto from "../assets/24_students_presenting_on_whiteboard.jpeg";
+import teamPhoto from "../assets/26_team_inspecting_laptop_project.jpeg";
+---
+
+<SiteLayout
+  title="Student Voices and Creations | Missio Dei Secondary School"
+  description="Student writing, artwork, projects, performances and community initiatives from Missio Dei Secondary School in Rukungiri, Uganda."
+>
+  <PageHero
+    eyebrow="Student voices and creations"
+    title="A platform for every learner"
+    description="Missio Dei believes students are not just the subject of education — they are participants in it. This space belongs to them."
+  >
+    <Button href="/contact" icon={mdiPhone}>Contact the school</Button>
+    <Button href="/creativity-and-expression" variant="outline">Creativity and expression</Button>
+  </PageHero>
+
+  <!-- Why this matters -->
+  <section class="sv-why section">
+    <Container>
+      <div class="sv-why__layout">
+        <div class="sv-why__copy">
+          <span class="eyebrow">Why student voices matter</span>
+          <h2>Letting students speak for themselves</h2>
+          <p>We do not educate children merely to pass examinations. We develop people who can think, create, work, serve, lead and transform their communities. That development is best demonstrated not just in test results, but in what students make, write, build, perform and say.</p>
+          <p>This page is a platform for Missio Dei students to share their learning with the wider world: their inventions, writing, artwork, performances, debates and community projects. It is a space where students contribute to the school's story, rather than simply being described by it.</p>
+          <p>Submissions are moderated by staff, and all published work is shared with the informed consent of the student and their parent or guardian.</p>
+        </div>
+        <figure class="sv-photo">
+          <img src={studentsPhoto.src} alt="Students presenting their work on a whiteboard at Missio Dei" loading="lazy" />
+          <span class="sv-tape" aria-hidden="true"></span>
+          <figcaption>Students presenting their ideas</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- What students can share -->
+  <section class="sv-categories patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="sv-intro">
+        <span class="eyebrow">What students share here</span>
+        <h2>Six categories of student expression</h2>
+        <p>Missio Dei welcomes contributions from students across all areas of learning and creative activity.</p>
+      </header>
+      <div class="sv-grid">
+        <article class="sv-card theme-card--navy">
+          <span class="sv-card__icon" aria-hidden="true"><HugeIcon icon={MicroscopeIcon} size={24} /></span>
+          <h3>Science and technology projects</h3>
+          <p>Inventions, experiments, coding projects, electronics builds and practical engineering work completed by students.</p>
+        </article>
+        <article class="sv-card">
+          <span class="sv-card__icon" aria-hidden="true"><HugeIcon icon={NotebookIcon} size={24} /></span>
+          <h3>Writing and journalism</h3>
+          <p>Poems, short stories, essays, opinion pieces, school newsletter articles and student journalism from across the school community.</p>
+        </article>
+        <article class="sv-card">
+          <span class="sv-card__icon" aria-hidden="true"><SolidIcon path={mdiPalette} size={22} /></span>
+          <h3>Art, design and craft</h3>
+          <p>Drawings, paintings, textile work, photography and design projects that express creativity and cultural identity.</p>
+        </article>
+        <article class="sv-card">
+          <span class="sv-card__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={24} /></span>
+          <h3>Music, drama and performance</h3>
+          <p>Performances, rehearsals, spoken-word, dance and dramatic work. Descriptions and summaries of student productions.</p>
+        </article>
+        <article class="sv-card theme-card--forest">
+          <span class="sv-card__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={24} /></span>
+          <h3>Debate, speeches and leadership</h3>
+          <p>Arguments, public speeches, leadership reflections, opinions and student-led discussions on issues that matter to them.</p>
+        </article>
+        <article class="sv-card">
+          <span class="sv-card__icon" aria-hidden="true"><SolidIcon path={mdiRunFast} size={22} /></span>
+          <h3>Sports and community service</h3>
+          <p>Achievements, competition reports, community service project summaries and leadership experiences from student activities.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Coming soon noticeboard -->
+  <section class="sv-board section">
+    <Container>
+      <div class="sv-board__layout">
+        <figure class="sv-photo sv-photo--right">
+          <img src={teamPhoto.src} alt="Students working together on a project at Missio Dei" loading="lazy" />
+          <span class="sv-tape" aria-hidden="true"></span>
+          <figcaption>Collaboration in action</figcaption>
+        </figure>
+        <div class="sv-board__copy">
+          <span class="eyebrow">Student submissions</span>
+          <h2>Publications coming soon</h2>
+          <p>Student work will be published on this page as submissions are received, reviewed and approved. Each piece of work will be shared with the student's informed consent and that of their parent or guardian.</p>
+          <div class="sv-notice">
+            <strong>No submissions published yet</strong>
+            <p>This space is being prepared. If you are a student, teacher or parent with a question about contributing to this page, please contact the school directly.</p>
+          </div>
+          <div class="sv-publishing">
+            <span class="eyebrow">How it works</span>
+            <div class="sv-publishing-steps">
+              <div class="sv-step">
+                <span class="sv-step__num">01</span>
+                <div>
+                  <strong>Student submits work</strong>
+                  <p>A student or teacher brings a piece of work to the staff editor for consideration.</p>
+                </div>
+              </div>
+              <div class="sv-step">
+                <span class="sv-step__num">02</span>
+                <div>
+                  <strong>Consent is obtained</strong>
+                  <p>The school obtains written consent from the student and their parent or guardian before publishing anything.</p>
+                </div>
+              </div>
+              <div class="sv-step">
+                <span class="sv-step__num">03</span>
+                <div>
+                  <strong>Work is reviewed and published</strong>
+                  <p>A staff editor reviews the submission to ensure it is appropriate, then publishes it on this page.</p>
+                </div>
+              </div>
+              <div class="sv-step">
+                <span class="sv-step__num">04</span>
+                <div>
+                  <strong>Removal requests are honoured</strong>
+                  <p>Any student or parent can request the removal of published work at any time by contacting the school.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <Button href="tel:+256776885657" variant="outline" icon={mdiPhone}>Speak to the school</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Privacy note -->
+  <section class="sv-privacy patterned-section section">
+    <LearningPattern />
+    <Container>
+      <div class="sv-privacy__card">
+        <div>
+          <span class="eyebrow">Privacy and safeguarding</span>
+          <h2>Protecting every student</h2>
+          <p>Missio Dei is committed to the dignity, privacy and safety of every student. No student's name, photograph, personal circumstances or contact details will be published without appropriate informed consent from both the student and their parent or guardian. If you would like to request the correction or removal of any published content, please contact the school.</p>
+          <p>Personal contact details, sensitive information and precise routines are never published on this website.</p>
+        </div>
+        <Button href="tel:+256776885657" icon={mdiPhone}>Contact the school</Button>
+      </div>
+    </Container>
+  </section>
+</SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Why ──────────────────────────────────────────── */
+  .sv-why__layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .sv-why__copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .sv-why__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .sv-why__copy p  { font-size: var(--text-lg); line-height: 1.75; }
+
+  .sv-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem var(--shade-deep-14);
+    transform: rotate(-1.1deg);
+    transition: transform 220ms ease;
+  }
+
+  .sv-photo--right { transform: rotate(1.1deg); }
+
+  @media (hover: hover) {
+    .sv-photo:hover, .sv-photo--right:hover { transform: rotate(0deg) translateY(-3px); }
+    .sv-photo:hover img { transform: scale(1.015); }
+  }
+
+  .sv-photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .sv-photo figcaption {
+    position: absolute;
+    right: 0.75rem; bottom: 0.45rem; left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .sv-tape {
+    position: absolute;
+    top: -0.75rem; left: 50%;
+    width: 5rem; height: 1.5rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: var(--color-photo-tape);
+  }
+
+  /* ── Categories ───────────────────────────────────── */
+  .sv-categories {
+    border-block: 1px solid var(--tint-brown-10);
+    background: var(--color-section-tint);
+  }
+
+  .sv-intro { max-width: 46rem; margin-bottom: 2rem; }
+  .sv-intro h2 { margin-top: 0.5rem; }
+  .sv-intro p  { margin-top: 0.75rem; line-height: 1.75; font-size: var(--text-lg); }
+
+  .sv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .sv-card {
+    padding: 1.5rem;
+    border-top: 2px solid var(--color-gold);
+    background: var(--tint-white-72);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .sv-card__icon {
+    display: grid;
+    width: 2.5rem; height: 2.5rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .sv-card h3 { font-size: var(--text-base); color: var(--color-brown); }
+  .sv-card p  { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Board ────────────────────────────────────────── */
+  .sv-board__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .sv-board__copy {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .sv-board__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .sv-board__copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .sv-notice {
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--color-gold);
+    background: var(--color-sand);
+    width: 100%;
+  }
+
+  .sv-notice strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .sv-notice p { font-size: var(--text-sm); line-height: 1.7; }
+
+  .sv-publishing { width: 100%; display: grid; gap: 0.5rem; }
+  .sv-publishing-steps { display: grid; gap: 0; }
+
+  .sv-step {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--tint-brown-12);
+    align-items: start;
+  }
+
+  .sv-step:first-child { border-top: 1px solid var(--tint-brown-12); }
+
+  .sv-step__num {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding-top: 0.2rem;
+  }
+
+  .sv-step strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .sv-step p { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Privacy ──────────────────────────────────────── */
+  .sv-privacy {
+    border-block: 1px solid var(--tint-brown-10);
+    background: var(--color-section-tint);
+  }
+
+  .sv-privacy__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-left: 4px solid var(--color-green);
+    background: var(--tint-white-65);
+  }
+
+  .sv-privacy__card > div { max-width: 46rem; }
+  .sv-privacy__card h2   { margin-top: 0.5rem; font-size: clamp(1.75rem, 3vw, 2.25rem); }
+  .sv-privacy__card p    { margin-top: 0.75rem; font-size: var(--text-sm); line-height: 1.75; }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 900px) {
+    .sv-why__layout, .sv-board__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .sv-photo, .sv-photo--right { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .sv-grid { grid-template-columns: 1fr; }
+    .sv-privacy__card { flex-direction: column; align-items: flex-start; }
+  }
+</style>

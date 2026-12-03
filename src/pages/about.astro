@@ -63,13 +63,13 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
         <p>Our school's purpose is expressed through three connected priorities, each reinforcing the others.</p>
       </div>
       <div class="about-values__grid">
-        <article class="about-value">
+        <article class="about-value theme-card--forest">
           <span class="about-value__icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={28} /></span>
           <span class="about-value__number">01</span>
           <h3>Christian values</h3>
           <p>Encouraging faith, integrity, kindness and a spirit of service in every student. We believe that character and academic achievement grow best together.</p>
         </article>
-        <article class="about-value">
+        <article class="about-value theme-card--navy">
           <span class="about-value__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={28} /></span>
           <span class="about-value__number">02</span>
           <h3>Academic growth</h3>
@@ -203,7 +203,7 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
     padding: 0.75rem 0.75rem 2.75rem;
     transform: rotate(-1.5deg);
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.16);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.16);
     transition: transform 220ms ease;
   }
 
@@ -223,7 +223,7 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
     width: 5rem;
     height: 1.5rem;
     transform: translateX(-50%) rotate(2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
     content: "";
   }
 
@@ -263,8 +263,8 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
 
   /* ── Values ────────────────────────────────────────── */
   .about-values {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .about-values__intro {
@@ -286,7 +286,7 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
     min-height: 15rem;
     padding: 1.5rem;
     border-top: 2px solid var(--color-gold);
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(var(--rgb-white), 0.72);
   }
 
   .about-value__icon {
@@ -337,12 +337,12 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
     grid-template-columns: 2.5rem minmax(0, 1fr);
     gap: 1rem;
     padding-block: 1.25rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.12);
     align-items: start;
   }
 
   .community-card:first-child {
-    border-top: 1px solid rgba(74, 46, 20, 0.12);
+    border-top: 1px solid rgba(var(--rgb-primary), 0.12);
   }
 
   .community-card__icon {
@@ -367,7 +367,7 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(1.25deg);
     transition: transform 220ms ease;
   }
@@ -405,13 +405,13 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
     width: 5rem;
     height: 1.5rem;
     transform: translateX(-50%) rotate(-2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   /* ── Gratitude ─────────────────────────────────────── */
   .about-gratitude {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .about-gratitude__layout {
@@ -426,7 +426,7 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-1.1deg);
     transition: transform 220ms ease;
   }
@@ -470,7 +470,7 @@ import studentsGathered from "../assets/22_scouting_group_wide_view.jpeg";
     margin: 0.25rem 0;
     padding: 1.25rem 1.5rem;
     border-left: 4px solid var(--color-gold);
-    background: rgba(255,255,255,0.65);
+    background: rgba(var(--rgb-white), 0.65);
   }
 
   .about-quote p {

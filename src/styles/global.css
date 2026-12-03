@@ -1,24 +1,74 @@
 :root {
   color-scheme: light;
-  --color-cream: #fbf3e6;
-  --color-white: #fff;
-  --color-brown: #4a2e14;
-  --color-brown-deep: #3b2410;
-  --color-text: #1f2937;
-  --color-muted: #6b4a2b;
-  --color-green: #166534;
-  --color-sand: #f0e2c7;
-  --color-gold: #a77c3f;
-  --font-body: "Inter", sans-serif;
-  --font-heading: "Playfair Display", serif;
+  --color-primary: #14284b;
+  --color-primary-soft: #1b3a6b;
+  --color-primary-deep: #0b1830;
+  --color-secondary: #1f5b3a;
+  --color-secondary-soft: #2a7047;
+  --color-accent: #e0a526;
+  --color-accent-hover: #b8892a;
+  --color-accent-highlight: #ffd67a;
+  --color-accent-text: #f2c25b;
+  --color-accent-light: var(--color-surface);
+  --color-background: #fff;
+  --color-background-alt: #f4f1e8;
+  --color-surface: #fff;
+  --color-surface-highlight: var(--color-surface);
+  --color-text-muted: #3f4a5f;
+  --color-text-primary: var(--color-text-muted);
+  --color-text-on-dark: #dce2ee;
+  --color-footer-copy: #c9d1e2;
+  --color-border: rgba(20, 40, 75, 0.12);
+  --color-green-overlay: rgba(31, 91, 58, 0.55);
+  --color-photo-tape: rgba(247, 225, 211, 0.95);
+  --color-section-tint: var(--color-background-alt);
+  --rgb-primary: 20, 40, 75;
+  --rgb-primary-deep: 11, 24, 48;
+  --rgb-secondary: 31, 91, 58;
+  --rgb-accent: 224, 165, 38;
+  --rgb-divider-line: 138, 106, 30;
+  --rgb-accent-light: 255, 255, 255;
+  --rgb-section-blue-glow: 86, 116, 164;
+  --rgb-section-green-glow: 42, 112, 71;
+  --rgb-white: 255, 255, 255;
+  --shade-deep-14: rgba(var(--rgb-primary-deep), 0.14);
+  --tint-brown-10: rgba(var(--rgb-primary), 0.1);
+  --tint-brown-12: rgba(var(--rgb-primary), 0.12);
+  --tint-white-65: rgba(var(--rgb-white), 0.65);
+  --tint-white-72: rgba(var(--rgb-white), 0.72);
+  --color-section-blue-dark: var(--color-primary-deep);
+  --color-section-blue: var(--color-primary);
+  --color-section-blue-light: var(--color-primary-soft);
+  --color-section-green-dark: #0b2d1c;
+  --color-section-green-light: var(--color-secondary-soft);
+  --gradient-brand-blue:
+    radial-gradient(62% 66% at 74% 32%, rgba(var(--rgb-section-blue-glow), 0.4), rgba(var(--rgb-section-blue-glow), 0)),
+    linear-gradient(160deg, var(--color-section-blue-dark) 0%, var(--color-section-blue) 28%, var(--color-section-blue-light) 52%, var(--color-section-blue) 78%, var(--color-section-blue-dark) 100%);
+  --gradient-brand-green:
+    linear-gradient(var(--color-secondary) 0%, rgba(var(--rgb-secondary), 0) 14%, rgba(var(--rgb-secondary), 0) 86%, var(--color-secondary) 100%),
+    radial-gradient(60% 55% at 72% 38%, rgba(var(--rgb-section-green-glow), 0.32), rgba(var(--rgb-section-green-glow), 0)),
+    linear-gradient(160deg, var(--color-section-green-dark) 0%, var(--color-secondary) 35%, var(--color-section-green-light) 55%, var(--color-section-green-dark) 100%);
+  --color-cream: var(--color-background-alt);
+  --color-white: var(--color-surface);
+  --color-brown: var(--color-primary);
+  --color-brown-deep: var(--color-primary-deep);
+  --color-text: var(--color-text-primary);
+  --color-muted: var(--color-text-muted);
+  --color-green: var(--color-secondary);
+  --color-sand: var(--color-surface-highlight);
+  --color-gold: var(--color-accent);
+  --color-footer-muted: var(--color-footer-copy);
+  --color-footer-divider: rgba(var(--rgb-white), 0.2);
+  --font-body: "Source Sans 3", Arial, sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
   --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-base: 1rem;
-  --text-lg: 1.1875rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 2.25rem;
-  --text-hero: clamp(2.75rem, 5vw, 3.625rem);
+  --text-sm: 1.0625rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: clamp(1.875rem, 3.5vw, 2.625rem);
+  --text-hero: clamp(2.375rem, 5vw, 3.75rem);
   --content-width: 72rem;
   --wide-width: 80rem;
   --page-gutter: 3rem;
@@ -30,9 +80,11 @@
   --space-6: 3.5rem;
   --radius-md: 1rem;
   --radius-button: 0.5rem;
+  --shadow-card: 0 0.65rem 1.6rem rgba(var(--rgb-primary-deep), 0.09);
+  --shadow-card-hover: 0 1rem 2rem rgba(var(--rgb-primary-deep), 0.15);
   font-family: var(--font-body);
   color: var(--color-text);
-  background: var(--color-cream);
+  background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -50,9 +102,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: var(--color-cream);
+  background: var(--color-background);
   font-size: var(--text-base);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 body,
@@ -78,7 +130,7 @@ select {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-green);
+  outline: 3px solid var(--color-accent);
   outline-offset: 4px;
 }
 
@@ -94,7 +146,7 @@ h1,
 h2,
 h3,
 h4 {
-  color: var(--color-brown);
+  color: var(--color-primary);
   font-family: var(--font-heading);
 }
 
@@ -105,7 +157,7 @@ h1 {
 
 h2 {
   font-size: var(--text-3xl);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 h3 {
@@ -150,6 +202,84 @@ p {
   padding-block: 6rem;
 }
 
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 max(24px, calc(50% - 560px));
+  background: var(--color-background-alt);
+}
+
+.rule::before,
+.rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(var(--rgb-divider-line), 0), rgba(var(--rgb-divider-line), 0.45));
+}
+
+.rule::after {
+  transform: scaleX(-1);
+}
+
+.rule span {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--color-accent-hover);
+  transform: rotate(45deg);
+}
+
+main > section.section:nth-of-type(odd):not(.section--brand-blue):not(.section--brand-green):not(.admissions-cta),
+.home-content > section:nth-of-type(odd):not(.section--brand-blue):not(.section--brand-green):not(.admissions-cta) {
+  background-color: var(--color-background-alt);
+}
+
+main > section.section:nth-of-type(even):not(.section--brand-blue):not(.section--brand-green):not(.admissions-cta),
+.home-content > section:nth-of-type(even):not(.section--brand-blue):not(.section--brand-green):not(.admissions-cta) {
+  background-color: var(--color-surface);
+}
+
+main > section.section.section--brand-blue,
+.home-content > section.section.section--brand-blue {
+  background: var(--gradient-brand-blue);
+}
+
+main > section.section.section--brand-green,
+.home-content > section.section.section--brand-green {
+  background: var(--gradient-brand-green);
+}
+
+main > section.section.section--brand-blue .section-heading h2,
+main > section.section.section--brand-green .section-heading h2,
+.home-content > section.section.section--brand-blue .section-heading h2,
+.home-content > section.section.section--brand-green .section-heading h2 {
+  color: var(--color-surface);
+}
+
+main > section.section.section--brand-blue .section-heading > p,
+main > section.section.section--brand-green .section-heading > p,
+main > section.section.section--brand-green .dimensions-verse,
+main > section.section.section--brand-green .visit-copy > p,
+main > section.section.section--brand-green .visit-copy address,
+main > section.section.section--brand-green .visit-copy .visit-phone,
+.home-content > section.section.section--brand-blue .section-heading > p,
+.home-content > section.section.section--brand-green .section-heading > p,
+.home-content > section.section.section--brand-green .dimensions-verse,
+.home-content > section.section.section--brand-green .visit-copy > p,
+.home-content > section.section.section--brand-green .visit-copy address,
+.home-content > section.section.section--brand-green .visit-copy .visit-phone {
+  color: var(--color-text-on-dark);
+}
+
+main > section.section.section--brand-blue .section-heading__eyebrow,
+main > section.section.section--brand-green .section-heading__eyebrow,
+main > section.section.section--brand-green .visit-copy > .eyebrow,
+.home-content > section.section.section--brand-blue .section-heading__eyebrow,
+.home-content > section.section.section--brand-green .section-heading__eyebrow,
+.home-content > section.section.section--brand-green .visit-copy > .eyebrow {
+  color: var(--color-accent-highlight);
+}
+
 .patterned-section {
   position: relative;
   isolation: isolate;
@@ -185,15 +315,16 @@ p {
 
 .button {
   display: inline-flex;
-  min-height: 3rem;
+  min-height: 3.75rem;
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  padding: 0 1.75rem;
+  padding: 0.875rem 1.875rem;
   border: 2px solid transparent;
   border-radius: var(--radius-button);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
   transition:
@@ -204,29 +335,29 @@ p {
 }
 
 .button--primary {
-  background: var(--color-green);
-  color: var(--color-white);
+  background: var(--color-accent);
+  color: var(--color-primary);
 }
 
 .button--primary:hover {
-  background: #12552b;
+  background: var(--color-accent-hover);
 }
 
 .button--outline {
-  border-color: var(--color-brown);
+  border-color: var(--color-primary);
   background: transparent;
-  color: var(--color-brown);
+  color: var(--color-primary);
 }
 
 .button--outline:hover {
-  background: var(--color-brown);
-  color: var(--color-cream);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 @media (hover: hover) {
   .button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0.35rem 0.8rem rgba(59, 36, 16, 0.16);
+    box-shadow: 0 0.35rem 0.8rem rgba(var(--rgb-primary-deep), 0.16);
   }
 }
 
@@ -258,8 +389,79 @@ html.motion-enabled [data-reveal][data-visible] {
 
 .card {
   overflow: hidden;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-white);
+  background: var(--color-surface);
+}
+
+main > section.section h2:not(article h2):not(.section-heading h2)::after {
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.65rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  content: "";
+}
+
+main > section.section article[class],
+main > section.section a[class*="-card"] {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+main > section.section .theme-card--navy,
+main > section.section .theme-card--forest {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--rgb-white), 0.14);
+  border-top: 4px solid var(--color-accent);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-on-dark);
+}
+
+main > section.section .theme-card--navy {
+  background: linear-gradient(145deg, var(--color-primary-deep), var(--color-primary) 62%, var(--color-primary-soft));
+}
+
+main > section.section .theme-card--forest {
+  border-top-color: var(--color-accent-highlight);
+  background: linear-gradient(145deg, var(--color-section-green-dark), var(--color-secondary) 62%, var(--color-secondary-soft));
+}
+
+main > section.section :is(article[class], div[class], a[class]).theme-card--navy :is(h2, h3, h4, strong),
+main > section.section :is(article[class], div[class], a[class]).theme-card--forest :is(h2, h3, h4, strong) {
+  color: var(--color-white);
+}
+
+main > section.section :is(article[class], div[class], a[class]).theme-card--navy p,
+main > section.section :is(article[class], div[class], a[class]).theme-card--forest p {
+  color: var(--color-text-on-dark);
+}
+
+main > section.section :is(article[class], div[class], a[class]).theme-card--navy a:not(.button),
+main > section.section :is(article[class], div[class], a[class]).theme-card--forest a:not(.button) {
+  color: var(--color-accent-highlight);
+}
+
+main > section.section :is(article[class], div[class], a[class]).theme-card--navy :is([class*="icon"], [class*="number"], [class*="__num"]),
+main > section.section :is(article[class], div[class], a[class]).theme-card--forest :is([class*="icon"], [class*="number"], [class*="__num"]) {
+  color: var(--color-accent-highlight);
+}
+
+@media (hover: hover) {
+  main > section.section article[class]:hover,
+  main > section.section a[class*="-card"]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > section.section article[class],
+  main > section.section a[class*="-card"] {
+    transition: none;
+  }
 }
 
 .card__body {
@@ -274,6 +476,14 @@ html.motion-enabled [data-reveal][data-visible] {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+  :root {
+    --page-gutter: 1.25rem;
+    --text-base: 1.0625rem;
+    --text-lg: 1.125rem;
+  }
 }
 
 .skip-link {

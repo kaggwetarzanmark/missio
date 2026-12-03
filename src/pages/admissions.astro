@@ -123,17 +123,17 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
           <span class="eyebrow">Fee summary</span>
           <div class="fee-row">
             <span>Per term</span>
-            <strong>$150</strong>
+            <strong>UGX 639,000</strong>
           </div>
           <div class="fee-row">
             <span>Per year</span>
-            <strong>$450</strong>
+            <strong>UGX 1,918,000</strong>
           </div>
           <div class="fee-row fee-row--welfare">
             <span>Monthly welfare</span>
-            <strong>$20 <em>/month</em></strong>
+            <strong>UGX 85,000 <em>/month</em></strong>
           </div>
-          <p class="fee-disclaimer">Fees may change. Please confirm current amounts directly with the school before making arrangements.</p>
+          <p class="fee-disclaimer">UGX amounts are rounded estimates using the 3 December 2026 reference exchange rate. Fees may change; please confirm current amounts directly with the school before making arrangements.</p>
           <a href="/fees-and-scholarships" class="fee-link">Full fees and scholarships information →</a>
         </div>
       </div>
@@ -180,7 +180,7 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
   <!-- Note -->
   <section class="admissions-note section">
     <Container>
-      <div class="admissions-note__card">
+      <div class="admissions-note__card theme-card--forest">
         <div>
           <span class="eyebrow">Before you apply</span>
           <h2>Check details with the school</h2>
@@ -227,7 +227,7 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     padding: 1.5rem;
     border-top: 2px solid var(--color-gold);
     background: var(--color-white);
-    border: 1px solid rgba(74, 46, 20, 0.12);
+    border: 1px solid rgba(var(--rgb-primary), 0.12);
     border-top: 2px solid var(--color-gold);
   }
 
@@ -244,8 +244,8 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
 
   /* ── Expect ─────────────────────────────────────────── */
   .admissions-expect {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .admissions-expect__layout {
@@ -260,7 +260,7 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-1.25deg);
     transition: transform 220ms ease;
   }
@@ -294,7 +294,7 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     width: 5rem;
     height: 1.5rem;
     transform: translateX(-50%) rotate(2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   .admissions-expect__copy {
@@ -315,11 +315,11 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     grid-template-columns: 2.25rem minmax(0, 1fr);
     gap: 0.875rem;
     padding-block: 1.1rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.12);
     align-items: start;
   }
 
-  .expect-item:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+  .expect-item:first-child { border-top: 1px solid rgba(var(--rgb-primary), 0.12); }
 
   .expect-item__icon {
     display: grid;
@@ -363,7 +363,7 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     display: grid;
     gap: 0;
     padding: clamp(1.25rem, 3vw, 2rem);
-    border: 1px solid rgba(74, 46, 20, 0.14);
+    border: 1px solid rgba(var(--rgb-primary), 0.14);
     background: var(--color-sand);
   }
 
@@ -377,7 +377,7 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
     align-items: baseline;
     gap: 1rem;
     padding-block: 0.85rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.1);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.1);
   }
 
   .fee-row span {
@@ -422,8 +422,8 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
 
   /* ── FAQ ────────────────────────────────────────────── */
   .admissions-faq {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .faq-intro {
@@ -441,8 +441,8 @@ import admissionsPhoto from "../assets/18_students_in_scouting_line.jpeg";
 
   .faq-item {
     padding: 1.5rem;
-    border: 1px solid rgba(74, 46, 20, 0.12);
-    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(var(--rgb-primary), 0.12);
+    background: rgba(var(--rgb-white), 0.72);
   }
 
   .faq-item h3 {

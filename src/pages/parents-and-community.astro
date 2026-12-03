@@ -1,0 +1,410 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Container from "../components/Container.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import LearningPattern from "../components/LearningPattern.astro";
+import HugeIcon from "../components/HugeIcon.astro";
+import HeartCheckIcon from "@hugeicons/core-free-icons/HeartCheckIcon";
+import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import { mdiPhone, mdiMapMarker, mdiAccountGroup, mdiHandshake, mdiChurch, mdiCalendar } from "@mdi/js";
+import SolidIcon from "../components/SolidIcon.astro";
+import parentPhoto from "../assets/17_scouting_assembly_with_visitors.jpeg";
+import communityPhoto from "../assets/22_scouting_group_wide_view.jpeg";
+---
+
+<SiteLayout
+  title="Parents and Community | Missio Dei Secondary School"
+  description="Information for parents, guardians and community partners of Missio Dei Secondary School in Rukungiri — term dates, notices, involvement and alumni."
+>
+  <PageHero
+    eyebrow="Parents and community"
+    title="Partners in every child's education"
+    description="Education at Missio Dei is a shared endeavour. Parents, guardians, churches, local organisations and alumni all play a vital role in what this school can achieve."
+  >
+    <Button href="tel:+256776885657" icon={mdiPhone}>Call the school</Button>
+    <Button href="/contact" variant="outline" icon={mdiMapMarker}>Contact and directions</Button>
+  </PageHero>
+
+  <!-- For parents -->
+  <section class="pc-parents section">
+    <Container>
+      <div class="pc-parents__layout">
+        <div class="pc-parents__copy">
+          <span class="eyebrow">For parents and guardians</span>
+          <h2>Staying informed and involved</h2>
+          <p>Missio Dei values the partnership of every parent and guardian. The more connected families are to the school, the better students tend to do. We encourage parents to stay in regular contact, attend school events and take an active interest in their child's progress.</p>
+          <div class="pc-info-items">
+            <div class="pc-info-item">
+              <span class="pc-info-item__icon" aria-hidden="true"><SolidIcon path={mdiCalendar} size={20} /></span>
+              <div>
+                <strong>Term dates</strong>
+                <p>Missio Dei follows Uganda's national academic calendar with three terms per year. Contact the school directly for current term dates, holiday periods and key events.</p>
+              </div>
+            </div>
+            <div class="pc-info-item">
+              <span class="pc-info-item__icon" aria-hidden="true"><HugeIcon icon={BookOpen01Icon} size={20} /></span>
+              <div>
+                <strong>Fees and payments</strong>
+                <p>Current fees are approximately UGX 639,000 per term / UGX 1,918,000 per year, plus a monthly welfare contribution of approximately UGX 85,000. Contact the school to confirm current arrangements and payment options.</p>
+              </div>
+            </div>
+            <div class="pc-info-item">
+              <span class="pc-info-item__icon" aria-hidden="true"><HugeIcon icon={GraduationCapIcon} size={20} /></span>
+              <div>
+                <strong>Student progress</strong>
+                <p>Reports, assessments and progress updates are shared through the school's established communication channels. Speak directly with your child's teachers for the latest information.</p>
+              </div>
+            </div>
+            <div class="pc-info-item">
+              <span class="pc-info-item__icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={20} /></span>
+              <div>
+                <strong>Student welfare</strong>
+                <p>If you have a concern about your child's wellbeing, safety or circumstances at school, please contact the school without delay. All concerns are taken seriously.</p>
+              </div>
+            </div>
+          </div>
+          <Button href="tel:+256776885657" icon={mdiPhone}>Call the school</Button>
+        </div>
+        <figure class="pc-photo">
+          <img src={parentPhoto.src} alt="Parents and visitors gathered at a Missio Dei school assembly" loading="lazy" />
+          <span class="pc-tape" aria-hidden="true"></span>
+          <figcaption>Parents welcome at school events</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Community partnerships -->
+  <section class="pc-community patterned-section section">
+    <LearningPattern />
+    <Container>
+      <header class="pc-intro">
+        <span class="eyebrow">Community and partnerships</span>
+        <h2>Building something together</h2>
+        <p>Missio Dei is embedded in the Rukungiri community. The school actively seeks partnerships with churches, local organisations, businesses and individuals who share its vision for the development of young people.</p>
+      </header>
+      <div class="pc-partner-grid">
+        <article class="pc-partner-card theme-card--forest">
+          <span class="pc-partner-icon" aria-hidden="true"><SolidIcon path={mdiChurch} size={24} /></span>
+          <h3>Churches and faith communities</h3>
+          <p>Missio Dei was founded in a spirit of Christian mission and continues to value the support of churches and faith communities. If your church would like to pray for, visit or partner with the school, please get in touch.</p>
+        </article>
+        <article class="pc-partner-card">
+          <span class="pc-partner-icon" aria-hidden="true"><SolidIcon path={mdiHandshake} size={24} /></span>
+          <h3>Local organisations and businesses</h3>
+          <p>Local organisations, businesses and community groups can contribute through mentorship, work experience, resource donations or financial support. Contact the school to discuss what is possible.</p>
+        </article>
+        <article class="pc-partner-card">
+          <span class="pc-partner-icon" aria-hidden="true"><SolidIcon path={mdiAccountGroup} size={24} /></span>
+          <h3>Volunteers and skilled supporters</h3>
+          <p>People with skills in teaching, training, construction, technology or administration can contribute meaningfully to the school. Talk to us about how your skills might serve Missio Dei students.</p>
+        </article>
+        <article class="pc-partner-card theme-card--navy">
+          <span class="pc-partner-icon" aria-hidden="true"><HugeIcon icon={GraduationCapIcon} size={24} /></span>
+          <h3>Alumni</h3>
+          <p>Former students of Missio Dei are valued members of its community. We welcome alumni who want to stay connected, return to mentor current students, or contribute to the school's development.</p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Community photo + notices -->
+  <section class="pc-notices section">
+    <Container>
+      <div class="pc-notices__layout">
+        <figure class="pc-photo pc-photo--right">
+          <img src={communityPhoto.src} alt="Wide view of the school community gathered together" loading="lazy" />
+          <span class="pc-tape" aria-hidden="true"></span>
+          <figcaption>The Missio Dei community</figcaption>
+        </figure>
+        <div class="pc-notices__copy">
+          <span class="eyebrow">Notices and updates</span>
+          <h2>Staying up to date</h2>
+          <p>Official school notices, announcements and updates are communicated directly by the school through established channels. This website provides general information only.</p>
+          <div class="pc-notice-box">
+            <strong>No notices currently published</strong>
+            <p>For current term dates, school events, holiday periods and official notices, please contact the school directly. The most accurate and up-to-date information is always available by calling.</p>
+          </div>
+          <div class="pc-contact-row">
+            <div>
+              <strong>Call the school</strong>
+              <a href="tel:+256776885657" class="pc-phone">+256 776 885 657</a>
+            </div>
+            <div>
+              <strong>Visit us</strong>
+              <address>Kitimba Ward, Western Division,<br/>Rukungiri District, Uganda</address>
+            </div>
+          </div>
+          <Button href="/contact" variant="outline" icon={mdiMapMarker}>Full contact details</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Get involved CTA -->
+  <section class="pc-cta patterned-section section">
+    <LearningPattern />
+    <Container>
+      <div class="pc-cta__card">
+        <div>
+          <span class="eyebrow">Get involved</span>
+          <h2>Your involvement makes a difference</h2>
+          <p>Whether you are a parent wanting to understand your child's progress, a church considering a partnership, a business thinking about mentorship, or an alumnus who wants to give back — we welcome your involvement. Contact the school to start the conversation.</p>
+        </div>
+        <div class="pc-cta__actions">
+          <Button href="tel:+256776885657" icon={mdiPhone}>Call the school</Button>
+          <Button href="/opportunity" variant="outline">Support a learner</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</SiteLayout>
+
+<style>
+  .eyebrow {
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Parents ──────────────────────────────────────── */
+  .pc-parents__layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .pc-parents__copy {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .pc-parents__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .pc-parents__copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .pc-info-items { display: grid; gap: 0; width: 100%; }
+
+  .pc-info-item {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--tint-brown-12);
+    align-items: start;
+  }
+
+  .pc-info-item:first-child { border-top: 1px solid var(--tint-brown-12); }
+
+  .pc-info-item__icon {
+    display: grid;
+    width: 2.25rem; height: 2.25rem;
+    place-items: center;
+    color: var(--color-green);
+    padding-top: 0.1rem;
+  }
+
+  .pc-info-item strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .pc-info-item p { font-size: var(--text-sm); line-height: 1.7; }
+
+  .pc-photo {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 0.75rem 2.75rem;
+    background: var(--color-white);
+    box-shadow: 0 1rem 2.25rem var(--shade-deep-14);
+    transform: rotate(-1.1deg);
+    transition: transform 220ms ease;
+  }
+
+  .pc-photo--right { transform: rotate(1.1deg); }
+
+  @media (hover: hover) {
+    .pc-photo:hover, .pc-photo--right:hover { transform: rotate(0deg) translateY(-3px); }
+    .pc-photo:hover img { transform: scale(1.015); }
+  }
+
+  .pc-photo img {
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .pc-photo figcaption {
+    position: absolute;
+    right: 0.75rem; bottom: 0.45rem; left: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .pc-tape {
+    position: absolute;
+    top: -0.75rem; left: 50%;
+    width: 5rem; height: 1.5rem;
+    transform: translateX(-50%) rotate(-2deg);
+    background: var(--color-photo-tape);
+  }
+
+  /* ── Community ────────────────────────────────────── */
+  .pc-community {
+    border-block: 1px solid var(--tint-brown-10);
+    background: var(--color-section-tint);
+  }
+
+  .pc-intro { max-width: 46rem; margin-bottom: 2rem; }
+  .pc-intro h2 { margin-top: 0.5rem; }
+  .pc-intro p  { margin-top: 0.75rem; line-height: 1.75; font-size: var(--text-lg); }
+
+  .pc-partner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .pc-partner-card {
+    padding: 1.5rem;
+    border-top: 2px solid var(--color-gold);
+    background: var(--tint-white-72);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .pc-partner-icon {
+    display: grid;
+    width: 2.75rem; height: 2.75rem;
+    place-items: center;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+
+  .pc-partner-card h3 { font-size: var(--text-base); color: var(--color-brown); }
+  .pc-partner-card p  { font-size: var(--text-sm); line-height: 1.7; }
+
+  /* ── Notices ──────────────────────────────────────── */
+  .pc-notices__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .pc-notices__copy {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .pc-notices__copy h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .pc-notices__copy > p { font-size: var(--text-lg); line-height: 1.75; }
+
+  .pc-notice-box {
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--color-gold);
+    background: var(--color-sand);
+    width: 100%;
+  }
+
+  .pc-notice-box strong {
+    display: block;
+    color: var(--color-brown);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .pc-notice-box p { font-size: var(--text-sm); line-height: 1.7; }
+
+  .pc-contact-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1.25rem;
+    background: var(--color-sand);
+    border: 1px solid var(--tint-brown-12);
+  }
+
+  .pc-contact-row strong {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .pc-phone {
+    color: var(--color-green);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pc-contact-row address {
+    font-style: normal;
+    color: var(--color-brown);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  /* ── CTA ──────────────────────────────────────────── */
+  .pc-cta {
+    border-block: 1px solid var(--tint-brown-10);
+    background: var(--color-section-tint);
+  }
+
+  .pc-cta__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-left: 4px solid var(--color-green);
+    background: var(--tint-white-65);
+  }
+
+  .pc-cta__card > div { max-width: 46rem; }
+  .pc-cta__card h2   { margin-top: 0.5rem; font-size: clamp(1.75rem, 3vw, 2.25rem); }
+  .pc-cta__card p    { margin-top: 0.75rem; font-size: var(--text-lg); line-height: 1.75; }
+
+  .pc-cta__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 900px) {
+    .pc-parents__layout, .pc-notices__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .pc-photo, .pc-photo--right { max-width: 34rem; }
+  }
+
+  @media (max-width: 700px) {
+    .pc-partner-grid { grid-template-columns: 1fr; }
+    .pc-contact-row  { grid-template-columns: 1fr; }
+    .pc-cta__card    { flex-direction: column; align-items: flex-start; }
+    .pc-cta__actions { flex-direction: row; flex-wrap: wrap; }
+  }
+</style>

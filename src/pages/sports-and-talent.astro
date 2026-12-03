@@ -20,6 +20,7 @@ import teamPhoto   from "../assets/15_students_preparing_a_scouting_activity.jpe
   description="Sports programmes, physical education, team activities and talent development at Missio Dei Secondary School in Rukungiri, Uganda."
 >
   <PageHero
+    accent="navy-soft"
     eyebrow="Sports and talent"
     title="Built for more than the classroom"
     description="Physical wellbeing, teamwork and talent development are central to life at Missio Dei. Every student is encouraged to participate, grow and excel."
@@ -57,7 +58,7 @@ import teamPhoto   from "../assets/15_students_preparing_a_scouting_activity.jpe
         <p>Sport at Missio Dei develops qualities that matter well beyond the game. Here is what students build through physical education and team activities.</p>
       </header>
       <div class="st-qualities">
-        <article class="st-quality">
+        <article class="st-quality theme-card--forest">
           <span class="st-quality__icon" aria-hidden="true"><HugeIcon icon={HeartCheckIcon} size={24} /></span>
           <h3>Resilience</h3>
           <p>Learning to persevere when it is hard, recover from setbacks and keep going, a quality that serves students in every area of life.</p>
@@ -72,7 +73,7 @@ import teamPhoto   from "../assets/15_students_preparing_a_scouting_activity.jpe
           <h3>Discipline and commitment</h3>
           <p>Showing up, working hard and respecting the rules. Physical training reinforces the habits of discipline that make students effective in their studies too.</p>
         </article>
-        <article class="st-quality">
+        <article class="st-quality theme-card--navy">
           <span class="st-quality__icon" aria-hidden="true"><HugeIcon icon={LightbulbIcon} size={24} /></span>
           <h3>Leadership</h3>
           <p>Through captaincy, team roles and peer encouragement, sport gives students practice in leading, motivating and taking responsibility for others.</p>
@@ -149,7 +150,7 @@ import teamPhoto   from "../assets/15_students_preparing_a_scouting_activity.jpe
     margin: 0;
     padding: 0.75rem 0.75rem 2.75rem;
     background: var(--color-white);
-    box-shadow: 0 1rem 2.25rem rgba(59, 36, 16, 0.14);
+    box-shadow: 0 1rem 2.25rem rgba(var(--rgb-primary-deep), 0.14);
     transform: rotate(-1.1deg);
     transition: transform 220ms ease;
   }
@@ -181,7 +182,7 @@ import teamPhoto   from "../assets/15_students_preparing_a_scouting_activity.jpe
     top: -0.75rem; left: 50%;
     width: 5rem; height: 1.5rem;
     transform: translateX(-50%) rotate(-2deg);
-    background: rgba(235, 206, 145, 0.68);
+    background: rgba(var(--rgb-accent-light), 0.68);
   }
 
   /* ── Why ──────────────────────────────────────────── */
@@ -203,8 +204,8 @@ import teamPhoto   from "../assets/15_students_preparing_a_scouting_activity.jpe
 
   /* ── Develops ─────────────────────────────────────── */
   .st-develops {
-    border-block: 1px solid rgba(74, 46, 20, 0.1);
-    background: #f7eddd;
+    border-block: 1px solid rgba(var(--rgb-primary), 0.1);
+    background: var(--color-background-alt);
   }
 
   .st-intro { max-width: 46rem; margin-bottom: 2rem; }
@@ -220,7 +221,7 @@ import teamPhoto   from "../assets/15_students_preparing_a_scouting_activity.jpe
   .st-quality {
     padding: 1.5rem;
     border-top: 2px solid var(--color-gold);
-    background: rgba(255,255,255,0.72);
+    background: rgba(var(--rgb-white), 0.72);
     display: grid;
     gap: 0.5rem;
     align-content: start;
@@ -258,10 +259,10 @@ import teamPhoto   from "../assets/15_students_preparing_a_scouting_activity.jpe
 
   .st-list-item {
     padding-block: 1.1rem;
-    border-bottom: 1px solid rgba(74, 46, 20, 0.12);
+    border-bottom: 1px solid rgba(var(--rgb-primary), 0.12);
   }
 
-  .st-list-item:first-child { border-top: 1px solid rgba(74, 46, 20, 0.12); }
+  .st-list-item:first-child { border-top: 1px solid rgba(var(--rgb-primary), 0.12); }
 
   .st-list-item strong {
     display: block;

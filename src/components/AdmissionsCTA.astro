@@ -1,10 +1,10 @@
----
+﻿---
 import Button from "./Button.astro";
 import Container from "./Container.astro";
 import { mdiPhone } from "@mdi/js";
 ---
 
-<section class="admissions-cta section" aria-labelledby="admissions-cta-title">
+<section class="admissions-cta section section--brand-blue" aria-labelledby="admissions-cta-title">
   <Container>
     <div class="admissions-card">
       <div class="admissions-copy">
@@ -20,7 +20,7 @@ import { mdiPhone } from "@mdi/js";
 <style>
   .admissions-cta {
     padding-block: 4rem;
-    border-top: 1px solid rgba(251, 243, 230, 0.2);
+    border-top: 1px solid rgba(var(--rgb-white), 0.2);
     background: var(--color-brown-deep);
   }
 
@@ -39,7 +39,7 @@ import { mdiPhone } from "@mdi/js";
   }
 
   .eyebrow {
-    color: #b8d7b8;
+    color: var(--color-accent-highlight);
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.1em;

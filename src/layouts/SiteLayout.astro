@@ -1,4 +1,4 @@
----
+﻿---
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import "../styles/global.css";
@@ -6,12 +6,17 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  socialImage?: string;
+  socialImageAlt?: string;
+  structuredData?: Record<string, unknown>;
 }
 
-const { title, description } = Astro.props;
-const canonical = Astro.site && Astro.site.hostname !== "example.org"
-  ? new URL(Astro.url.pathname, Astro.site)
+const { title, description, socialImage, socialImageAlt, structuredData } = Astro.props;
+const publicSite = Astro.site && Astro.site.hostname !== "example.org" ? Astro.site : undefined;
+const canonical = publicSite
+  ? new URL(Astro.url.pathname, publicSite)
   : undefined;
+const socialImageUrl = socialImage && publicSite ? new URL(socialImage, publicSite).href : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -19,15 +24,25 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fbf3e6" />
+    <meta name="theme-color" content="#0b1830" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Missio Dei Secondary School" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+    {socialImageUrl && socialImageAlt && <meta property="og:image:alt" content={socialImageAlt} />}
+    {socialImageUrl && <meta name="twitter:card" content="summary_large_image" />}
+    {socialImageUrl && <meta name="twitter:title" content={title} />}
+    {socialImageUrl && <meta name="twitter:description" content={description} />}
+    {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
+    {socialImageUrl && socialImageAlt && <meta name="twitter:image:alt" content={socialImageAlt} />}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>}
     <title>{title}</title>
   </head>
   <body>
@@ -67,11 +82,6 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
             <div class="skel-block skel-btn"></div>
             <div class="skel-block skel-btn skel-btn--outline"></div>
           </div>
-        </div>
-        <div class="skel-hero__photos">
-          <div class="skel-block skel-photo skel-photo--main"></div>
-          <div class="skel-block skel-photo"></div>
-          <div class="skel-block skel-photo"></div>
         </div>
       </div>
     </div>
@@ -211,7 +221,7 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
   }
 
   .preloader__name span:last-child {
-    color: #b8d7b8;
+    color: var(--color-accent-highlight);
     font-size: 0.8125rem;
     font-weight: 400;
     letter-spacing: 0.06em;
@@ -221,7 +231,7 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
   .preloader__bar {
     width: 7rem;
     height: 3px;
-    background: rgba(251, 243, 230, 0.15);
+    background: rgba(var(--rgb-white), 0.15);
     border-radius: 999px;
     overflow: hidden;
   }
@@ -266,9 +276,9 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
     border-radius: 4px;
     background: linear-gradient(
       90deg,
-      rgba(74, 46, 20, 0.07) 25%,
-      rgba(74, 46, 20, 0.14) 50%,
-      rgba(74, 46, 20, 0.07) 75%
+      rgba(var(--rgb-primary), 0.07) 25%,
+      rgba(var(--rgb-primary), 0.14) 50%,
+      rgba(var(--rgb-primary), 0.07) 75%
     );
     background-size: 60rem 100%;
     animation: skel-shimmer 1.6s linear infinite;
@@ -291,9 +301,9 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
     border-radius: 4px;
     background: linear-gradient(
       90deg,
-      rgba(255,255,255,0.08) 25%,
-      rgba(255,255,255,0.16) 50%,
-      rgba(255,255,255,0.08) 75%
+      rgba(var(--rgb-white), 0.08) 25%,
+      rgba(var(--rgb-white), 0.16) 50%,
+      rgba(var(--rgb-white), 0.08) 75%
     );
     background-size: 60rem 100%;
   }
@@ -309,9 +319,9 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
     height: 0.875rem;
     background: linear-gradient(
       90deg,
-      rgba(255,255,255,0.08) 25%,
-      rgba(255,255,255,0.15) 50%,
-      rgba(255,255,255,0.08) 75%
+      rgba(var(--rgb-white), 0.08) 25%,
+      rgba(var(--rgb-white), 0.15) 50%,
+      rgba(var(--rgb-white), 0.08) 75%
     );
     background-size: 60rem 100%;
   }
@@ -319,18 +329,18 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
   /* skeleton hero area */
   .skel-hero {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: 3rem;
+    min-height: calc(100vh - 5rem);
     padding: 4rem clamp(1.5rem, 4vw, 3rem);
-    max-width: 80rem;
-    margin-inline: auto;
+    background: linear-gradient(110deg, #0b1830, #14284b);
   }
 
   .skel-hero__copy {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    max-width: 52rem;
   }
 
   .skel-eyebrow { width: 7rem;  height: 0.75rem; }
@@ -348,34 +358,12 @@ const canonical = Astro.site && Astro.site.hostname !== "example.org"
   .skel-btn { width: 10rem; height: 3rem; border-radius: 6px; }
   .skel-btn--outline { width: 8rem; }
 
-  .skel-hero__photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(2, 1fr);
-    gap: 1rem;
-    height: 28rem;
-  }
-
-  .skel-photo {
-    height: 100%;
-    border-radius: 4px;
-  }
-
-  .skel-photo--main {
-    grid-row: span 2;
-  }
-
   @media (max-width: 700px) {
     .skel-nav { display: none; }
 
     .skel-hero {
       grid-template-columns: 1fr;
-      gap: 2rem;
       padding-block: 2.5rem;
-    }
-
-    .skel-hero__photos {
-      height: 16rem;
     }
   }
 

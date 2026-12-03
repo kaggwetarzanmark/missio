@@ -10,5 +10,16 @@ const { title, eyebrow } = Astro.props;
 <header class="section-heading">
   {eyebrow && <span class="section-heading__eyebrow">{eyebrow}</span>}
   <h2>{title}</h2>
+  <svg class="section-heading__divider" aria-hidden="true" width="150" height="16" viewBox="0 0 150 16" fill="none">
+    <path d="M2 11 C30 2 52 14 80 8 S126 3 148 9" stroke="var(--color-accent)" stroke-width="4" stroke-linecap="round" />
+  </svg>
   <slot />
 </header>
+
+<style>
+  .section-heading__divider {
+    display: block;
+    max-width: 100%;
+    margin: 0.5rem auto 1rem;
+  }
+</style>
