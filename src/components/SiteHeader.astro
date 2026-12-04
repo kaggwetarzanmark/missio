@@ -1,4 +1,5 @@
 ﻿---
+import { Image } from "astro:assets";
 import crest from "../assets/school-crest.png";
 import Container from "./Container.astro";
 
@@ -44,7 +45,7 @@ const isProgramme = programmeLinks.some(l => currentPath === l.href);
   <Container wide>
     <div class="header-inner">
       <a class="brand" href="/" aria-label="Missio Dei Secondary School home">
-        <img src={crest.src} width="64" height="64" alt="" />
+        <Image src={crest} width={64} alt="" format="webp" quality={70} />
         <span class="brand-name">Missio Dei<br />Secondary School</span>
       </a>
 

@@ -67,7 +67,7 @@ const schoolSchema = {
     <Container wide>
       <div class="hero-layout">
         <div class="hero-copy">
-          <em class="eyebrow">Rukungiri, Western Uganda</em>
+          <em class="eyebrow">Missio Dei Secondary School · Rukungiri, Western Uganda</em>
           <h1>Every Child Matters. <span class="hero-title-highlight">Every Talent Counts.</span></h1>
           <p class="hero-tagline">Educating the Mind. Transforming the Heart. Empowering the Hands.</p>
           <p>Missio Dei Secondary School develops the whole person: academically, spiritually, practically and creatively, so every learner can flourish.</p>
@@ -286,22 +286,22 @@ const schoolSchema = {
             <p>Missio Dei welcomes students on scholarships and keeps fees accessible so that more young people in Rukungiri can receive a quality secondary education.</p>
             <div class="fees-cards">
               <article class="fees-card fees-card--navy">
-                <span class="fees-card__label">Per term</span>
-                <strong class="fees-card__amount">UGX 639,000</strong>
-                <p>School fees per student, per term.</p>
+                <span class="fees-card__label">Standard tuition · per term</span>
+                <strong class="fees-card__amount">UGX 350,000</strong>
+                <p>School tuition for one student each term.</p>
               </article>
               <article class="fees-card">
                 <span class="fees-card__label">Per year</span>
-                <strong class="fees-card__amount">UGX 1,918,000</strong>
-                <p>Full annual school fees per student.</p>
+                <strong class="fees-card__amount">UGX 1,050,000</strong>
+                <p>Tuition for three terms.</p>
               </article>
               <article class="fees-card fees-card--welfare fees-card--forest">
-                <span class="fees-card__label">Welfare contribution</span>
+                <span class="fees-card__label">Monthly student welfare</span>
                 <strong class="fees-card__amount">UGX 85,000<span>/mo</span></strong>
                 <p>Monthly contribution towards books, meals and student welfare.</p>
               </article>
             </div>
-            <p class="fees-approx-note">Amounts are approximate conversions; contact the school to confirm current fees.</p>
+            <p class="fees-approx-note">Tuition shown is UGX 350,000 per term. Sponsorship may cover additional agreed student costs; contact the school to confirm current details.</p>
             <Button href="/fees-and-scholarships" variant="outline">Learn more about fees</Button>
             <Button href="/opportunity#partner" icon={mdiHandHeart}>Sponsor a student</Button>
           </div>
@@ -1055,9 +1055,9 @@ const schoolSchema = {
     color: var(--color-text-on-dark);
   }
 
-  .fees-card--navy p,
-  .fees-card--forest p {
-    color: var(--color-text-on-dark);
+  article.fees-card.fees-card--navy p,
+  article.fees-card.fees-card--forest p {
+    color: #fff;
   }
 
   .fees-card__label {

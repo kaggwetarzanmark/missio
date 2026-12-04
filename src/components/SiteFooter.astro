@@ -1,4 +1,5 @@
 ﻿---
+import { Image } from "astro:assets";
 import crest from "../assets/school-crest.png";
 import Container from "./Container.astro";
 
@@ -27,7 +28,7 @@ const programmeLinks = [
     <div class="footer-main">
       <div class="footer-about">
         <a class="footer-brand" href="/" aria-label="Missio Dei Secondary School home">
-          <img src={crest.src} width="44" height="44" alt="" />
+          <Image src={crest} width={44} alt="" format="webp" quality={70} />
           <span>Missio Dei<br />Secondary School</span>
         </a>
         <p class="footer-tagline">Educating the Mind.<br/>Transforming the Heart.<br/>Empowering the Hands.</p>
