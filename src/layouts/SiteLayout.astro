@@ -1,6 +1,7 @@
 ﻿---
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import defaultSocialImage from "../assets/school-building.jpg";
 import "../styles/global.css";
 
 interface Props {
@@ -9,14 +10,19 @@ interface Props {
   socialImage?: string;
   socialImageAlt?: string;
   structuredData?: Record<string, unknown>;
+  robots?: string;
 }
 
-const { title, description, socialImage, socialImageAlt, structuredData } = Astro.props;
-const publicSite = Astro.site && Astro.site.hostname !== "example.org" ? Astro.site : undefined;
-const canonical = publicSite
-  ? new URL(Astro.url.pathname, publicSite)
-  : undefined;
-const socialImageUrl = socialImage && publicSite ? new URL(socialImage, publicSite).href : undefined;
+const {
+  title,
+  description,
+  socialImage = defaultSocialImage.src,
+  socialImageAlt = "Missio Dei Secondary School campus in Rukungiri, Uganda",
+  structuredData,
+  robots = "index,follow",
+} = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const socialImageUrl = Astro.site ? new URL(socialImage, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -24,6 +30,7 @@ const socialImageUrl = socialImage && publicSite ? new URL(socialImage, publicSi
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0b1830" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,14 +39,15 @@ const socialImageUrl = socialImage && publicSite ? new URL(socialImage, publicSi
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Missio Dei Secondary School" />
+    <meta property="og:locale" content="en_UG" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical.href} />}
     {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
     {socialImageUrl && socialImageAlt && <meta property="og:image:alt" content={socialImageAlt} />}
-    {socialImageUrl && <meta name="twitter:card" content="summary_large_image" />}
-    {socialImageUrl && <meta name="twitter:title" content={title} />}
-    {socialImageUrl && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
     {socialImageUrl && socialImageAlt && <meta name="twitter:image:alt" content={socialImageAlt} />}
     {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>}
